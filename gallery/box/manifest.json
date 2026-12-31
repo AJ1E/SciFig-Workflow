@@ -13,7 +13,7 @@
   "python": "3.12.10",
   "schema": 2,
   "sources": {
-    "workflow.py": "938f64ada640cbbe871f1668ff1c1b6cf564105d5782048173223eaf2aea18d2",
+    "workflow.py": "e2b3da66fe69e65d3aa17b19de878343f73965c3abcef2e0716c2b023eeb7d01",
     "cases.py": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
     "themes.json": "4bc750cea9929d44bc39db1e476157044f1704fc19a98ef1390e5d3e06839681",
     "info.py": "0db621ba973923f730a7bb275578f487af4b41befd3b6691389a48a613395e9a",
@@ -37,8 +37,8 @@
     "data.csv": "c5f51e5594e9a2ad46eb529d769ee3ca03bfd99295d2f6ce8d1f41ad008f45d4",
     "figure.pdf": "b7e774679045c777e2673dfa4f27c0ff71dacf785508b126aeb213210cec5e06",
     "figure.png": "cccea32b97157874d76e1f2f0294df2ac961efcf2aa2cd1133db14a86a45d5fd",
-    "figure.svg": "36363d7b7a52f9f86684495e7302552a7da8cb04b943c58dcd204a5cf5faad37",
-    "outlined.svg": "aa9c56f05c5740c4e0892247fea7ffee67d0acaad4a1d3fbcff29f75d77e3a4a",
+    "figure.svg": "4ee4226121cabf2e79aca23ac4e64348a0cb7c14a1ee2f14ca8888a9edaa528e",
+    "outlined.svg": "0e270e014af2bde38cd98647c4bd05616f1283c39cfc16af9095a0293d137542",
     "thumb.png": "9a05fb41a1f925c024b9bce993349c44d17fa974a84cd97adf183dc8d3c2207f"
   }
 }

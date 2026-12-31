@@ -1,9 +1,11 @@
 import json
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import pytest
 
 from scifig_workflow import audit_figure, diagnose, gallery, plot, verify
+from scifig_workflow.cases import CASES
 from scifig_workflow.cli import main
 from scifig_workflow.workflow import canvas
 
@@ -44,9 +46,18 @@ def test_verify_custom(tmp_path):
     assert set(verify(out, input=src)["changed"]) == {"input_sha256", "figure.pdf", "figure.png"}
 
 
+def test_published_gallery_matches_manifests():
+    root = Path(__file__).resolve().parents[1] / "gallery"
+    for case in CASES:
+        # CI may use different Python and dependency versions from the build.
+        assert verify(root / case)["changed"] == [], case
+
+
 def test_verify_example(tmp_path):
     gallery("paired", out=tmp_path, dpi=90)
     d = tmp_path / "paired"
+    for name in ("figure.svg", "outlined.svg"):
+        assert b"\r\n" not in (d / name).read_bytes()
     assert main(["verify", str(d)]) == 0
     p = d / "manifest.json"
     m = json.loads(p.read_bytes())

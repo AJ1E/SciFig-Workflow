@@ -133,9 +133,12 @@ def save(fig, dest, raw, metadata, dpi, source, script, base=None):
             (temp / "data.csv").write_bytes(raw)
         fig.savefig(temp / "figure.png", dpi=dpi)
         fig.savefig(temp / "figure.pdf", dpi=dpi, metadata={"CreationDate": None, "ModDate": None})
-        fig.savefig(temp / "figure.svg", dpi=dpi, metadata={"Date": None})
-        with mpl.rc_context({"svg.fonttype": "path"}):
-            fig.savefig(temp / "outlined.svg", dpi=dpi, metadata={"Date": None})
+        # Git stores SVGs with LF. Hash the same bytes on every platform.
+        for name, fonttype in (("figure.svg", "none"), ("outlined.svg", "path")):
+            with mpl.rc_context({"svg.fonttype": fonttype}), (temp / name).open(
+                "w", encoding="utf-8", newline="\n"
+            ) as stream:
+                fig.savefig(stream, format="svg", dpi=dpi, metadata={"Date": None})
         with Image.open(temp / "figure.png") as preview:
             preview.thumbnail((640, 420), Image.Resampling.LANCZOS)
             preview.convert("RGB").save(temp / "thumb.png")
