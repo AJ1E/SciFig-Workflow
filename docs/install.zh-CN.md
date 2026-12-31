@@ -1,0 +1,51 @@
+# 安装 SciFig Workflow
+
+[首页](../README.zh-CN.md) · [教程](tutorial.zh-CN.md) · [常见问题](faq.zh-CN.md) · [English](install.md)
+
+准备好 Git 和带有 `venv`、pip 的 Python 3.11 或更高版本。下面从本地源码安装。pip 可能需要联网下载构建工具和依赖。绘图在本地运行，无需图形界面。
+
+## 获取源码
+
+```sh
+git clone https://github.com/AJ1E/SciFig-Workflow.git
+cd SciFig-Workflow
+```
+
+如需复现首个发布版本，在 `git clone` 后加上 `--branch v0.1.0`。如果已经下载源码，直接进入含有顶层 `pyproject.toml` 的项目目录，跳过克隆步骤。
+
+## 按终端选择安装方式
+
+### Windows PowerShell
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install .
+```
+
+根据已安装的 Python 版本调整启动参数，例如 `-3.12`。如果 PowerShell 禁止执行激活脚本，请留在项目目录中，把安装和验证命令中的 `python` 换成 `.\.venv\Scripts\python.exe`，把 `scifig-workflow` 换成 `.\.venv\Scripts\python.exe -m scifig_workflow`。
+
+### macOS 或 Linux
+
+```sh
+python3 --version
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+```
+
+## 验证安装
+
+```sh
+python -m pip check
+python -I -m scifig_workflow --version
+scifig-workflow list
+```
+
+标签 `v0.1.0` 对应的版本号为 `0.1.0`。列表应显示 12 个案例和 `paper`、`mono`、`talk` 三个主题。命令找不到或版本不符时，请参考[环境诊断](faq.zh-CN.md)。新开终端后，只需重新激活环境，即可继续[用 CSV 绘图](tutorial.zh-CN.md)。
+
+可选的 [Classic 发行包](../classic/README.zh-CN.md) 有独立的安装说明。工作流和图廊均可单独使用。
+
+## 卸载
+
+在同一环境中执行 `python -m pip uninstall scifig-workflow`。依赖、输入文件和已生成的图片都会保留。运行 `deactivate` 退出已激活的环境。如果 `.venv` 仅用于本项目，确认其中没有需要保留的文件后，可删除该目录。

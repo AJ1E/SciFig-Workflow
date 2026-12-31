@@ -1,0 +1,36 @@
+{
+  "case": "intervals",
+  "rows": 6,
+  "seed": 42,
+  "synthetic": true,
+  "statistic": "Risk difference in percentage points with a two-sided 95% Wald confidence interval for each outcome.",
+  "processing": "Subtract the control event proportion from the treated proportion. Add the two independent binomial variance estimates p(1−p)/n and take the square root. The interval extends about 1.96 standard errors each way. Multiply estimates and limits by 100.",
+  "command": "scifig-workflow gallery --case intervals --seed 42 --dpi 300 --out figures",
+  "input_sha256": "d8f44ad83949649a3cbf9af753d2209dae9a880aac2643b7cb9f46e1cefd0f61",
+  "input": "data.csv",
+  "script": "cases.py",
+  "script_sha256": "a3a2821a3598a0f1a4290f02c74095603e4783b0edbe1df7af658986d5c8e335",
+  "python": "3.12.10",
+  "versions": {
+    "scifig-workflow": "0.1.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.6.0",
+    "Pillow": "13.0.0",
+    "pypdf": "7.4.2"
+  },
+  "size_mm": [
+    182.88,
+    111.76
+  ],
+  "dpi": 300,
+  "issues": [],
+  "files": {
+    "baseline.png": "7dcc3cd9340167ffc60b11f0166b9b079b7bb08d4b757cd1bf310a82a8f0b2e0",
+    "data.csv": "d8f44ad83949649a3cbf9af753d2209dae9a880aac2643b7cb9f46e1cefd0f61",
+    "figure.pdf": "f3d6e4d297cf595103e2f470a10a8ce32b9712ddce2d9569a88cdf9036c53a5b",
+    "figure.png": "4367631d4625df050d69ae3b44f0512cbafe154f4edc79389f0580737caa0e4d",
+    "figure.svg": "61b0214d6c9d5b3a5085eb7c5f131bec19d5bf1f88777141aa22ecb37cf85c90",
+    "outlined.svg": "88a12412bd713f660d0ee325d493305f34444c4b79477abd7cced300a30e0c9f",
+    "thumb.png": "562226c4cf83ab47e97afe2a16668b94b7405782eedcda4f4f78318d11ff01c5"
+  }
+}

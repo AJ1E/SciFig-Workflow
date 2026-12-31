@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="d1" name="联邦学习系统架构">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654">
+      <root>
+        <mxCell id="0" value="" style="" parent="1" />
+        <mxCell id="1" value="" style="" parent="0" />
+        <mxCell id="srv" value="全局服务器（参数服务器） ④ 加权聚合 安全聚合/差分隐私（可选）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D9EFE3;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="330" y="40" width="360" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="客户端 1 ② 本地 SGD（多轮） 本地数据 D1（Non-IID，不出域）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBF5;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="60" y="340" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="客户端 2 ② 本地 SGD（多轮） 本地数据 D2（Non-IID，不出域）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBF5;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="380" y="340" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="客户端 k ⋯ ② 本地 SGD（多轮） 本地数据 Dk（Non-IID，不出域）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBF5;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="700" y="340" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="① 广播 w_t" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="srv" target="c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="① 广播 w_t" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="srv" target="c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="① 广播 w_t" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="srv" target="c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" value="③ 压缩/上传 Δw_k" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="c1" target="srv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" value="③ 压缩/上传 Δw_k" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="c2" target="srv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u3" value="③ 压缩/上传 Δw_k" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="c3" target="srv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

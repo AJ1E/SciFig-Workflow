@@ -1,0 +1,7 @@
+include README.zh-CN.md CONTRIBUTING.md CITATION.cff
+recursive-include assets *.png
+recursive-include gallery *.png *.svg *.pdf *.csv *.json
+recursive-include docs *.md
+recursive-include tools *.py
+recursive-include skills *.md *.py
+include classic/README.md classic/README.zh-CN.md classic/LICENSE

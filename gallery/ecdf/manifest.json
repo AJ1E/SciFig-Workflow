@@ -1,0 +1,35 @@
+{
+  "case": "ecdf",
+  "rows": 240,
+  "seed": 42,
+  "synthetic": true,
+  "statistic": "Right-continuous empirical cumulative distribution of request latency for each service.",
+  "processing": "Sort latencies within each service. At each distinct x, divide the number of requests with latency ≤ x by the total for that service. Ties form a single step.",
+  "command": "scifig-workflow gallery --case ecdf --seed 42 --dpi 300 --out figures",
+  "input_sha256": "17538d826f12f733c05fde683661aca6f7aea739aee606b8c206fb90ef55266c",
+  "input": "data.csv",
+  "script": "cases.py",
+  "script_sha256": "a3a2821a3598a0f1a4290f02c74095603e4783b0edbe1df7af658986d5c8e335",
+  "python": "3.12.10",
+  "versions": {
+    "scifig-workflow": "0.1.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.6.0",
+    "Pillow": "13.0.0",
+    "pypdf": "7.4.2"
+  },
+  "size_mm": [
+    182.88,
+    111.76
+  ],
+  "dpi": 300,
+  "issues": [],
+  "files": {
+    "data.csv": "17538d826f12f733c05fde683661aca6f7aea739aee606b8c206fb90ef55266c",
+    "figure.pdf": "ba2094fd85749ad48b964d930c47ba299742a76ceb297aa733c1c11357ce7c35",
+    "figure.png": "3b6a8c46770e064e02792f50d485c3136b9303a9f4da3a0925b17954165ba3d1",
+    "figure.svg": "b1df5de538af029a7c1aa17bd721355d0905fffe3d38fe22a55a07a0659ff2ef",
+    "outlined.svg": "7eab527c11acf37e5f4f3cf6173e8bb13f5165033ac27d314277dea06dad6fae",
+    "thumb.png": "a45579de17eecdb309db0cb59f1452afad9198b9ffb26f7b2b020e4e8891a55c"
+  }
+}

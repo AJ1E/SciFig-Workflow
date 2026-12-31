@@ -1,0 +1,22 @@
+# Illustrative dimensions only. Check current venue instructions separately.
+name: NeurIPS / ICML / ICLR (Inspired)
+widths_mm:
+  single: 82.5
+  double: 139.7
+  full_two_col: 165.0
+max_height_mm: 228.0
+font_family: sans_en
+font_size_pt:
+  min: 8.0
+  recommended_body: 8.5
+  recommended_label: 9.0
+  panel_label: 9.0
+panel_label_style: lowercase_paren
+preferred_formats:
+- pdf
+- svg
+- png
+min_dpi_raster: 300
+min_dpi_lineart: 600
+color_mode: RGB
+compliance_level: illustrative

@@ -1,0 +1,36 @@
+{
+  "case": "heatmaps",
+  "rows": 144,
+  "seed": 42,
+  "synthetic": true,
+  "statistic": "Signed temperature anomalies in degrees Celsius by site, month and depth.",
+  "processing": "Arrange the supplied anomalies as one depth-by-month grid per site. Use a common diverging color scale centered at zero, from −3 to +3 °C.",
+  "command": "scifig-workflow gallery --case heatmaps --seed 42 --dpi 300 --out figures",
+  "input_sha256": "e9d4b00789f8fc376ede42af5603edd76b2915ceb01c6f3d9416739e17a8f26b",
+  "input": "data.csv",
+  "script": "cases.py",
+  "script_sha256": "a3a2821a3598a0f1a4290f02c74095603e4783b0edbe1df7af658986d5c8e335",
+  "python": "3.12.10",
+  "versions": {
+    "scifig-workflow": "0.1.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.6.0",
+    "Pillow": "13.0.0",
+    "pypdf": "7.4.2"
+  },
+  "size_mm": [
+    182.88,
+    111.76
+  ],
+  "dpi": 300,
+  "issues": [],
+  "files": {
+    "baseline.png": "c0dafc32c598043164592fc9315dbbcae97d60fb95d4567b240bd9edfe7cef8d",
+    "data.csv": "e9d4b00789f8fc376ede42af5603edd76b2915ceb01c6f3d9416739e17a8f26b",
+    "figure.pdf": "2813382a66f67011d9cb6ddcdd8c1d608d0b2a8a3f79ce2159c9e821780ce164",
+    "figure.png": "751f4847e30b1694f05abc6500e74c03f95090b7dd4f544780d3ed6deeaf0419",
+    "figure.svg": "5d96969048a82d92003401e72e99047bdb39eee2142a0c53ad8ed718819f3402",
+    "outlined.svg": "e3a566c9d6ddafc0cdc9125afb217a9f174efb4578c92da36f2829927732d1ce",
+    "thumb.png": "614f76dce3ae64fe3bffcfe79edd9fc5db9d8cde7d812b7e179b2ecedde11cf5"
+  }
+}

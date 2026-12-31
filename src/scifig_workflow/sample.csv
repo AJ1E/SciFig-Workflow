@@ -1,0 +1,11 @@
+minute,temperature_C,site
+0,12.1,North
+5,12.7,North
+10,,North
+15,13.1,North
+20,12.8,North
+0,11.7,South
+5,12.2,South
+10,12.1,South
+15,12.9,South
+20,13.2,South

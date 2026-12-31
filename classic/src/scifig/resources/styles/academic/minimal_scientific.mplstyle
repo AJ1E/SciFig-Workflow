@@ -1,0 +1,35 @@
+# Minimal Scientific — Tufte & Rougier inspired ultra-clean data-ink ratio
+font.size: 8.5
+axes.titlesize: 9.2
+axes.labelsize: 8.5
+axes.titlepad: 8
+axes.spines.top: False
+axes.spines.right: False
+axes.linewidth: 0.55
+axes.edgecolor: 64748B
+text.color: 1E293B
+axes.labelcolor: 1E293B
+xtick.color: 475569
+ytick.color: 475569
+xtick.labelsize: 8.0
+ytick.labelsize: 8.0
+xtick.major.size: 2.5
+ytick.major.size: 2.5
+xtick.direction: out
+ytick.direction: out
+lines.linewidth: 1.3
+lines.markersize: 4.0
+legend.frameon: False
+legend.fontsize: 7.8
+axes.grid: False
+axes.axisbelow: True
+axes.prop_cycle: cycler('color', ['09699E', 'B84F0B', '2A7B6F', '576373', '7C4D9E', 'B7831B'])
+figure.facecolor: white
+axes.facecolor: white
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: path
+savefig.dpi: 600
+savefig.facecolor: white
+savefig.bbox: standard
+axes.unicode_minus: True

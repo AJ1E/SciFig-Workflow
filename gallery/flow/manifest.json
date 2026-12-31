@@ -1,0 +1,35 @@
+{
+  "case": "flow",
+  "rows": 5,
+  "seed": 42,
+  "synthetic": true,
+  "statistic": "Specimen counts at each processing stage.",
+  "processing": "Check that the count entering each decision equals the sum of the retained and excluded counts. Place counts in labeled boxes linked by arrows.",
+  "command": "scifig-workflow gallery --case flow --seed 42 --dpi 300 --out figures",
+  "input_sha256": "3c8f3aedc42b8fd6eb740b76eaed5049a9eb77f141bb7bed357f77e725b820ff",
+  "input": "data.csv",
+  "script": "cases.py",
+  "script_sha256": "a3a2821a3598a0f1a4290f02c74095603e4783b0edbe1df7af658986d5c8e335",
+  "python": "3.12.10",
+  "versions": {
+    "scifig-workflow": "0.1.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.6.0",
+    "Pillow": "13.0.0",
+    "pypdf": "7.4.2"
+  },
+  "size_mm": [
+    182.88,
+    111.76
+  ],
+  "dpi": 300,
+  "issues": [],
+  "files": {
+    "data.csv": "3c8f3aedc42b8fd6eb740b76eaed5049a9eb77f141bb7bed357f77e725b820ff",
+    "figure.pdf": "6b57229739731248bb9b2681fd087c4bd840b82cb977322bd08963431b9ada2f",
+    "figure.png": "d3a532ae52c3d3cf888b22065324556fa0910fe1b13e83cb7f16d41bc0978796",
+    "figure.svg": "dcb925043100ca5b3a98c56aab758871920304f0019a553161d442f47b555f0b",
+    "outlined.svg": "92ff05723aa8d021271f0cc92953f65308b89aecad6d4f88fca9aa544cdb14c5",
+    "thumb.png": "867fd07c22964bd33bdf3768eeef0ba94b18eaf268b98837af0e946901cb5164"
+  }
+}

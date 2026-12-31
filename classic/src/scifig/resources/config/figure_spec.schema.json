@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:scifig:figure-spec",
+  "title": "SciFig v3.0 FigureSpec",
+  "description": "Lightweight declarative specification for publication-grade multi-panel figures built with SciFig v3.0 FigureComposer.",
+  "type": "object",
+  "required": ["schema_version", "figure_id", "panels"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["3.0", "3.0.0"],
+      "description": "FigureSpec schema version."
+    },
+    "figure_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique figure identifier (e.g. fig01_ablation)."
+    },
+    "title": {
+      "type": ["string", "null"],
+      "description": "Optional figure-level suptitle (usually omitted in journal papers)."
+    },
+    "venue": {
+      "type": "string",
+      "description": "Target journal/venue or SciFig style key (e.g. chinese_academic, nature_inspired, ieee_inspired, neurips_inspired)."
+    },
+    "style": {
+      "type": "string",
+      "description": "Optional explicit SciFig style registry override."
+    },
+    "column": {
+      "type": ["string", "number"],
+      "description": "Column preset (single, double, standard, wide, one_half) or width in mm."
+    },
+    "width_mm": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "Figure width in millimetres."
+    },
+    "height_mm": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "Figure height in millimetres."
+    },
+    "aspect": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0,
+      "description": "Fallback height/width ratio when height_mm is omitted."
+    },
+    "cjk": {
+      "type": ["boolean", "null"],
+      "description": "Explicitly enable or disable CJK font fallback."
+    },
+    "data_sources": {
+      "type": "array",
+      "description": "Provenance-tracked input data sources referenced by panel layers.",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "additionalProperties": true,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "path": { "type": ["string", "null"] },
+          "sha256": { "type": ["string", "null"] },
+          "format": {
+            "type": "string",
+            "enum": ["csv", "tsv", "json", "inline"]
+          },
+          "records": {
+            "type": "array",
+            "items": { "type": "object" }
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "units": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "transforms": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "statistical_semantics": {
+      "type": "object",
+      "description": "Explicit statistical uncertainty and sample metadata.",
+      "additionalProperties": true,
+      "properties": {
+        "error_type": {
+          "type": ["string", "null"],
+          "enum": [
+            null,
+            "none",
+            "sd",
+            "sem",
+            "ci95_t",
+            "ci95_bootstrap",
+            "ci95_block_bootstrap",
+            "prediction_interval",
+            "quantile_interval",
+            "cross_entity_spread",
+            "cross_seed_spread",
+            "time_series_variation"
+          ]
+        },
+        "unit": { "type": ["string", "null"] },
+        "sample_size": { "type": ["integer", "string", "object", "null"] },
+        "ci_level": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "n_resamples": { "type": ["integer", "null"], "minimum": 1 },
+        "block_len": { "type": ["integer", "null"], "minimum": 1 },
+        "paired": { "type": "boolean" },
+        "multiple_comparison_correction": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "description": "GridSpec layout and panel-labeling geometry.",
+      "additionalProperties": true,
+      "properties": {
+        "nrows": { "type": "integer", "minimum": 1 },
+        "ncols": { "type": "integer", "minimum": 1 },
+        "width_ratios": {
+          "type": ["array", "null"],
+          "items": { "type": "number", "exclusiveMinimum": 0 }
+        },
+        "height_ratios": {
+          "type": ["array", "null"],
+          "items": { "type": "number", "exclusiveMinimum": 0 }
+        },
+        "wspace": { "type": ["number", "null"], "minimum": 0 },
+        "hspace": { "type": ["number", "null"], "minimum": 0 },
+        "sharex": { "type": ["boolean", "string"] },
+        "sharey": { "type": ["boolean", "string"] },
+        "constrained_layout": { "type": "boolean" },
+        "panel_label_style": {
+          "type": ["string", "null"],
+          "enum": [
+            null,
+            "none",
+            "lowercase_bold",
+            "lowercase",
+            "lowercase_plain",
+            "lowercase_regular",
+            "lowercase_paren",
+            "lowercase_parentheses",
+            "lowercase_paren_plain",
+            "uppercase_bold",
+            "uppercase",
+            "uppercase_plain",
+            "uppercase_regular",
+            "uppercase_paren",
+            "uppercase_parentheses",
+            "uppercase_paren_plain"
+          ]
+        },
+        "panel_label_x": { "type": ["number", "array"] },
+        "panel_label_y": { "type": ["number", "array"] },
+        "align_ylabels": { "type": "boolean" },
+        "align_xlabels": { "type": "boolean" }
+      }
+    },
+    "panels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "additionalProperties": true,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "label": { "type": ["string", "null"] },
+          "row": { "type": "integer", "minimum": 0 },
+          "col": { "type": "integer", "minimum": 0 },
+          "rowspan": { "type": "integer", "minimum": 1 },
+          "colspan": { "type": "integer", "minimum": 1 },
+          "projection": {
+            "type": ["string", "null"],
+            "enum": [null, "rectilinear", "3d", "polar"]
+          },
+          "title": { "type": ["string", "null"] },
+          "xlabel": { "type": ["string", "null"] },
+          "ylabel": { "type": ["string", "null"] },
+          "zlabel": { "type": ["string", "null"] },
+          "xlim": {
+            "type": ["array", "null"],
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": ["number", "null"] }
+          },
+          "ylim": {
+            "type": ["array", "null"],
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": ["number", "null"] }
+          },
+          "zlim": {
+            "type": ["array", "null"],
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": ["number", "null"] }
+          },
+          "xscale": {
+            "type": ["string", "null"],
+            "enum": [null, "linear", "log", "symlog", "logit"]
+          },
+          "yscale": {
+            "type": ["string", "null"],
+            "enum": [null, "linear", "log", "symlog", "logit"]
+          },
+          "aspect": { "type": ["string", "number", "null"] },
+          "grid": { "type": ["boolean", "string", "null"] },
+          "despine": { "type": ["boolean", "null"] },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["primitive"],
+              "additionalProperties": true,
+              "properties": {
+                "primitive": {
+                  "type": "string",
+                  "enum": [
+                    "Line",
+                    "Scatter",
+                    "Bar",
+                    "Interval",
+                    "Distribution",
+                    "Density",
+                    "Heatmap",
+                    "Contour",
+                    "Trajectory",
+                    "Reference",
+                    "Annotation",
+                    "Facet",
+                    "Inset",
+                    "Diagram",
+                    "Scene3D"
+                  ]
+                },
+                "data_source": { "type": ["string", "null"] },
+                "semantic": { "type": ["string", "null"] },
+                "label": { "type": ["string", "null"] },
+                "params": { "type": "object" },
+                "kwargs": { "type": "object" }
+              }
+            }
+          },
+          "inset": { "type": ["object", "array", "null"] },
+          "annotations": {
+            "type": "array",
+            "items": { "type": "object" }
+          },
+          "reference_lines": {
+            "type": "array",
+            "items": { "type": "object" }
+          },
+          "legend": { "type": ["boolean", "object", "null"] }
+        }
+      }
+    },
+    "legend": {
+      "type": ["object", "boolean", "null"],
+      "description": "Unified figure-level legend configuration.",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "loc": { "type": "string" },
+        "bbox_to_anchor": {
+          "type": ["array", "null"],
+          "items": { "type": "number" }
+        },
+        "ncol": { "type": ["integer", "null"], "minimum": 1 },
+        "frameon": { "type": "boolean" },
+        "title": { "type": ["string", "null"] },
+        "fontsize": { "type": ["number", "string", "null"] },
+        "deduplicate": { "type": "boolean" },
+        "panels": {
+          "type": ["array", "null"],
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "colorbar": {
+      "type": ["object", "null"],
+      "description": "Shared figure-level colorbar configuration."
+    },
+    "summary_table": {
+      "type": ["object", "null"],
+      "description": "Optional embedded compact statistical summary table."
+    },
+    "output": {
+      "type": "object",
+      "description": "Export settings.",
+      "additionalProperties": true,
+      "properties": {
+        "out_stem": { "type": ["string", "null"] },
+        "formats": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["png", "svg", "pdf", "eps", "tiff", "tif"]
+          }
+        },
+        "dpi": { "type": "integer", "minimum": 72 },
+        "svg_fonttype": {
+          "type": ["string", "null"],
+          "enum": [null, "path", "none"]
+        },
+        "dual_track": { "type": "boolean" },
+        "use_inkscape": { "type": "boolean" },
+        "close": { "type": "boolean" }
+      }
+    }
+  }
+}

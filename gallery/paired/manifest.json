@@ -1,0 +1,36 @@
+{
+  "case": "paired",
+  "rows": 12,
+  "seed": 42,
+  "synthetic": true,
+  "statistic": "Individual reaction times before and after the intervention, in milliseconds.",
+  "processing": "Connect the two observations in each participant's row. Each line represents one participant.",
+  "command": "scifig-workflow gallery --case paired --seed 42 --dpi 300 --out figures",
+  "input_sha256": "8f73491f87d44d2604f3b294d0fb54b9b6ee60814b6eb02922bdfd37e3bb91df",
+  "input": "data.csv",
+  "script": "cases.py",
+  "script_sha256": "a3a2821a3598a0f1a4290f02c74095603e4783b0edbe1df7af658986d5c8e335",
+  "python": "3.12.10",
+  "versions": {
+    "scifig-workflow": "0.1.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.6.0",
+    "Pillow": "13.0.0",
+    "pypdf": "7.4.2"
+  },
+  "size_mm": [
+    182.88,
+    111.76
+  ],
+  "dpi": 300,
+  "issues": [],
+  "files": {
+    "baseline.png": "9e2194e6bd1f9416a4f8ea1021d7c9d9eb9446c44f20548754ed3dc9da4a3a23",
+    "data.csv": "8f73491f87d44d2604f3b294d0fb54b9b6ee60814b6eb02922bdfd37e3bb91df",
+    "figure.pdf": "b16ed92d7a9d8c844cb54473690417725a4e7d7bea9bb46ab16be470b286e79e",
+    "figure.png": "6bd7c82e50ccc70c0b67696996604a528aac17a2860fd6c6e4edf13b32779782",
+    "figure.svg": "611db0d8be9ee2a2dc9a59961cd62fe881b7332b7615cc7203bc1efea18dfcf3",
+    "outlined.svg": "56ec281ced9d01fbf5b3ea58d695000408163d19efa454891cedaa365ba764e1",
+    "thumb.png": "fd4d9368621a4649fc27632865ca92dec3b2c165676678455eaa838ddfce3650"
+  }
+}

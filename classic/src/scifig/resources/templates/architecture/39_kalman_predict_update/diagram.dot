@@ -1,0 +1,17 @@
+digraph Kalman {
+  graph [rankdir=LR, bgcolor="white", nodesep=0.4, ranksep=0.55];
+  node [shape=box, style="rounded,filled", fillcolor="#E6E9EE", fontname="DejaVu Sans"];
+  edge [color="#333333", fontname="DejaVu Sans", fontsize=10];
+  predict [label="Predict\nstate and covariance", fillcolor="#DCEBF5"];
+  correct [label="Correct\ninnovation and gain", fillcolor="#D9EFE3"];
+  output [label="Posterior estimate", fillcolor="#FBE8D3"];
+  observation [label="Observation"];
+  delay [label="Next time step"];
+  adapt [label="Optional noise adaptation", style="rounded,dashed"];
+  predict -> correct [label="prior"];
+  observation -> correct [label="z"];
+  correct -> output;
+  correct -> delay -> predict;
+  adapt -> predict [label="Q", style=dashed, color="#B84F0B"];
+  adapt -> correct [label="R", style=dashed, color="#B84F0B"];
+}

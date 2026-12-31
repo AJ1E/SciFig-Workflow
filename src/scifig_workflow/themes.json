@@ -1,0 +1,5 @@
+{
+  "paper": {"font.size": 10, "axes.spines.top": false, "axes.spines.right": false, "axes.edgecolor": "#536577", "axes.labelcolor": "#1b354e", "text.color": "#1b354e", "axes.titleweight": "bold", "axes.titlepad": 12, "legend.frameon": false},
+  "mono": {"font.size": 10, "axes.spines.top": false, "axes.spines.right": false, "legend.frameon": false},
+  "talk": {"font.size": 14, "axes.spines.top": false, "axes.spines.right": false, "axes.titleweight": "bold", "legend.frameon": false}
+}

@@ -1,0 +1,35 @@
+{
+  "case": "outage",
+  "rows": 64,
+  "seed": 42,
+  "synthetic": true,
+  "statistic": "Observed river temperature in degrees Celsius at each available hour.",
+  "processing": "Connect consecutive hourly observations. Leave a gap across missing hours and do not interpolate temperatures.",
+  "command": "scifig-workflow gallery --case outage --seed 42 --dpi 300 --out figures",
+  "input_sha256": "39be3e6331edce6255950d3f33ca0fb2baf33fef4613061bea34bbc1fc303e83",
+  "input": "data.csv",
+  "script": "cases.py",
+  "script_sha256": "a3a2821a3598a0f1a4290f02c74095603e4783b0edbe1df7af658986d5c8e335",
+  "python": "3.12.10",
+  "versions": {
+    "scifig-workflow": "0.1.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.6.0",
+    "Pillow": "13.0.0",
+    "pypdf": "7.4.2"
+  },
+  "size_mm": [
+    182.88,
+    111.76
+  ],
+  "dpi": 300,
+  "issues": [],
+  "files": {
+    "data.csv": "39be3e6331edce6255950d3f33ca0fb2baf33fef4613061bea34bbc1fc303e83",
+    "figure.pdf": "0d189c65fed1ea63182d846fdc613dde85ee1bc078f8971822d907a5c14bd722",
+    "figure.png": "e31c7cad1963879f1173349f29907ec59efac1fe7cee02133565f839467115db",
+    "figure.svg": "97d1294162458ce83254d3ca168af167c7bbb8223f39ad430554a8919740dfca",
+    "outlined.svg": "ad579a9109f5a35a948c12c414a0ffe0da460ead7ad4a45d7982ffde4f2cf662",
+    "thumb.png": "29bff021e9c833d2146ae845e77c87d8169388ddb88f7bc663da2e19f409cbf1"
+  }
+}

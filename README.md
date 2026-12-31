@@ -1,0 +1,70 @@
+# SciFig Workflow
+
+Turn a CSV into an editable scientific figure and check it at the size readers will see.
+
+**English** | [简体中文](README.zh-CN.md)
+
+[First figure](#first-figure) · [Use your CSV](docs/tutorial.md) · [Gallery](docs/gallery.md) · [Before and after](docs/comparison.md) · [Submission checks](docs/journals.md)
+
+[![Paired responses, mean learning curve with a standard deviation band, and seasonal water temperature anomalies.](assets/cover.png)](docs/gallery.md)
+
+## First figure
+
+With Python 3.11+ in a [fresh virtual environment](docs/install.md), run
+
+```sh
+git clone https://github.com/AJ1E/SciFig-Workflow.git
+cd SciFig-Workflow
+python -m pip install .
+scifig-workflow gallery --case paired --out figures
+```
+
+Open [the result](gallery/paired/figure.png) or look in `figures/paired/` for PDF, editable and outlined SVG, PNG, the input table and a manifest. No data download, account, AI service or TeX installation is needed to draw.
+
+## Try your own table
+
+Start with [ten rows](src/scifig_workflow/sample.csv). Map column names directly. The blank temperature at minute 10 leaves a visible gap.
+
+```sh
+scifig-workflow sample example.csv
+scifig-workflow plot example.csv --x minute --y temperature_C --group site --xlabel "Time (min)" --ylabel "Temperature (°C)" --width-mm 88.9 --out out
+scifig-workflow check out/figure.pdf --width-mm 88.9
+```
+
+[Change labels, units, groups and intervals](docs/tutorial.md) · [Interpret the checks](docs/checks.md) · [Troubleshooting](docs/faq.md)
+
+## Find a figure
+
+These [12 worked examples](docs/gallery.md) use deterministic synthetic data. Each page links to the table, plotting code and downloadable files.
+
+| [Learning across eight trials](docs/cases/band.md) | [Seasonal temperature anomalies](docs/cases/heatmaps.md) |
+| :--- | :--- |
+| [![Individual curves, mean and sample standard deviation](gallery/band/thumb.png)](docs/cases/band.md) | [![Two sites share a −3 to +3 °C color scale](gallery/heatmaps/thumb.png)](docs/cases/heatmaps.md) |
+
+| [How large is the difference?](docs/cases/intervals.md) | [Who changed direction?](docs/cases/paired.md) |
+| :--- | :--- |
+| [![Differences in event rates with 95% confidence intervals](gallery/intervals/thumb.png)](docs/cases/intervals.md) | [![Ten response times fall and two rise](gallery/paired/thumb.png)](docs/cases/paired.md) |
+
+| [When navigation gets noisy](docs/cases/kalman.md) | [Does a straight line fit?](docs/cases/residuals.md) |
+| :--- | :--- |
+| [![Fixed and adaptive filters during a noisy interval](gallery/kalman/thumb.png)](docs/cases/kalman.md) | [![An arch in the residuals suggests curvature](gallery/residuals/thumb.png)](docs/cases/residuals.md) |
+
+## Same observations, different questions
+
+| Matplotlib baseline | SciFig redraw |
+| :--- | :--- |
+| [![Twelve connected pairs in one color](assets/paired-before.png)](gallery/paired/baseline.png) | [![Triangles mark the two participants who slowed down](gallery/paired/thumb.png)](gallery/paired/figure.png) |
+
+Both show all 24 observations on identical axes. Both connect each pair. Orange triangles highlight the **two of twelve** participants who got slower. In the [interval example](docs/comparison.md), the redraw adds six numerical estimates and bounds for precise lookup. These are four controlled reconstructions on synthetic inputs. No historical adoption claim is implied.
+
+## Go further
+
+- Rebuild all cases with `scifig-workflow gallery --out figures`. The [Python API](docs/tutorial.md) uses the same renderer.
+- For 48 additional templates, 11 themes and domain modules see [Classic](classic/README.md). Install it separately. Many templates use Chinese labels and require a compatible font.
+- Optional [project-local Agent skills](skills/README.md) cover planning, statistical checks, design and review. No assistant is required.
+- Python 3.11+ on Windows and Linux is the CI target. Use the workflows in a new environment to avoid the unrelated PyPI project named `scifig`. Check [release scope](docs/scope.md) before migrating.
+- Automated checks cannot establish independence, validate experimental claims or guarantee journal acceptance. Keep private data and identifying labels out of shared files.
+
+## Cite and contribute
+
+Use the [citation metadata](CITATION.cff) and record your release tag. [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Contribution guide](CONTRIBUTING.md) · [Report a problem](https://github.com/AJ1E/SciFig-Workflow/issues/new/choose)

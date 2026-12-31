@@ -1,0 +1,26 @@
+version: "2.0.0"
+project_name: "SciFig Classic"
+default_style: "chinese_academic"
+default_journal: "chinese_academic"
+default_formats:
+  - "png"
+  - "svg"
+  - "pdf"
+default_dpi: 600
+svg_fonttype: "path"       # "path" for exact cross-machine rendering; "none" for editable text in Inkscape
+pdf_fonttype: 42           # Embed TrueType fonts (avoid Type 3)
+prefer_inkscape_pdf: false # When true and Inkscape is installed, export PDF via Inkscape from SVG
+offline_capable: true
+audit:
+  pass_threshold: 90
+  target_key_figure: 95
+  revise_below: 85
+  weights:
+    data_accuracy: 25
+    scientific_expression: 20
+    visual_design: 15
+    typography_layout: 10
+    statistical_rigor: 10
+    accessibility: 5
+    export_quality: 5
+    reproducibility: 10

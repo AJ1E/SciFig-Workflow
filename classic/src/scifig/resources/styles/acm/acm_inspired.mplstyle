@@ -1,0 +1,56 @@
+# Compiled by SciFig v3.0 from config/design_tokens.yaml (venue: acm_inspired)
+# Display Name : ACM Inspired
+# Widths (mm)  : single=84.5, double=175.0
+# Note         : Accessible, crisp sans-serif style inspired by ACM TAPS (high contrast, SciFig palette, >=7.5 pt, alt text encouraged).
+font.size: 8.5
+axes.titlesize: 9.0
+axes.labelsize: 8.5
+axes.titleweight: normal
+axes.labelweight: normal
+axes.titlepad: 7.0
+axes.spines.top: False
+axes.spines.right: False
+axes.spines.left: True
+axes.spines.bottom: True
+axes.linewidth: 0.55
+axes.edgecolor: 374151
+axes.labelcolor: 111827
+text.color: 111827
+xtick.color: 374151
+ytick.color: 374151
+xtick.labelsize: 7.5
+ytick.labelsize: 7.5
+xtick.major.size: 2.8
+ytick.major.size: 2.8
+xtick.minor.size: 1.5
+ytick.minor.size: 1.5
+xtick.major.width: 0.55
+ytick.major.width: 0.55
+xtick.direction: out
+ytick.direction: out
+xtick.top: False
+ytick.right: False
+lines.linewidth: 1.45
+lines.markersize: 4.2
+legend.frameon: False
+legend.facecolor: white
+legend.edgecolor: E5E7EB
+legend.framealpha: 0.92
+legend.fontsize: 7.5
+grid.color: E5E7EB
+grid.linewidth: 0.35
+grid.linestyle: -
+grid.alpha: 0.85
+axes.grid: True
+axes.grid.axis: y
+axes.axisbelow: True
+axes.prop_cycle: cycler('color', ['09699E', 'B84F0B', '1B8A6B', '7C4D9E', 'C48A1A', '576373', 'B03060'])
+figure.facecolor: white
+axes.facecolor: white
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: path
+savefig.dpi: 600
+savefig.facecolor: white
+savefig.bbox: standard
+axes.unicode_minus: True

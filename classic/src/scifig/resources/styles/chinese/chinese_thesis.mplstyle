@@ -1,0 +1,57 @@
+# Compiled by SciFig v3.0 from config/design_tokens.yaml (venue: chinese_thesis)
+# Display Name : Chinese Thesis
+# Widths (mm)  : single=75.0, double=140.0
+# Illustrative layout only
+# Note         : Formal Chinese Master/PhD thesis serif style (SimSun + Times New Roman + STIX, enclosed box, inward ticks).
+font.size: 9.5
+axes.titlesize: 10.5
+axes.labelsize: 9.5
+axes.titleweight: normal
+axes.labelweight: normal
+axes.titlepad: 7.0
+axes.spines.top: True
+axes.spines.right: True
+axes.spines.left: True
+axes.spines.bottom: True
+axes.linewidth: 0.65
+axes.edgecolor: 111827
+axes.labelcolor: 111827
+text.color: 111827
+xtick.color: 374151
+ytick.color: 374151
+xtick.labelsize: 9.0
+ytick.labelsize: 9.0
+xtick.major.size: 2.8
+ytick.major.size: 2.8
+xtick.minor.size: 1.5
+ytick.minor.size: 1.5
+xtick.major.width: 0.65
+ytick.major.width: 0.65
+xtick.direction: in
+ytick.direction: in
+xtick.top: False
+ytick.right: False
+lines.linewidth: 1.55
+lines.markersize: 4.5
+legend.frameon: True
+legend.facecolor: white
+legend.edgecolor: B8C2CC
+legend.framealpha: 0.92
+legend.fontsize: 9.0
+grid.color: E5E7EB
+grid.linewidth: 0.45
+grid.linestyle: --
+grid.alpha: 0.85
+axes.grid: True
+axes.grid.axis: both
+axes.axisbelow: True
+axes.prop_cycle: cycler('color', ['1F5E8B', 'C05621', '2A7B6F', '6B4C9A', 'B7831B', '52606D', 'A83256', '3E7C4A'])
+figure.facecolor: white
+axes.facecolor: white
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: path
+savefig.dpi: 600
+savefig.facecolor: white
+savefig.bbox: standard
+axes.unicode_minus: True

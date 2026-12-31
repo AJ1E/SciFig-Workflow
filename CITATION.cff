@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: SciFig Workflow
+message: Cite the release and identify the scripts and data used.
+authors:
+  - name: AJ1E
+license: MIT
+repository-code: https://github.com/AJ1E/SciFig-Workflow
+version: 0.1.0

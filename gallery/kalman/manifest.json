@@ -1,0 +1,35 @@
+{
+  "case": "kalman",
+  "rows": 120,
+  "seed": 42,
+  "synthetic": true,
+  "statistic": "Signed position errors in meters for GNSS and two constant-velocity Kalman filters. The band spans ±1 reported standard deviation around zero.",
+  "processing": "Subtract the reference position from each observation and each supplied estimate. The simulation compares a fixed measurement variance R with a time-varying R equal to the square of the receiver's reported position standard deviation. Only evaluation uses the simulated truth.",
+  "command": "scifig-workflow gallery --case kalman --seed 42 --dpi 300 --out figures",
+  "input_sha256": "6282955916858e880a12a302b625b35adb5e5765782dfa3e96f15bcfdd373a60",
+  "input": "data.csv",
+  "script": "cases.py",
+  "script_sha256": "a3a2821a3598a0f1a4290f02c74095603e4783b0edbe1df7af658986d5c8e335",
+  "python": "3.12.10",
+  "versions": {
+    "scifig-workflow": "0.1.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.6.0",
+    "Pillow": "13.0.0",
+    "pypdf": "7.4.2"
+  },
+  "size_mm": [
+    182.88,
+    111.76
+  ],
+  "dpi": 300,
+  "issues": [],
+  "files": {
+    "data.csv": "6282955916858e880a12a302b625b35adb5e5765782dfa3e96f15bcfdd373a60",
+    "figure.pdf": "fa1100af47b407f5883dbb9362ec6adb67d4859429e17e240a20926cc94645d6",
+    "figure.png": "83485f68958c1783b343127f36a0df5194684c394b94ba60d3c61b652dc99f40",
+    "figure.svg": "e23068e9ce1df2d2901d396477590ec3557df7319bf77f1c99255b0f82f1a59a",
+    "outlined.svg": "0169d208b84ed489b16be338ec682f26b53b3dc58864a30801bfb883e44cd0f1",
+    "thumb.png": "9fe3a2fc88357c8986979a035e60af4fbfdf5d15da5a5ec78c3a706e9c814b72"
+  }
+}

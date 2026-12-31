@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scifig-workflow"
+version = "0.1.0"
+description = "Make, inspect and reproduce scientific figures from tables"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+readme = "PACKAGE.md"
+dependencies = ["matplotlib>=3.9,<4", "numpy>=1.26,<3", "Pillow>=10", "pypdf>=5,<8"]
+
+[project.urls]
+Repository = "https://github.com/AJ1E/SciFig-Workflow"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "markdown-it-py>=3"]
+
+[project.scripts]
+scifig-workflow = "scifig_workflow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["scifig_workflow*"]
+
+[tool.setuptools.package-data]
+scifig_workflow = ["*.json", "*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

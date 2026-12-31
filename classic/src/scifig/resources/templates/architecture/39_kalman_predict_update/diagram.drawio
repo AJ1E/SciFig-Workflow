@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="d1" name="卡尔曼滤波预测-更新闭环">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654">
+      <root>
+        <mxCell id="0" value="" style="" parent="1" />
+        <mxCell id="1" value="" style="" parent="0" />
+        <mxCell id="pred" value="预测步（时间更新） x̂(k|k-1)=F·x̂(k-1|k-1) P(k|k-1)=F·P·Fᵀ+Q" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBF5;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="60" y="80" width="320" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="upd" value="更新步（量测更新） 新息 νk=zk−H·x̂(k|k-1)；增益 Kk 后验 x̂(k|k), Pk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D9EFE3;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="460" y="80" width="340" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="out" value="输出：状态估计 x̂(k|k) + Pk" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBE8D3;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="880" y="80" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="meas" value="量测输入 zk（传感器观测）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6E9EE;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="880" y="300" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="delay" value="延迟 z⁻¹（后验反馈至下轮预测）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="300" y="300" width="320" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="akf" value="AKF 自适应估计（虚线，可选） 由新息协方差估计 R̂k、Q̂k" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="60" y="300" width="320" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="k1" value="先验 x̂(k|k-1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="pred" target="upd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="upd" target="out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k3" value="zk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="meas" target="upd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="upd" target="delay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="delay" target="pred">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k6" value="Q̂k" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B84F0B;dashed=1;" parent="1" edge="1" source="akf" target="pred">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k7" value="R̂k" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B84F0B;dashed=1;" parent="1" edge="1" source="akf" target="upd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

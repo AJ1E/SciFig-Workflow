@@ -1,0 +1,114 @@
+# Unified Style Registry for SciFig Classic v3.0.0
+styles:
+  academic_default:
+    display_name: "Academic Default"
+    mplstyle: "styles/academic/academic_default.mplstyle"
+    font_profile: "sans_zh"
+    default_width_mm: 140.0
+    single_col_mm: 85.0
+    double_col_mm: 170.0
+    palette: "scifig_v1"
+    compliance: "illustrative"
+    description: "Balanced illustrative default for English & Chinese scientific plots."
+  nature_inspired:
+    display_name: "Nature Inspired"
+    mplstyle: "styles/nature/nature_inspired.mplstyle"
+    font_profile: "sans_en"
+    default_width_mm: 89.0
+    single_col_mm: 89.0
+    double_col_mm: 183.0
+    palette: "scifig_v1"
+    compliance: "illustrative"
+    description: "Compact sans-serif style inspired by Nature Portfolio (89/183 mm, 6.5-7 pt)."
+  ieee_inspired:
+    display_name: "IEEE Inspired"
+    mplstyle: "styles/ieee/ieee_inspired.mplstyle"
+    font_profile: "serif_en"
+    default_width_mm: 88.9
+    single_col_mm: 88.9
+    double_col_mm: 182.0
+    palette: "scifig_v1"
+    compliance: "illustrative"
+    description: "Enclosed serif style with inward ticks inspired by IEEE Transactions (88.9/182 mm)."
+  acm_inspired:
+    display_name: "ACM Inspired"
+    mplstyle: "styles/acm/acm_inspired.mplstyle"
+    font_profile: "sans_en"
+    default_width_mm: 84.5
+    single_col_mm: 84.5
+    double_col_mm: 175.0
+    palette: "scifig_v1"
+    compliance: "illustrative"
+    requires_alt_text: true
+    min_font_pt: 7.5
+    description: "Accessible sans-serif style inspired by ACM TAPS (84.5/175 mm, >=7.5 pt, alt text encouraged)."
+  neurips_inspired:
+    display_name: "NeurIPS Inspired"
+    mplstyle: "styles/neurips/neurips_inspired.mplstyle"
+    font_profile: "sans_en"
+    default_width_mm: 139.7
+    single_col_mm: 82.5
+    double_col_mm: 139.7
+    palette: "scifig_v1"
+    compliance: "illustrative"
+    description: "Clean ML conference style for NeurIPS (5.5 in) / ICML / ICLR (>=8 pt, SciFig palette)."
+  chinese_academic:
+    display_name: "Chinese Academic"
+    mplstyle: "styles/chinese/chinese_academic.mplstyle"
+    font_profile: "sans_zh"
+    default_width_mm: 140.0
+    single_col_mm: 75.0
+    double_col_mm: 140.0
+    palette: "scifig_v1"
+    compliance: "illustrative"
+    description: "SciFig v1.0 heritage Chinese academic sans-serif style (140 mm, 8.5 pt)."
+  chinese_thesis:
+    display_name: "Chinese Thesis"
+    mplstyle: "styles/chinese/chinese_thesis.mplstyle"
+    font_profile: "serif_zh"
+    default_width_mm: 140.0
+    single_col_mm: 75.0
+    double_col_mm: 140.0
+    palette: "academic_chinese_muted"
+    compliance: "illustrative"
+    description: "Formal Chinese thesis serif style (Songti/Noto Serif SC + Times New Roman, 9.5-10 pt)."
+  minimal_scientific:
+    display_name: "Minimal Scientific"
+    mplstyle: "styles/academic/minimal_scientific.mplstyle"
+    font_profile: "sans_zh"
+    default_width_mm: 140.0
+    single_col_mm: 85.0
+    double_col_mm: 170.0
+    palette: "scifig_v1"
+    compliance: "illustrative"
+    description: "Tufte & Rougier inspired ultra-clean minimalist data-ink style."
+  colorblind_friendly:
+    display_name: "Distinct Line Patterns"
+    mplstyle: "styles/academic/colorblind_friendly.mplstyle"
+    font_profile: "sans_zh"
+    default_width_mm: 140.0
+    single_col_mm: 85.0
+    double_col_mm: 170.0
+    palette: "scifig_v1"
+    compliance: "illustrative"
+    description: "SciFig colors paired with alternating line patterns."
+  grayscale_print:
+    display_name: "Grayscale Print"
+    mplstyle: "styles/academic/grayscale_print.mplstyle"
+    font_profile: "serif_en"
+    default_width_mm: 88.9
+    single_col_mm: 88.9
+    double_col_mm: 182.0
+    palette: "grayscale_print"
+    compliance: "illustrative"
+    description: "High-contrast monochrome print style with distinct luminance and dash patterns."
+  academic_presentation:
+    display_name: "Academic Presentation"
+    mplstyle: "styles/presentation/academic_presentation.mplstyle"
+    font_profile: "sans_zh"
+    default_width_mm: 240.0
+    single_col_mm: 120.0
+    double_col_mm: 240.0
+    palette: "scifig_v1"
+    compliance: "illustrative"
+    description: "High-legibility 16:9 slide and academic talk style (12-14 pt)."

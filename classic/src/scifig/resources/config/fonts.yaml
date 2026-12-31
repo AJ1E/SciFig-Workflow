@@ -1,0 +1,30 @@
+# Cross-platform & Windows scientific font fallback stacks (no pirated commercial fonts)
+profiles:
+  sans_en:
+    primary: ["Arial", "Liberation Sans", "DejaVu Sans"]
+    mathtext_fontset: "dejavusans"
+    description: "Clean sans-serif for Nature/Science/NeurIPS/Presentation figures (Helvetica legal equivalent: Arial / Liberation Sans / DejaVu Sans)"
+  serif_en:
+    primary: ["Times New Roman", "STIXGeneral", "DejaVu Serif"]
+    mathtext_fontset: "stix"
+    description: "Classic serif for IEEE / ACM / traditional journals"
+  sans_zh:
+    primary: ["DejaVu Sans", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "SimHei"]
+    cjk_candidates: ["Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "SimHei"]
+    mathtext_fontset: "dejavusans"
+    description: "Chinese academic sans-serif (Microsoft YaHei on Windows; Noto Sans CJK SC on Linux; avoids VF weight-100 hairline issue)"
+  serif_zh:
+    primary: ["Times New Roman", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", "DejaVu Serif"]
+    cjk_candidates: ["SimSun", "Noto Serif CJK SC", "Source Han Serif SC"]
+    mathtext_fontset: "stix"
+    description: "Chinese thesis serif (SimSun + Times New Roman on Windows; Noto Serif CJK SC on Linux)"
+
+glyph_verification_chars:
+  chinese: "实验结果配对均值差置信区间时间序列误差对比"
+  english: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+  greek: "αβγδεζηθλμνξπρστφχψωΓΔΘΛΞΠΣΦΨΩ"
+  math: "+−×÷±≤≥≈≠∞∑∏√∂∇∈∉⊂∪∩"
+
+pdf_fonttype: 42
+ps_fonttype: 42
+axes_unicode_minus: true

@@ -1,0 +1,15 @@
+digraph flowchart {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fillcolor="#DCEBF5"];
+  start [label="开始：输入数据 / 参数"];
+  prep [label="1. 数据预处理与合法性检查"];
+  init [label="2. 初始化：参数、超参数、随机种子"];
+  iter [label="3. 迭代计算：更新参数/状态", fillcolor="#D9EFE3"];
+  cond [label="满足收敛准则？或达最大迭代次数？", shape=diamond, fillcolor="#FBE8D3"];
+  post [label="4. 后处理：评估、裁剪、保存结果"];
+  end [label="输出结果与运行日志（结束）", fillcolor="#E6E9EE"];
+  start -> prep -> init -> iter -> cond;
+  cond -> iter [label="否", color="#B84F0B"];
+  cond -> post [label="是"];
+  post -> end;
+}

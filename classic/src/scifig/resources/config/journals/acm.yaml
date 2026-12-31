@@ -1,0 +1,21 @@
+# Illustrative dimensions only. Check current venue instructions separately.
+name: ACM Computing Journals & Conferences (Inspired)
+widths_mm:
+  single: 84.5
+  double: 175.0
+max_height_mm: 230.0
+font_family: sans_en
+font_size_pt:
+  min: 7.5
+  recommended_body: 8.5
+  recommended_label: 9.0
+  panel_label: 9.0
+panel_label_style: lowercase_paren
+preferred_formats:
+- pdf
+- eps
+- png
+min_dpi_raster: 300
+min_dpi_lineart: 600
+color_mode: RGB
+compliance_level: illustrative

@@ -1,0 +1,47 @@
+# SciFig v3.0 Composable Component & Vector Library Registry
+version: "3.0.0"
+
+plotting_primitives:
+  module: "scifig.components.primitives"
+  composer: "scifig.components.composer.FigureComposer"
+  spec_schema: "config/figure_spec.schema.json"
+  count: 15
+  items:
+    - {id: "line", class: "LineLayer", description: "Single/multi-series lines with direct labels and optional uncertainty bands"}
+    - {id: "scatter", class: "ScatterLayer", description: "Scatter, strip/beeswarm, and paired point comparisons"}
+    - {id: "bar", class: "BarLayer", description: "Vertical/horizontal bars with zero-baseline enforcement and value labels"}
+    - {id: "interval", class: "IntervalLayer", description: "Forest/point-interval plots (95% CI, bootstrap, circular block bootstrap, IQR)"}
+    - {id: "distribution", class: "DistributionLayer", description: "Raincloud, violin, boxplot, half-KDE, and ECDF distributions"}
+    - {id: "density", class: "DensityLayer", description: "1D KDE and 2D kernel density / hexbin plots"}
+    - {id: "heatmap", class: "HeatmapLayer", description: "Perceptually uniform sequential/diverging heatmaps with contrast-aware text"}
+    - {id: "contour", class: "ContourLayer", description: "Filled and line iso-contours for scalar fields"}
+    - {id: "trajectory", class: "TrajectoryLayer", description: "2D trajectories with start/end markers, arrows, and time-color encoding"}
+    - {id: "reference", class: "ReferenceLayer", description: "Zero lines, thresholds, shaded windows, and causal walls"}
+    - {id: "annotation", class: "AnnotationLayer", description: "Leader-line callouts, summary badges, and math annotations"}
+    - {id: "facet", class: "FacetLayer", description: "Small-multiples shared-axis grid faceting"}
+    - {id: "inset", class: "InsetLayer", description: "Local zoom inset axes with connector marks"}
+    - {id: "diagram", class: "DiagramLayer", description: "Vector block/flow diagram embedding inside Matplotlib panels"}
+    - {id: "scene3d", class: "Scene3DLayer", description: "3D trajectories, pose triads, ellipsoids, and 2D shadow projections"}
+
+vector_schematic_backends:
+  module: "scifig.backends"
+  routes:
+    - id: "route_a_d2"
+      backend: "scifig.backends.d2_backend"
+      engine: "D2 (ELK layout)"
+      use_cases: ["Distributed systems", "Spark DAG", "Software architecture", "Data pipelines"]
+    - id: "route_b_typst_cetz"
+      backend: "scifig.backends.typst_backend"
+      engine: "Typst with user-supplied dependencies"
+      use_cases: ["Neural architectures", "Tensor ops", "Attention & SVD", "Kalman/math mechanisms"]
+    - id: "route_c_svg_inkscape"
+      backend: "scifig.backends.svg_backend"
+      engine: "SchematicCanvas + Inkscape"
+      use_cases: ["Custom scientific schematics", "Graphical abstracts", "Editable + outlined SVG/PDF"]
+
+domain_modules:
+  - {id: "kalman", module: "scifig.domains.kalman", templates: ["41_nees_nis_consistency", "42_error_ellipse_ellipsoid"]}
+  - {id: "federated", module: "scifig.domains.federated", templates: ["32_fl_rounds_accuracy", "33_fl_client_heterogeneity", "34_fl_non_iid_heatmap", "35_fl_comm_cost_perf"]}
+  - {id: "timeseries", module: "scifig.domains.timeseries", templates: ["43_anomaly_event_timeline"]}
+  - {id: "control_viz", module: "scifig.domains.control_viz", templates: ["44_bode_nyquist_control", "45_state_space_phase"]}
+  - {id: "robotics", module: "scifig.domains.robotics", templates: ["46_se3_pose_trajectory", "47_pointcloud_path_planning", "48_action_filmstrip_sequence"]}

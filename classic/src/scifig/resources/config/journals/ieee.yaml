@@ -1,0 +1,22 @@
+# Illustrative dimensions only. Check current venue instructions separately.
+name: IEEE Transactions / Conferences (Inspired)
+widths_mm:
+  single: 88.9
+  double: 182.0
+max_height_mm: 240.0
+font_family: serif_en
+font_size_pt:
+  min: 8.0
+  recommended_body: 8.5
+  recommended_label: 9.0
+  panel_label: 9.0
+panel_label_style: lowercase_paren
+preferred_formats:
+- pdf
+- eps
+- tiff
+- png
+min_dpi_raster: 300
+min_dpi_lineart: 600
+color_mode: RGB
+compliance_level: illustrative

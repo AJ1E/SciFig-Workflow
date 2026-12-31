@@ -1,0 +1,35 @@
+{
+  "case": "residuals",
+  "rows": 40,
+  "seed": 42,
+  "synthetic": true,
+  "statistic": "Observed response minus fitted response, plotted against fitted response in millivolts.",
+  "processing": "Fit one ordinary least squares line with an intercept to response versus standard concentration. Subtract each prediction from the corresponding observation.",
+  "command": "scifig-workflow gallery --case residuals --seed 42 --dpi 300 --out figures",
+  "input_sha256": "4cfc82e815796ac337447039636c6fa78ae8ddee3ef5244c0cd956d9702307b2",
+  "input": "data.csv",
+  "script": "cases.py",
+  "script_sha256": "a3a2821a3598a0f1a4290f02c74095603e4783b0edbe1df7af658986d5c8e335",
+  "python": "3.12.10",
+  "versions": {
+    "scifig-workflow": "0.1.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.6.0",
+    "Pillow": "13.0.0",
+    "pypdf": "7.4.2"
+  },
+  "size_mm": [
+    182.88,
+    111.76
+  ],
+  "dpi": 300,
+  "issues": [],
+  "files": {
+    "data.csv": "4cfc82e815796ac337447039636c6fa78ae8ddee3ef5244c0cd956d9702307b2",
+    "figure.pdf": "c93b8dfeafc6e9d61fdbbead360e72b486002f02bf69e6ddf4bd1b482ecc6b4f",
+    "figure.png": "e163232e6805749bbd33a5924682fa27e668f56c82c5ff4187bdae9f9b2c61d6",
+    "figure.svg": "1118799cbde36b6debaa22d1a7e5bb87b2da9165c45e9c2ae626858cb0ad056a",
+    "outlined.svg": "68cb44b5579a8a08b834975df310599e8300e04086c5ce2d4a3d6121331d5728",
+    "thumb.png": "d0fa5c6c3ce0813f46bd03177da6b63ad60cc8950aaac80f4739ce820275fad5"
+  }
+}

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="d1" name="数据处理与训练推理全流程">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654">
+      <root>
+        <mxCell id="0" value="" style="" parent="1" />
+        <mxCell id="1" value="" style="" parent="0" />
+        <mxCell id="raw" value="原始数据：采集 / 入库" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBF5;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="40" y="60" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="split" value="防泄漏切分：Train / Val / Test 按主体切分，禁止跨集拟合" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E8;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="290" y="50" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="train" value="模型训练（仅 Train 集拟合）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D9EFE3;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="620" y="60" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="val" value="验证 / 早停（仅 Val 集选择）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D9EFE3;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="910" y="60" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="test" value="最终评估（Test 仅评一次）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBE8D3;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="60" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="frozen" value="Frozen Weights（冻结权重）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBE8D3;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="910" y="220" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="req" value="在线请求：实时数据" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="40" y="380" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="prep" value="预处理（与训练一致）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="290" y="380" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="infer" value="冻结模型推理（不更新参数）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="580" y="380" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="输出与后处理：预测 / 告警" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="890" y="380" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="mon" value="监控与漂移检测（异常回流离线）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="380" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="raw" target="split">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="split" target="train">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="train" target="val">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="val" target="test">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h1" value="选定最佳 checkpoint" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="val" target="frozen">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" value="权重交接（冻结）" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B84F0B;dashed=1;" parent="1" edge="1" source="frozen" target="infer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#B84F0B;" parent="1" edge="1" source="req" target="prep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#B84F0B;" parent="1" edge="1" source="prep" target="infer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#B84F0B;" parent="1" edge="1" source="infer" target="post">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#B84F0B;" parent="1" edge="1" source="post" target="mon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

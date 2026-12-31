@@ -1,0 +1,903 @@
+# =============================================================================
+# SciFig v3.0 — Scientific Visual Design Token System
+# Architecture: W3C Design Tokens Community Group (DTCG 2025.10) inspired
+# Layers:
+#   1. primitives  — immutable physical values (colors, pt scales, strokes, mm)
+#   2. semantic    — scientific meaning & domain method encodings
+#   3. components  — plot & diagram element defaults referencing Layers 1-2
+#   4. venues      — 11 publication themes separating visual_reference from
+#                    layout_defaults
+# =============================================================================
+schema: "w3c-dtcg-inspired/2025.10"
+version: "3.0.0"
+updated: "2026-12-29"
+
+# -----------------------------------------------------------------------------
+# LAYER 1: PRIMITIVES
+# -----------------------------------------------------------------------------
+primitives:
+  color:
+    # 4-level neutral ink scale + surfaces (high-contrast print & screen)
+    ink_950: "#111827"        # Primary titles, ground truth, crisp ink
+    ink_700: "#374151"        # Axis labels, ticks, body text, spines
+    ink_500: "#6B7280"        # Secondary annotations, muted baselines
+    ink_200: "#E5E7EB"        # Subtle gridlines, hairline borders
+    surface_subtle: "#F8FAFC" # Soft diagram block / callout background
+    paper: "#FFFFFF"          # Pure white canvas & figure background
+
+    # Print/sRGB-safe scientific accents (all WCAG >= 3.0:1 on #FFFFFF)
+    blue_600: "#09699E"       # Primary accent / proposed method (CR 5.96)
+    orange_600: "#C85A17"     # Secondary contrast / comparison (CR 4.26)
+    teal_600: "#1B8A6B"       # Tertiary accent / positive / UKF (CR 4.29)
+    purple_600: "#7C4D9E"     # Quaternary accent / PF / MOON (CR 6.15)
+    amber_500: "#C48A1A"      # Highlight / caution / FedNova (CR 3.00)
+    crimson_600: "#B03060"    # Accentuate / adaptive_filter (CR 6.11)
+    alert_red: "#B91C1C"      # Anomaly / error / critical alert (CR 6.47)
+
+    # Named palette sequences used by venues
+    palettes:
+      scifig_v3:
+        - "#09699E"
+        - "#C85A17"
+        - "#1B8A6B"
+        - "#7C4D9E"
+        - "#C48A1A"
+        - "#6B7280"
+        - "#B03060"
+        - "#B91C1C"
+      scifig_v1:
+        - "#09699E"
+        - "#B84F0B"
+        - "#1B8A6B"
+        - "#7C4D9E"
+        - "#C48A1A"
+        - "#576373"
+        - "#B03060"
+        - "#3D7A3D"
+      academic_chinese_muted:
+        - "#1F5E8B"
+        - "#C05621"
+        - "#2A7B6F"
+        - "#6B4C9A"
+        - "#B7831B"
+        - "#52606D"
+        - "#A83256"
+        - "#3E7C4A"
+      grayscale_print:
+        - "#111827"
+        - "#4B5563"
+        - "#737373"
+        - "#262626"
+        - "#6B7280"
+
+  typography:
+    # Physical point sizes (base 140 mm reference canvas)
+    scale_pt:
+      micro: 6.5
+      tick: 7.8
+      body: 8.5
+      label: 8.5
+      title: 9.5
+      panel: 10.0
+
+    # Explicit minimal-bold weight policy:
+    # Reserve bold strictly for panel labels (a, b, c) and targeted callouts;
+    # keep titles, axis labels, ticks, and legends regular for print clarity.
+    weights:
+      policy: "minimal_bold"
+      body: "normal"
+      tick: "normal"
+      label: "normal"
+      title: "normal"
+      legend: "normal"
+      annotation: "normal"
+      emphasis: "semibold"
+      panel: "bold"
+
+    # Cross-platform CJK + EN + Math stacks
+    # Windows explicitly uses Microsoft YaHei / SimSun to avoid Noto VF weight-100 hairline rendering.
+    font_stacks:
+      sans_en:
+        family: ["Arial", "Liberation Sans", "DejaVu Sans"]
+        mathtext_fontset: "dejavusans"
+        note: "Helvetica legal equivalent for Nature/ACM/NeurIPS/Presentation figures."
+      serif_en:
+        family: ["Times New Roman", "STIXGeneral", "DejaVu Serif"]
+        mathtext_fontset: "stix"
+        note: "Classic print serif for IEEE and monochrome manuscripts."
+      sans_zh:
+        family: ["DejaVu Sans", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "SimHei"]
+        cjk_candidates: ["Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "SimHei"]
+        mathtext_fontset: "dejavusans"
+        note: "Windows uses Microsoft YaHei (avoids Noto Sans CJK VF hairline bug)."
+      serif_zh:
+        family: ["Times New Roman", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", "DejaVu Serif"]
+        cjk_candidates: ["SimSun", "Noto Serif CJK SC", "Source Han Serif SC"]
+        mathtext_fontset: "stix"
+        note: "Chinese thesis serif stack: SimSun + Times New Roman + STIX math."
+      mono:
+        family: ["DejaVu Sans Mono", "Consolas", "Liberation Mono", "Courier New"]
+        mathtext_fontset: "dejavusans"
+      math:
+        sans: "dejavusans"
+        serif: "stix"
+        cm: "cm"
+
+  # Strict stroke hierarchy (physical pt)
+  stroke_pt:
+    grid: 0.35
+    axis: 0.55
+    reference: 0.75
+    error_bar: 0.85
+    baseline_data: 1.05
+    focal_data: 1.55
+    arrow: 0.80
+
+  alpha:
+    scatter_overlap: 0.45
+    ci_band: 0.18
+    shade_region: 0.12
+    grid: 0.85
+
+  marker_pt:
+    micro: 2.5
+    small: 3.5
+    default: 4.5
+    large: 6.0
+    edge_width: 0.55
+
+  spacing_mm:
+    panel_gap_x: 6.0
+    panel_gap_y: 6.0
+    margin_outer: 2.5
+    title_pad_pt: 7.0
+    label_pad_pt: 4.0
+    tick_pad_pt: 3.0
+    legend_pad_pt: 4.0
+
+  radius_pt:
+    none: 0.0
+    subtle: 2.0
+    card: 4.0
+    pill: 8.0
+
+  arrow:
+    style: "-|>"
+    head_length_pt: 5.5
+    head_width_pt: 3.5
+    stroke_pt: "{primitives.stroke_pt.arrow}"
+    color: "{primitives.color.ink_700}"
+    shrink_pt: 2.0
+
+  canvas_ratios:
+    golden: 1.618
+    standard_4_3: 1.333
+    wide_16_9: 1.778
+    square: 1.0
+    tall_portrait: 0.75
+    panel_strip: 2.4
+
+# -----------------------------------------------------------------------------
+# LAYER 2: SEMANTIC TOKENS (Scientific Roles & Domain Method Encodings)
+# -----------------------------------------------------------------------------
+semantic:
+  # Core scientific roles
+  ground_truth:
+    color: "{primitives.color.ink_950}"
+    linestyle: "-"
+    marker: "none"
+    stroke_pt: "{primitives.stroke_pt.focal_data}"
+    alpha: 1.0
+    label: "Ground Truth"
+  truth:
+    color: "{primitives.color.ink_950}"
+    linestyle: "-"
+    marker: "none"
+    stroke_pt: "{primitives.stroke_pt.focal_data}"
+    alpha: 1.0
+    label: "Truth"
+  observation:
+    color: "{primitives.color.ink_500}"
+    linestyle: "none"
+    marker: "."
+    stroke_pt: "{primitives.stroke_pt.reference}"
+    alpha: "{primitives.alpha.scatter_overlap}"
+    label: "Observation"
+  estimate:
+    color: "{primitives.color.blue_600}"
+    linestyle: "-"
+    marker: "o"
+    stroke_pt: "{primitives.stroke_pt.focal_data}"
+    alpha: 1.0
+    label: "Estimate"
+  baseline:
+    color: "{primitives.color.ink_500}"
+    linestyle: "--"
+    marker: "s"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    alpha: 0.95
+    label: "Baseline"
+  proposed:
+    color: "{primitives.color.blue_600}"
+    linestyle: "-"
+    marker: "o"
+    stroke_pt: "{primitives.stroke_pt.focal_data}"
+    alpha: 1.0
+    label: "Proposed"
+  control:
+    color: "{primitives.color.ink_700}"
+    linestyle: ":"
+    marker: "^"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    alpha: 0.90
+    label: "Control"
+  highlighted:
+    color: "{primitives.color.orange_600}"
+    linestyle: "-"
+    marker: "D"
+    stroke_pt: "{primitives.stroke_pt.focal_data}"
+    alpha: 1.0
+    label: "Highlighted"
+  uncertainty:
+    color: "{primitives.color.blue_600}"
+    fill_alpha: "{primitives.alpha.ci_band}"
+    edge_stroke_pt: "{primitives.stroke_pt.grid}"
+    error_bar_stroke_pt: "{primitives.stroke_pt.error_bar}"
+    label: "95% CI"
+  missing_data:
+    color: "{primitives.color.ink_200}"
+    hatch: "///"
+    linestyle: ":"
+    alpha: 0.65
+    label: "Missing"
+  reference_line:
+    color: "{primitives.color.ink_500}"
+    linestyle: "--"
+    stroke_pt: "{primitives.stroke_pt.reference}"
+    alpha: 0.85
+    label: "Reference"
+  anomaly:
+    color: "{primitives.color.alert_red}"
+    linestyle: "none"
+    marker: "x"
+    stroke_pt: "{primitives.stroke_pt.focal_data}"
+    alpha: 1.0
+    label: "Anomaly"
+
+  # Domain: Kalman & Bayesian Filtering
+  KF:
+    color: "{primitives.color.blue_600}"
+    linestyle: "-"
+    marker: "o"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    label: "KF"
+  EKF:
+    color: "{primitives.color.orange_600}"
+    linestyle: "--"
+    marker: "s"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    label: "EKF"
+  UKF:
+    color: "{primitives.color.teal_600}"
+    linestyle: "-."
+    marker: "^"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    label: "UKF"
+  PF:
+    color: "{primitives.color.purple_600}"
+    linestyle: ":"
+    marker: "D"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    label: "PF"
+  adaptive_filter:
+    color: "{primitives.color.crimson_600}"
+    linestyle: "-"
+    marker: "v"
+    stroke_pt: "{primitives.stroke_pt.focal_data}"
+    label: "adaptive_filter"
+
+  # Domain: Federated Learning
+  FedAvg:
+    color: "{primitives.color.ink_500}"
+    linestyle: "--"
+    marker: "o"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    label: "FedAvg"
+  FedProx:
+    color: "{primitives.color.orange_600}"
+    linestyle: "-."
+    marker: "s"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    label: "FedProx"
+  SCAFFOLD:
+    color: "{primitives.color.teal_600}"
+    linestyle: ":"
+    marker: "^"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    label: "SCAFFOLD"
+  MOON:
+    color: "{primitives.color.purple_600}"
+    linestyle: "-"
+    marker: "D"
+    stroke_pt: "{primitives.stroke_pt.focal_data}"
+    label: "MOON"
+  FedNova:
+    color: "{primitives.color.amber_500}"
+    linestyle: "--"
+    marker: "P"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    label: "FedNova"
+
+  # Domain: Temporal & ML Data Splits
+  weekday:
+    color: "{primitives.color.blue_600}"
+    linestyle: "-"
+    marker: "o"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    label: "周一至五"
+  weekend:
+    color: "{primitives.color.orange_600}"
+    linestyle: "-"
+    marker: "D"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    label: "周末"
+  train:
+    color: "{primitives.color.blue_600}"
+    linestyle: "-"
+    marker: "none"
+    stroke_pt: "{primitives.stroke_pt.focal_data}"
+    label: "Train"
+  val:
+    color: "{primitives.color.orange_600}"
+    linestyle: "--"
+    marker: "none"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    label: "Validation"
+  test:
+    color: "{primitives.color.teal_600}"
+    linestyle: "-."
+    marker: "none"
+    stroke_pt: "{primitives.stroke_pt.baseline_data}"
+    label: "Test"
+
+# -----------------------------------------------------------------------------
+# LAYER 3: COMPONENTS
+# -----------------------------------------------------------------------------
+components:
+  axis:
+    facecolor: "{primitives.color.paper}"
+    edgecolor: "{primitives.color.ink_700}"
+    labelcolor: "{primitives.color.ink_950}"
+    tick_color: "{primitives.color.ink_700}"
+    spine_width_pt: "{primitives.stroke_pt.axis}"
+    spines_top: false
+    spines_right: false
+    spines_left: true
+    spines_bottom: true
+    tick_direction: "out"
+    tick_major_size_pt: 2.8
+    tick_minor_size_pt: 1.5
+    tick_major_width_pt: "{primitives.stroke_pt.axis}"
+    grid_enabled: true
+    grid_axis: "y"
+    grid_color: "{primitives.color.ink_200}"
+    grid_stroke_pt: "{primitives.stroke_pt.grid}"
+    grid_linestyle: "-"
+    grid_alpha: "{primitives.alpha.grid}"
+    title_pad_pt: "{primitives.spacing_mm.title_pad_pt}"
+    title_weight: "{primitives.typography.weights.title}"
+    label_weight: "{primitives.typography.weights.label}"
+
+  legend:
+    frameon: false
+    facecolor: "{primitives.color.paper}"
+    edgecolor: "{primitives.color.ink_200}"
+    framealpha: 0.92
+    fontsize_pt: "{primitives.typography.scale_pt.tick}"
+    fontweight: "{primitives.typography.weights.legend}"
+    handlelength: 1.8
+    columnspacing: 1.2
+    borderpad: 0.35
+
+  panel:
+    fontsize_pt: "{primitives.typography.scale_pt.panel}"
+    fontweight: "{primitives.typography.weights.panel}"
+    color: "{primitives.color.ink_950}"
+    style: "lowercase_bold"
+    offset_mm: [-2.0, 2.0]
+
+  annotation:
+    fontsize_pt: "{primitives.typography.scale_pt.tick}"
+    fontweight: "{primitives.typography.weights.annotation}"
+    color: "{primitives.color.ink_700}"
+    box_facecolor: "{primitives.color.surface_subtle}"
+    box_edgecolor: "{primitives.color.ink_200}"
+    box_radius_pt: "{primitives.radius_pt.subtle}"
+    leader_color: "{primitives.color.ink_500}"
+    leader_stroke_pt: "{primitives.stroke_pt.reference}"
+
+  confidence_band:
+    alpha: "{primitives.alpha.ci_band}"
+    edgecolor: "none"
+    linewidth_pt: 0.0
+    zorder: 2
+
+  heatmap:
+    sequential_cmap: "cmc.batlow"
+    diverging_cmap: "cmc.vik"
+    fallback_sequential_cmap: "viridis"
+    fallback_diverging_cmap: "RdBu_r"
+    cell_border_color: "{primitives.color.paper}"
+    cell_border_pt: 0.4
+    annotation_fontsize_pt: "{primitives.typography.scale_pt.micro}"
+    annotation_dark_text: "{primitives.color.ink_950}"
+    annotation_light_text: "{primitives.color.paper}"
+
+  network_block:
+    fill: "{primitives.color.surface_subtle}"
+    stroke: "{primitives.color.ink_700}"
+    stroke_pt: "{primitives.stroke_pt.reference}"
+    radius_pt: "{primitives.radius_pt.card}"
+    text_color: "{primitives.color.ink_950}"
+    fontsize_pt: "{primitives.typography.scale_pt.body}"
+    fontweight: "{primitives.typography.weights.body}"
+    accent_fill_alpha: 0.14
+
+  tensor:
+    fill: "{primitives.color.surface_subtle}"
+    stroke: "{primitives.color.blue_600}"
+    stroke_pt: "{primitives.stroke_pt.reference}"
+    radius_pt: "{primitives.radius_pt.subtle}"
+    dimension_fontsize_pt: "{primitives.typography.scale_pt.micro}"
+    dimension_color: "{primitives.color.ink_500}"
+    depth_offset_pt: 3.0
+
+  arrow:
+    style: "{primitives.arrow.style}"
+    color: "{primitives.color.ink_700}"
+    stroke_pt: "{primitives.stroke_pt.arrow}"
+    head_length_pt: "{primitives.arrow.head_length_pt}"
+    head_width_pt: "{primitives.arrow.head_width_pt}"
+    shrink_pt: "{primitives.arrow.shrink_pt}"
+
+  inset:
+    facecolor: "{primitives.color.paper}"
+    edgecolor: "{primitives.color.ink_700}"
+    stroke_pt: "{primitives.stroke_pt.axis}"
+    connector_color: "{primitives.color.ink_500}"
+    connector_stroke_pt: "{primitives.stroke_pt.grid}"
+    connector_linestyle: "--"
+    tick_labelsize_pt: "{primitives.typography.scale_pt.micro}"
+
+  formula:
+    fontsize_pt: "{primitives.typography.scale_pt.body}"
+    color: "{primitives.color.ink_950}"
+    mathtext_sans: "{primitives.typography.font_stacks.math.sans}"
+    mathtext_serif: "{primitives.typography.font_stacks.math.serif}"
+    unicode_minus: true
+
+  colorbar:
+    outline_color: "{primitives.color.ink_700}"
+    outline_stroke_pt: "{primitives.stroke_pt.axis}"
+    tick_labelsize_pt: "{primitives.typography.scale_pt.tick}"
+    label_fontsize_pt: "{primitives.typography.scale_pt.label}"
+    fraction: 0.046
+    pad: 0.04
+    aspect: 20
+
+# -----------------------------------------------------------------------------
+# WIDTH-RESPONSIVE SCALING POLICY
+# Prevents mechanically pasting mismatched fonts/strokes across column widths.
+# -----------------------------------------------------------------------------
+responsive_scaling:
+  font_exponent: 0.28
+  font_scale_bounds: [0.80, 1.35]
+  stroke_exponent: 0.25
+  stroke_scale_bounds: [0.82, 1.30]
+  hard_min_font_pt: 5.0
+  hard_min_axis_stroke_pt: 0.35
+  hard_min_grid_stroke_pt: 0.25
+
+# -----------------------------------------------------------------------------
+# VENUES / THEMES (ALL 11 REGISTERED THEMES)
+# Strictly distinguishes visual_reference from layout_defaults.
+# -----------------------------------------------------------------------------
+venues:
+  academic_default:
+    display_name: "Academic Default"
+    visual_reference:
+      inspiration: "Balanced publication-ready default for English & Chinese scientific plots."
+      font_profile: "sans_zh"
+      palette: "scifig_v1"
+      redundant_linestyles: false
+      spines: { top: false, right: false, left: true, bottom: true }
+      grid: { enabled: true, axis: "y", linestyle: "-", color: "#E5E7EB" }
+      tick_direction: "out"
+      legend_frameon: false
+      edgecolor: "#374151"
+      text_color: "#111827"
+      tick_color: "#374151"
+      title_weight: "normal"
+    layout_defaults:
+      verified: false
+      compliance_level: "illustrative"
+      widths_mm: { default: 140.0, single: 85.0, double: 170.0 }
+      max_height_mm: 210.0
+      min_font_pt: 7.0
+      dpi_raster: 300
+      dpi_lineart: 600
+      preferred_formats: ["pdf", "svg", "png"]
+      requires_alt_text: false
+      forbid_type3_fonts: true
+    typography:
+      scale_pt: { micro: 6.5, tick: 8.0, body: 8.5, label: 8.5, title: 9.5, panel: 10.0 }
+    stroke_pt:
+      grid: 0.40
+      axis: 0.60
+      baseline_data: 1.10
+      focal_data: 1.50
+    marker_pt: { default: 4.5 }
+
+  chinese_academic:
+    display_name: "Chinese Academic"
+    visual_reference:
+      inspiration: "SciFig v1.0 heritage Chinese academic sans-serif style (clean horizontal grid, open left spine)."
+      font_profile: "sans_zh"
+      palette: "scifig_v1"
+      redundant_linestyles: false
+      spines: { top: false, right: false, left: false, bottom: true }
+      grid: { enabled: true, axis: "y", linestyle: "-", color: "#DFE6EB" }
+      tick_direction: "out"
+      ytick_major_size_pt: 0.0
+      xtick_major_size_pt: 2.2
+      legend_frameon: false
+      edgecolor: "#6B7280"
+      text_color: "#111827"
+      tick_color: "#374151"
+      title_weight: "normal"
+    layout_defaults:
+      verified: false
+      compliance_level: "illustrative"
+      widths_mm: { default: 140.0, single: 75.0, double: 140.0 }
+      max_height_mm: 210.0
+      min_font_pt: 7.5
+      dpi_raster: 300
+      dpi_lineart: 600
+      preferred_formats: ["svg", "pdf", "png"]
+      requires_alt_text: false
+      forbid_type3_fonts: true
+    typography:
+      scale_pt: { micro: 6.8, tick: 8.0, body: 8.5, label: 8.5, title: 9.5, panel: 10.0 }
+    stroke_pt:
+      grid: 0.45
+      axis: 0.55
+      baseline_data: 1.10
+      focal_data: 1.50
+    marker_pt: { default: 4.5 }
+
+  chinese_thesis:
+    display_name: "Chinese Thesis"
+    visual_reference:
+      inspiration: "Formal Chinese Master/PhD thesis serif style (SimSun + Times New Roman + STIX, enclosed box, inward ticks)."
+      font_profile: "serif_zh"
+      palette: "academic_chinese_muted"
+      redundant_linestyles: false
+      spines: { top: true, right: true, left: true, bottom: true }
+      grid: { enabled: true, axis: "both", linestyle: "--", color: "#E5E7EB" }
+      tick_direction: "in"
+      legend_frameon: true
+      legend_edgecolor: "#B8C2CC"
+      edgecolor: "#111827"
+      text_color: "#111827"
+      tick_color: "#374151"
+      title_weight: "normal"
+    layout_defaults:
+      verified: false
+      compliance_level: "illustrative"
+      widths_mm: { default: 140.0, single: 75.0, double: 140.0 }
+      max_height_mm: 210.0
+      min_font_pt: 8.0
+      dpi_raster: 300
+      dpi_lineart: 600
+      preferred_formats: ["svg", "pdf", "png"]
+      requires_alt_text: false
+      forbid_type3_fonts: true
+    typography:
+      scale_pt: { micro: 7.5, tick: 9.0, body: 9.5, label: 9.5, title: 10.5, panel: 10.5 }
+    stroke_pt:
+      grid: 0.45
+      axis: 0.65
+      baseline_data: 1.15
+      focal_data: 1.55
+    marker_pt: { default: 4.5 }
+
+  nature_inspired:
+    display_name: "Nature Inspired"
+    visual_reference:
+      inspiration: "Compact sans-serif visual aesthetic inspired by Nature Portfolio figures (open axes, no grid, bold lowercase panel labels)."
+      font_profile: "sans_en"
+      palette: "scifig_v1"
+      redundant_linestyles: false
+      spines: { top: false, right: false, left: true, bottom: true }
+      grid: { enabled: false, axis: "both", linestyle: "-", color: "#E5E7EB" }
+      tick_direction: "out"
+      tick_major_size_pt: 2.5
+      legend_frameon: false
+      edgecolor: "#374151"
+      text_color: "#111827"
+      tick_color: "#374151"
+      title_weight: "normal"
+    layout_defaults:
+      verified: false
+      compliance_level: "illustrative"
+      widths_mm: { default: 89.0, single: 89.0, one_half: 120.0, double: 183.0 }
+      max_height_mm: 247.0
+      min_font_pt: 5.0
+      dpi_raster: 300
+      dpi_lineart: 600
+      preferred_formats: ["pdf", "eps", "svg", "tiff"]
+      requires_alt_text: false
+      forbid_type3_fonts: true
+    typography:
+      scale_pt: { micro: 5.5, tick: 6.5, body: 7.0, label: 7.0, title: 7.5, panel: 8.0 }
+    stroke_pt:
+      grid: 0.35
+      axis: 0.50
+      baseline_data: 0.95
+      focal_data: 1.25
+    marker_pt: { default: 3.5 }
+
+  ieee_inspired:
+    display_name: "IEEE Inspired"
+    visual_reference:
+      inspiration: "Enclosed serif style with inward ticks and redundant linestyle cycling inspired by IEEE Transactions."
+      font_profile: "serif_en"
+      palette: "scifig_v1"
+      redundant_linestyles: true
+      linestyles: ["-", "--", "-.", ":", "-", "--", "-."]
+      spines: { top: true, right: true, left: true, bottom: true }
+      grid: { enabled: true, axis: "both", linestyle: "--", color: "#D8DEE4" }
+      tick_direction: "in"
+      tick_top: true
+      tick_right: true
+      legend_frameon: true
+      legend_edgecolor: "#B0B8C1"
+      edgecolor: "#111827"
+      text_color: "#111827"
+      tick_color: "#111827"
+      title_weight: "normal"
+    layout_defaults:
+      verified: false
+      compliance_level: "illustrative"
+      widths_mm: { default: 88.9, single: 88.9, double: 182.0 }
+      max_height_mm: 240.0
+      min_font_pt: 8.0
+      dpi_raster: 300
+      dpi_lineart: 600
+      preferred_formats: ["pdf", "eps", "tiff", "png"]
+      requires_alt_text: false
+      forbid_type3_fonts: true
+    typography:
+      scale_pt: { micro: 7.5, tick: 8.0, body: 8.5, label: 8.5, title: 9.0, panel: 9.0 }
+    stroke_pt:
+      grid: 0.40
+      axis: 0.60
+      baseline_data: 1.05
+      focal_data: 1.35
+    marker_pt: { default: 4.0 }
+
+  acm_inspired:
+    display_name: "ACM Inspired"
+    visual_reference:
+      inspiration: "Accessible, crisp sans-serif style inspired by ACM TAPS (high contrast, SciFig palette, >=7.5 pt, alt text encouraged)."
+      font_profile: "sans_en"
+      palette: "scifig_v1"
+      redundant_linestyles: false
+      spines: { top: false, right: false, left: true, bottom: true }
+      grid: { enabled: true, axis: "y", linestyle: "-", color: "#E5E7EB" }
+      tick_direction: "out"
+      tick_major_size_pt: 2.8
+      legend_frameon: false
+      edgecolor: "#374151"
+      text_color: "#111827"
+      tick_color: "#374151"
+      title_weight: "normal"
+    layout_defaults:
+      verified: false
+      compliance_level: "illustrative"
+      widths_mm: { default: 84.5, single: 84.5, double: 175.0 }
+      max_height_mm: 230.0
+      min_font_pt: 7.5
+      dpi_raster: 300
+      dpi_lineart: 600
+      preferred_formats: ["pdf", "eps", "png"]
+      requires_alt_text: true
+      forbid_type3_fonts: true
+    typography:
+      scale_pt: { micro: 7.5, tick: 7.5, body: 8.5, label: 8.5, title: 9.0, panel: 9.0 }
+    stroke_pt:
+      grid: 0.35
+      axis: 0.55
+      baseline_data: 1.05
+      focal_data: 1.45
+    marker_pt: { default: 4.2 }
+
+  neurips_inspired:
+    display_name: "NeurIPS Inspired"
+    visual_reference:
+      inspiration: "Clean ML conference figure aesthetic inspired by NeurIPS / ICML / ICLR (sans-serif, subtle grid, SciFig palette)."
+      font_profile: "sans_en"
+      palette: "scifig_v1"
+      redundant_linestyles: false
+      spines: { top: false, right: false, left: true, bottom: true }
+      grid: { enabled: true, axis: "both", linestyle: "-", color: "#E5E7EB" }
+      tick_direction: "out"
+      legend_frameon: false
+      edgecolor: "#374151"
+      text_color: "#111827"
+      tick_color: "#374151"
+      title_weight: "normal"
+    layout_defaults:
+      verified: false
+      compliance_level: "illustrative"
+      widths_mm: { default: 139.7, single: 82.5, double: 139.7, full_two_col: 165.0 }
+      max_height_mm: 228.0
+      min_font_pt: 8.0
+      dpi_raster: 300
+      dpi_lineart: 600
+      preferred_formats: ["pdf", "svg", "png"]
+      requires_alt_text: false
+      forbid_type3_fonts: true
+    typography:
+      scale_pt: { micro: 7.5, tick: 8.0, body: 8.5, label: 8.5, title: 9.5, panel: 9.5 }
+    stroke_pt:
+      grid: 0.40
+      axis: 0.60
+      baseline_data: 1.15
+      focal_data: 1.55
+    marker_pt: { default: 4.5 }
+
+  minimal_scientific:
+    display_name: "Minimal Scientific"
+    visual_reference:
+      inspiration: "Tufte & Rougier inspired ultra-clean high data-ink ratio aesthetic (no grid, hairline spines)."
+      font_profile: "sans_zh"
+      palette: "scifig_v1"
+      redundant_linestyles: false
+      spines: { top: false, right: false, left: true, bottom: true }
+      grid: { enabled: false, axis: "both", linestyle: "-", color: "#E5E7EB" }
+      tick_direction: "out"
+      tick_major_size_pt: 2.4
+      legend_frameon: false
+      edgecolor: "#6B7280"
+      text_color: "#111827"
+      tick_color: "#374151"
+      title_weight: "normal"
+    layout_defaults:
+      verified: false
+      compliance_level: "illustrative"
+      widths_mm: { default: 140.0, single: 85.0, double: 170.0 }
+      max_height_mm: 210.0
+      min_font_pt: 7.0
+      dpi_raster: 300
+      dpi_lineart: 600
+      preferred_formats: ["pdf", "svg", "png"]
+      requires_alt_text: false
+      forbid_type3_fonts: true
+    typography:
+      scale_pt: { micro: 6.5, tick: 8.0, body: 8.5, label: 8.5, title: 9.2, panel: 9.5 }
+    stroke_pt:
+      grid: 0.35
+      axis: 0.50
+      baseline_data: 1.00
+      focal_data: 1.35
+    marker_pt: { default: 4.0 }
+
+  colorblind_friendly:
+    display_name: "Distinct Line Patterns"
+    visual_reference:
+      inspiration: "SciFig colors paired with alternating line patterns. Review legibility at the final size."
+      font_profile: "sans_zh"
+      palette: "scifig_v1"
+      redundant_linestyles: true
+      linestyles: ["-", "--", "-.", ":", "-", "--", "-."]
+      spines: { top: false, right: false, left: true, bottom: true }
+      grid: { enabled: true, axis: "both", linestyle: "-", color: "#E5E7EB" }
+      tick_direction: "out"
+      legend_frameon: false
+      edgecolor: "#111827"
+      text_color: "#111827"
+      tick_color: "#374151"
+      title_weight: "normal"
+    layout_defaults:
+      verified: false
+      compliance_level: "illustrative"
+      widths_mm: { default: 140.0, single: 85.0, double: 170.0 }
+      max_height_mm: 210.0
+      min_font_pt: 7.5
+      dpi_raster: 300
+      dpi_lineart: 600
+      preferred_formats: ["pdf", "svg", "png"]
+      requires_alt_text: true
+      forbid_type3_fonts: true
+    typography:
+      scale_pt: { micro: 7.0, tick: 8.0, body: 8.5, label: 8.5, title: 9.5, panel: 10.0 }
+    stroke_pt:
+      grid: 0.40
+      axis: 0.65
+      baseline_data: 1.15
+      focal_data: 1.60
+    marker_pt: { default: 4.8 }
+
+  grayscale_print:
+    display_name: "Grayscale Print"
+    visual_reference:
+      inspiration: "High-contrast luminance-separated monochrome print style with mandatory dash-pattern redundancy."
+      font_profile: "serif_en"
+      palette: "grayscale_print"
+      redundant_linestyles: true
+      linestyles: ["-", "--", "-.", ":", "(0, (3, 1, 1, 1))"]
+      spines: { top: true, right: true, left: true, bottom: true }
+      grid: { enabled: true, axis: "both", linestyle: ":", color: "#D4D4D4" }
+      tick_direction: "in"
+      legend_frameon: true
+      legend_edgecolor: "#555555"
+      edgecolor: "#111827"
+      text_color: "#111827"
+      tick_color: "#111827"
+      title_weight: "normal"
+    layout_defaults:
+      verified: false
+      compliance_level: "illustrative"
+      widths_mm: { default: 88.9, single: 88.9, double: 182.0 }
+      max_height_mm: 240.0
+      min_font_pt: 7.5
+      dpi_raster: 300
+      dpi_lineart: 600
+      preferred_formats: ["pdf", "eps", "tiff", "png"]
+      requires_alt_text: false
+      forbid_type3_fonts: true
+    typography:
+      scale_pt: { micro: 7.0, tick: 8.0, body: 8.5, label: 8.5, title: 9.5, panel: 9.5 }
+    stroke_pt:
+      grid: 0.40
+      axis: 0.65
+      baseline_data: 1.10
+      focal_data: 1.45
+    marker_pt: { default: 4.6 }
+
+  academic_presentation:
+    display_name: "Academic Presentation"
+    visual_reference:
+      inspiration: "High-legibility 16:9 slide and talk style (large typography, clean horizontal grid, strong focal strokes)."
+      font_profile: "sans_zh"
+      palette: "scifig_v1"
+      redundant_linestyles: false
+      spines: { top: false, right: false, left: true, bottom: true }
+      grid: { enabled: true, axis: "y", linestyle: "-", color: "#E5E7EB" }
+      tick_direction: "out"
+      tick_major_size_pt: 4.5
+      legend_frameon: false
+      edgecolor: "#374151"
+      text_color: "#111827"
+      tick_color: "#374151"
+      title_weight: "semibold"
+    layout_defaults:
+      verified: false
+      compliance_level: "illustrative"
+      widths_mm: { default: 240.0, single: 120.0, double: 240.0 }
+      max_height_mm: 135.0
+      min_font_pt: 10.0
+      dpi_raster: 300
+      dpi_lineart: 300
+      preferred_formats: ["png", "svg", "pdf"]
+      requires_alt_text: false
+      forbid_type3_fonts: true
+    typography:
+      scale_pt: { micro: 10.0, tick: 11.0, body: 12.0, label: 12.5, title: 14.0, panel: 14.0 }
+    stroke_pt:
+      grid: 0.65
+      axis: 0.95
+      baseline_data: 1.65
+      focal_data: 2.20
+    marker_pt: { default: 6.5 }

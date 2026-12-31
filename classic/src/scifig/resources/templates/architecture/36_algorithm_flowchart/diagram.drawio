@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="d1" name="算法流程图">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654">
+      <root>
+        <mxCell id="0" value="" style="" parent="1" />
+        <mxCell id="1" value="" style="" parent="0" />
+        <mxCell id="n1" value="开始：输入数据 / 参数" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBF5;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="300" y="40" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="1. 数据预处理与合法性检查" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBF5;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="300" y="130" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="2. 初始化：θ₀、超参数、随机种子" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBF5;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="300" y="220" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="3. 迭代计算：更新参数 / 状态 记录损失与中间指标" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D9EFE3;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="300" y="310" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="满足收敛准则？或达最大迭代次数？" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBE8D3;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="320" y="410" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="4. 后处理：评估、裁剪、保存结果" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBF5;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="300" y="530" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="输出结果与运行日志（结束）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6E9EE;strokeColor=#333333;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="300" y="620" width="260" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="否" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#B84F0B;fontColor=#B84F0B;" parent="1" edge="1" source="n5" target="n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="是" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="n5" target="n6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" parent="1" edge="1" source="n6" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,40 @@
+# Nature Inspired — 89 mm single / 183 mm double, Arial/sans, 6.5-7 pt, crisp minimal axes
+# NOTE: Visual style inspired by Nature Portfolio; verify target journal author guide before camera-ready submission.
+font.size: 7.0
+axes.titlesize: 7.5
+axes.labelsize: 7.0
+axes.titlepad: 6
+axes.spines.top: False
+axes.spines.right: False
+axes.linewidth: 0.55
+axes.edgecolor: 222222
+axes.labelcolor: 111111
+text.color: 111111
+xtick.color: 222222
+ytick.color: 222222
+xtick.labelsize: 6.5
+ytick.labelsize: 6.5
+xtick.major.size: 2.5
+ytick.major.size: 2.5
+xtick.major.width: 0.55
+ytick.major.width: 0.55
+xtick.direction: out
+ytick.direction: out
+lines.linewidth: 1.15
+lines.markersize: 3.6
+legend.frameon: False
+legend.fontsize: 6.5
+grid.color: E6EAEE
+grid.linewidth: 0.4
+axes.grid: False
+axes.axisbelow: True
+axes.prop_cycle: cycler('color', ['09699E', 'B84F0B', '1B8A6B', '7C4D9E', 'C48A1A', '576373', 'B03060', '3D7A3D'])
+figure.facecolor: white
+axes.facecolor: white
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: path
+savefig.dpi: 600
+savefig.facecolor: white
+savefig.bbox: standard
+axes.unicode_minus: True

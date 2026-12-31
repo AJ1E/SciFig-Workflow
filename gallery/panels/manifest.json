@@ -1,0 +1,35 @@
+{
+  "case": "panels",
+  "rows": 30,
+  "seed": 42,
+  "synthetic": true,
+  "statistic": "Individual chlorophyll and biomass measurements and their arithmetic means at each light level.",
+  "processing": "Group plants by light level and calculate each response mean separately. Open circles show individual measurements and connected diamonds show means on two panels with the same light axis.",
+  "command": "scifig-workflow gallery --case panels --seed 42 --dpi 300 --out figures",
+  "input_sha256": "81de2df35e0a096fe0cd9438f0484d2196fac13fe45dbee212a104b9e4962c47",
+  "input": "data.csv",
+  "script": "cases.py",
+  "script_sha256": "a3a2821a3598a0f1a4290f02c74095603e4783b0edbe1df7af658986d5c8e335",
+  "python": "3.12.10",
+  "versions": {
+    "scifig-workflow": "0.1.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.6.0",
+    "Pillow": "13.0.0",
+    "pypdf": "7.4.2"
+  },
+  "size_mm": [
+    182.88,
+    111.76
+  ],
+  "dpi": 300,
+  "issues": [],
+  "files": {
+    "data.csv": "81de2df35e0a096fe0cd9438f0484d2196fac13fe45dbee212a104b9e4962c47",
+    "figure.pdf": "0ca6982edfabff9612a1efe6e4b241c26aae48ff08e72269d3aa00dcd92dc64c",
+    "figure.png": "80dd1514a7a9846888f6b1ba4732a2737f0d5539cead9d6d40ce47eb926623a8",
+    "figure.svg": "425bdda51cdfd4aebe1e75dba75ab032cd3338fabced590213e53663f1c62033",
+    "outlined.svg": "356159408bedb00e8cc89ac6a7f54251e2431c32f1ee9399b640cdf3268adc71",
+    "thumb.png": "1dc7ff52be6687468bd86299f55f272bb3404fadab6e322b5082dbc2e25e871d"
+  }
+}

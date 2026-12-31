@@ -1,0 +1,35 @@
+{
+  "case": "box",
+  "rows": 60,
+  "seed": 42,
+  "synthetic": true,
+  "statistic": "Median and interquartile range (IQR) of thickness by process, with every observation shown.",
+  "processing": "Draw each box from Q1 to Q3. Extend whiskers to the most extreme observations within Q1 − 1.5 IQR and Q3 + 1.5 IQR. Offset points horizontally for legibility.",
+  "command": "scifig-workflow gallery --case box --seed 42 --dpi 300 --out figures",
+  "input_sha256": "c5f51e5594e9a2ad46eb529d769ee3ca03bfd99295d2f6ce8d1f41ad008f45d4",
+  "input": "data.csv",
+  "script": "cases.py",
+  "script_sha256": "a3a2821a3598a0f1a4290f02c74095603e4783b0edbe1df7af658986d5c8e335",
+  "python": "3.12.10",
+  "versions": {
+    "scifig-workflow": "0.1.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.6.0",
+    "Pillow": "13.0.0",
+    "pypdf": "7.4.2"
+  },
+  "size_mm": [
+    182.88,
+    111.76
+  ],
+  "dpi": 300,
+  "issues": [],
+  "files": {
+    "data.csv": "c5f51e5594e9a2ad46eb529d769ee3ca03bfd99295d2f6ce8d1f41ad008f45d4",
+    "figure.pdf": "844a4cfd7ca70f8c6be22f63414bdf628a46d9ea338e682b982f7ced4b921c9b",
+    "figure.png": "24e6ccc3728b85cdcbb42e9c2dfbf22e881d9a9049c11dab5f3a988b7abdadaf",
+    "figure.svg": "29082472d5609f6a0e1009901807f68daa1b021c30a3a4055536f9498388d7df",
+    "outlined.svg": "eac3dca08e42551a11dc07503c7731e34cc823954297278b200db3ae873ba6b4",
+    "thumb.png": "6211edfecf3b417c1f138f6c1b661300114043159853fb2a6be4fd3f0a3dcf47"
+  }
+}

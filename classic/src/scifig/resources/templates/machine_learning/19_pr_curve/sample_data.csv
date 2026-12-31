@@ -1,0 +1,7921 @@
+model,y_true,score
+Isolation Forest,0,0.381572
+Isolation Forest,0,0.37926
+Isolation Forest,0,0.560717
+Isolation Forest,0,0.550794
+Isolation Forest,0,0.670711
+Isolation Forest,0,0.456584
+Isolation Forest,0,0.419361
+Isolation Forest,0,0.348777
+Isolation Forest,1,0.885861
+Isolation Forest,0,0.683566
+Isolation Forest,0,0.766865
+Isolation Forest,0,0.65269
+Isolation Forest,0,0.533306
+Isolation Forest,0,0.53489
+Isolation Forest,0,0.372626
+Isolation Forest,0,0.202748
+Isolation Forest,0,0.504689
+Isolation Forest,0,0.632588
+Isolation Forest,0,0.374638
+Isolation Forest,0,0.318447
+Isolation Forest,0,0.345947
+Isolation Forest,0,0.477104
+Isolation Forest,0,0.300153
+Isolation Forest,0,0.201198
+Isolation Forest,0,0.515896
+Isolation Forest,0,0.188224
+Isolation Forest,0,0.538882
+Isolation Forest,0,0.431206
+Isolation Forest,0,0.284319
+Isolation Forest,1,0.89617
+Isolation Forest,0,0.275229
+Isolation Forest,0,0.28179
+Isolation Forest,0,0.612681
+Isolation Forest,0,0.60443
+Isolation Forest,0,0.575608
+Isolation Forest,0,0.312476
+Isolation Forest,0,0.571324
+Isolation Forest,0,0.148879
+Isolation Forest,0,0.523707
+Isolation Forest,0,0.881484
+Isolation Forest,0,0.45293
+Isolation Forest,0,0.676986
+Isolation Forest,0,0.498534
+Isolation Forest,0,0.379215
+Isolation Forest,0,0.418669
+Isolation Forest,0,0.230342
+Isolation Forest,0,0.580889
+Isolation Forest,0,0.448106
+Isolation Forest,0,0.36574
+Isolation Forest,0,0.231909
+Isolation Forest,0,0.381181
+Isolation Forest,0,0.435299
+Isolation Forest,0,0.718935
+Isolation Forest,0,0.724986
+Isolation Forest,0,0.257039
+Isolation Forest,0,0.277992
+Isolation Forest,0,0.276749
+Isolation Forest,0,0.464332
+Isolation Forest,1,0.79124
+Isolation Forest,0,0.685102
+Isolation Forest,0,0.88555
+Isolation Forest,0,0.424558
+Isolation Forest,0,0.762299
+Isolation Forest,1,0.770287
+Isolation Forest,0,0.502701
+Isolation Forest,0,0.236652
+Isolation Forest,0,0.601983
+Isolation Forest,0,0.381957
+Isolation Forest,0,0.594196
+Isolation Forest,0,0.334922
+Isolation Forest,0,0.509627
+Isolation Forest,0,0.366322
+Isolation Forest,0,0.534802
+Isolation Forest,0,0.726035
+Isolation Forest,0,0.647621
+Isolation Forest,0,0.730331
+Isolation Forest,0,0.802691
+Isolation Forest,0,0.527219
+Isolation Forest,0,0.024376
+Isolation Forest,1,0.916164
+Isolation Forest,0,0.404887
+Isolation Forest,0,0.35137
+Isolation Forest,0,0.356457
+Isolation Forest,0,0.529922
+Isolation Forest,0,0.347775
+Isolation Forest,0,0.377852
+Isolation Forest,0,0.463158
+Isolation Forest,0,0.258555
+Isolation Forest,0,0.294083
+Isolation Forest,0,0.34401
+Isolation Forest,0,0.25396
+Isolation Forest,0,0.560641
+Isolation Forest,1,0.735457
+Isolation Forest,0,0.58707
+Isolation Forest,0,0.433741
+Isolation Forest,0,0.182774
+Isolation Forest,0,0.672375
+Isolation Forest,0,0.71499
+Isolation Forest,0,0.684365
+Isolation Forest,0,0.541432
+Isolation Forest,0,0.302342
+Isolation Forest,0,0.517655
+Isolation Forest,0,0.556891
+Isolation Forest,0,0.191227
+Isolation Forest,0,0.42878
+Isolation Forest,0,0.367878
+Isolation Forest,0,0.38139
+Isolation Forest,0,0.538526
+Isolation Forest,0,0.157488
+Isolation Forest,0,0.306199
+Isolation Forest,0,0.409296
+Isolation Forest,0,0.55033
+Isolation Forest,1,0.935858
+Isolation Forest,0,0.631337
+Isolation Forest,0,0.65547
+Isolation Forest,0,0.238253
+Isolation Forest,0,0.305334
+Isolation Forest,0,0.456042
+Isolation Forest,1,0.899531
+Isolation Forest,0,0.406742
+Isolation Forest,0,0.564241
+Isolation Forest,0,0.582435
+Isolation Forest,0,0.551555
+Isolation Forest,0,0.691232
+Isolation Forest,0,0.403892
+Isolation Forest,0,0.611299
+Isolation Forest,0,0.401955
+Isolation Forest,0,0.422292
+Isolation Forest,0,0.301507
+Isolation Forest,0,0.593556
+Isolation Forest,0,0.219487
+Isolation Forest,0,0.41821
+Isolation Forest,0,0.517705
+Isolation Forest,0,0.828262
+Isolation Forest,0,0.466982
+Isolation Forest,0,0.648842
+Isolation Forest,0,0.29471
+Isolation Forest,1,0.832474
+Isolation Forest,1,0.88083
+Isolation Forest,0,0.843757
+Isolation Forest,0,0.407766
+Isolation Forest,0,0.430379
+Isolation Forest,0,0.415372
+Isolation Forest,1,0.861158
+Isolation Forest,0,0.324102
+Isolation Forest,1,0.891947
+Isolation Forest,0,0.53205
+Isolation Forest,0,0.448245
+Isolation Forest,0,0.099828
+Isolation Forest,0,0.46785
+Isolation Forest,0,0.207137
+Isolation Forest,0,0.624613
+Isolation Forest,0,0.486948
+Isolation Forest,0,0.265024
+Isolation Forest,0,0.672676
+Isolation Forest,0,0.342037
+Isolation Forest,0,0.59198
+Isolation Forest,0,0.389608
+Isolation Forest,0,0.466993
+Isolation Forest,0,0.392244
+Isolation Forest,0,0.326484
+Isolation Forest,1,0.815499
+Isolation Forest,0,0.430915
+Isolation Forest,0,0.173723
+Isolation Forest,1,0.895996
+Isolation Forest,0,0.636439
+Isolation Forest,0,0.509466
+Isolation Forest,1,0.69215
+Isolation Forest,0,0.794479
+Isolation Forest,0,0.439971
+Isolation Forest,0,0.473638
+Isolation Forest,0,0.602665
+Isolation Forest,0,0.6826
+Isolation Forest,0,0.238177
+Isolation Forest,0,0.226773
+Isolation Forest,0,0.769856
+Isolation Forest,0,0.649104
+Isolation Forest,0,0.443285
+Isolation Forest,1,0.90755
+Isolation Forest,0,0.533172
+Isolation Forest,0,0.543313
+Isolation Forest,0,0.468006
+Isolation Forest,0,0.113971
+Isolation Forest,1,0.938748
+Isolation Forest,0,0.46311
+Isolation Forest,0,0.399313
+Isolation Forest,0,0.398241
+Isolation Forest,0,0.329479
+Isolation Forest,0,0.636633
+Isolation Forest,0,0.19252
+Isolation Forest,0,0.401635
+Isolation Forest,1,0.881188
+Isolation Forest,1,0.864756
+Isolation Forest,0,0.340516
+Isolation Forest,0,0.475611
+Isolation Forest,0,0.252755
+Isolation Forest,0,0.361397
+Isolation Forest,0,0.333009
+Isolation Forest,0,0.336892
+Isolation Forest,0,0.240983
+Isolation Forest,1,0.960928
+Isolation Forest,0,0.552723
+Isolation Forest,0,0.202358
+Isolation Forest,0,0.737262
+Isolation Forest,0,0.243717
+Isolation Forest,0,0.860689
+Isolation Forest,0,0.317456
+Isolation Forest,0,0.649606
+Isolation Forest,0,0.362034
+Isolation Forest,0,0.461106
+Isolation Forest,1,0.916031
+Isolation Forest,0,0.265552
+Isolation Forest,0,0.533326
+Isolation Forest,0,0.487301
+Isolation Forest,0,0.826881
+Isolation Forest,0,0.613352
+Isolation Forest,0,0.589645
+Isolation Forest,1,0.940957
+Isolation Forest,0,0.641356
+Isolation Forest,0,0.43845
+Isolation Forest,1,0.853114
+Isolation Forest,0,0.642253
+Isolation Forest,0,0.747003
+Isolation Forest,0,0.633955
+Isolation Forest,0,0.828157
+Isolation Forest,0,0.604254
+Isolation Forest,0,0.639751
+Isolation Forest,0,0.625733
+Isolation Forest,0,0.81229
+Isolation Forest,0,0.595895
+Isolation Forest,0,0.379612
+Isolation Forest,0,0.299108
+Isolation Forest,0,0.465437
+Isolation Forest,0,0.805755
+Isolation Forest,1,0.833185
+Isolation Forest,0,0.428382
+Isolation Forest,0,0.536316
+Isolation Forest,0,0.20615
+Isolation Forest,0,0.74162
+Isolation Forest,0,0.577112
+Isolation Forest,0,0.379031
+Isolation Forest,1,0.680182
+Isolation Forest,0,0.302228
+Isolation Forest,0,0.292597
+Isolation Forest,0,0.301001
+Isolation Forest,0,0.355784
+Isolation Forest,0,0.367593
+Isolation Forest,0,0.554633
+Isolation Forest,0,0.437036
+Isolation Forest,0,0.320044
+Isolation Forest,0,0.677924
+Isolation Forest,0,0.393806
+Isolation Forest,0,0.380439
+Isolation Forest,0,0.311943
+Isolation Forest,1,0.849365
+Isolation Forest,0,0.534162
+Isolation Forest,0,0.567246
+Isolation Forest,0,0.422237
+Isolation Forest,0,0.778769
+Isolation Forest,0,0.549867
+Isolation Forest,0,0.351452
+Isolation Forest,0,0.512179
+Isolation Forest,0,0.51458
+Isolation Forest,0,0.733764
+Isolation Forest,0,0.377514
+Isolation Forest,0,0.400638
+Isolation Forest,0,0.345949
+Isolation Forest,0,0.67083
+Isolation Forest,0,0.501952
+Isolation Forest,1,0.947185
+Isolation Forest,1,0.939462
+Isolation Forest,0,0.252306
+Isolation Forest,0,0.803598
+Isolation Forest,0,0.52573
+Isolation Forest,0,0.344725
+Isolation Forest,0,0.299614
+Isolation Forest,0,0.321068
+Isolation Forest,0,0.348051
+Isolation Forest,0,0.036508
+Isolation Forest,0,0.248425
+Isolation Forest,0,0.611413
+Isolation Forest,0,0.557553
+Isolation Forest,0,0.558276
+Isolation Forest,0,0.72308
+Isolation Forest,0,0.631747
+Isolation Forest,0,0.372024
+Isolation Forest,0,0.743659
+Isolation Forest,0,0.439433
+Isolation Forest,0,0.319328
+Isolation Forest,0,0.60258
+Isolation Forest,0,0.29083
+Isolation Forest,0,0.629936
+Isolation Forest,0,0.137024
+Isolation Forest,0,0.62024
+Isolation Forest,0,0.521723
+Isolation Forest,0,0.303345
+Isolation Forest,0,0.878189
+Isolation Forest,0,0.407342
+Isolation Forest,0,0.340445
+Isolation Forest,0,0.573225
+Isolation Forest,0,0.236019
+Isolation Forest,0,0.670711
+Isolation Forest,0,0.418508
+Isolation Forest,0,0.666533
+Isolation Forest,1,0.979051
+Isolation Forest,0,0.905333
+Isolation Forest,0,0.367995
+Isolation Forest,0,0.306263
+Isolation Forest,0,0.431301
+Isolation Forest,0,0.51977
+Isolation Forest,0,0.320497
+Isolation Forest,0,0.515918
+Isolation Forest,0,0.799629
+Isolation Forest,0,0.800138
+Isolation Forest,1,0.824435
+Isolation Forest,0,0.351315
+Isolation Forest,0,0.456222
+Isolation Forest,0,0.665495
+Isolation Forest,0,0.496512
+Isolation Forest,0,0.588814
+Isolation Forest,0,0.243561
+Isolation Forest,0,0.462555
+Isolation Forest,0,0.426781
+Isolation Forest,0,0.229854
+Isolation Forest,1,0.795395
+Isolation Forest,0,0.489024
+Isolation Forest,0,0.159714
+Isolation Forest,0,0.281417
+Isolation Forest,0,0.305182
+Isolation Forest,1,0.822823
+Isolation Forest,1,0.792801
+Isolation Forest,0,0.373947
+Isolation Forest,0,0.291904
+Isolation Forest,0,0.720157
+Isolation Forest,0,0.639782
+Isolation Forest,0,0.336963
+Isolation Forest,1,0.920322
+Isolation Forest,0,0.430957
+Isolation Forest,0,0.852185
+Isolation Forest,0,0.195538
+Isolation Forest,0,0.523656
+Isolation Forest,0,0.459361
+Isolation Forest,0,0.646327
+Isolation Forest,1,0.827995
+Isolation Forest,0,0.612341
+Isolation Forest,0,0.563787
+Isolation Forest,0,0.430447
+Isolation Forest,0,0.622652
+Isolation Forest,0,0.820129
+Isolation Forest,0,0.414976
+Isolation Forest,0,0.307037
+Isolation Forest,1,0.74244
+Isolation Forest,0,0.394361
+Isolation Forest,0,0.488334
+Isolation Forest,0,0.515713
+Isolation Forest,1,0.881177
+Isolation Forest,0,0.864563
+Isolation Forest,0,0.50168
+Isolation Forest,0,0.645271
+Isolation Forest,0,0.475407
+Isolation Forest,0,0.397958
+Isolation Forest,0,0.653045
+Isolation Forest,0,0.767653
+Isolation Forest,1,0.731269
+Isolation Forest,0,0.391908
+Isolation Forest,0,0.351205
+Isolation Forest,0,0.634944
+Isolation Forest,0,0.256011
+Isolation Forest,0,0.516945
+Isolation Forest,0,0.397677
+Isolation Forest,0,0.488236
+Isolation Forest,0,0.488521
+Isolation Forest,0,0.55924
+Isolation Forest,0,0.45153
+Isolation Forest,0,0.546056
+Isolation Forest,0,0.73815
+Isolation Forest,0,0.517077
+Isolation Forest,0,0.448964
+Isolation Forest,0,0.466942
+Isolation Forest,0,0.664439
+Isolation Forest,0,0.414156
+Isolation Forest,0,0.448962
+Isolation Forest,0,0.485873
+Isolation Forest,0,0.638809
+Isolation Forest,0,0.520782
+Isolation Forest,0,0.403742
+Isolation Forest,0,0.510668
+Isolation Forest,0,0.522023
+Isolation Forest,1,0.725714
+Isolation Forest,0,0.469201
+Isolation Forest,0,0.408973
+Isolation Forest,0,0.398591
+Isolation Forest,0,0.466302
+Isolation Forest,0,0.506896
+Isolation Forest,0,0.555839
+Isolation Forest,0,0.515375
+Isolation Forest,0,0.303745
+Isolation Forest,0,0.398819
+Isolation Forest,0,0.23411
+Isolation Forest,0,0.46532
+Isolation Forest,0,0.315795
+Isolation Forest,0,0.193751
+Isolation Forest,0,0.5483
+Isolation Forest,0,0.496012
+Isolation Forest,0,0.19953
+Isolation Forest,0,0.256112
+Isolation Forest,0,0.590823
+Isolation Forest,0,0.428345
+Isolation Forest,0,0.360632
+Isolation Forest,0,0.72361
+Isolation Forest,0,0.366605
+Isolation Forest,1,0.798093
+Isolation Forest,0,0.635376
+Isolation Forest,0,0.373018
+Isolation Forest,0,0.630539
+Isolation Forest,0,0.422315
+Isolation Forest,0,0.412773
+Isolation Forest,0,0.130331
+Isolation Forest,0,0.416916
+Isolation Forest,0,0.253357
+Isolation Forest,0,0.587613
+Isolation Forest,0,0.200865
+Isolation Forest,0,0.29039
+Isolation Forest,0,0.395885
+Isolation Forest,0,0.213704
+Isolation Forest,0,0.333543
+Isolation Forest,0,0.636586
+Isolation Forest,0,0.516517
+Isolation Forest,0,0.524182
+Isolation Forest,0,0.462819
+Isolation Forest,0,0.673382
+Isolation Forest,0,0.330297
+Isolation Forest,0,0.179173
+Isolation Forest,0,0.3845
+Isolation Forest,0,0.387183
+Isolation Forest,0,0.393731
+Isolation Forest,0,0.569006
+Isolation Forest,0,0.351977
+Isolation Forest,1,0.861727
+Isolation Forest,0,0.671163
+Isolation Forest,0,0.56443
+Isolation Forest,0,0.294532
+Isolation Forest,0,0.75236
+Isolation Forest,0,0.301488
+Isolation Forest,0,0.537445
+Isolation Forest,1,0.761031
+Isolation Forest,0,0.779687
+Isolation Forest,0,0.3155
+Isolation Forest,0,0.790695
+Isolation Forest,0,0.302695
+Isolation Forest,0,0.273228
+Isolation Forest,0,0.413154
+Isolation Forest,0,0.311702
+Isolation Forest,0,0.582075
+Isolation Forest,0,0.220602
+Isolation Forest,0,0.491036
+Isolation Forest,0,0.419973
+Isolation Forest,0,0.218698
+Isolation Forest,0,0.575817
+Isolation Forest,0,0.422505
+Isolation Forest,0,0.491778
+Isolation Forest,0,0.798318
+Isolation Forest,0,0.626588
+Isolation Forest,0,0.199709
+Isolation Forest,0,0.45685
+Isolation Forest,0,0.289287
+Isolation Forest,0,0.280911
+Isolation Forest,0,0.657077
+Isolation Forest,0,0.259763
+Isolation Forest,0,0.682449
+Isolation Forest,0,0.31609
+Isolation Forest,0,0.485261
+Isolation Forest,0,0.293558
+Isolation Forest,0,0.234527
+Isolation Forest,0,0.436629
+Isolation Forest,0,0.311134
+Isolation Forest,0,0.438557
+Isolation Forest,0,0.385628
+Isolation Forest,0,0.436161
+Isolation Forest,0,0.571623
+Isolation Forest,0,0.349017
+Isolation Forest,0,0.541947
+Isolation Forest,1,0.839399
+Isolation Forest,1,0.824155
+Isolation Forest,0,0.549166
+Isolation Forest,0,0.267092
+Isolation Forest,1,0.801979
+Isolation Forest,0,0.509698
+Isolation Forest,1,0.779078
+Isolation Forest,0,0.216771
+Isolation Forest,0,0.719765
+Isolation Forest,0,0.442144
+Isolation Forest,0,0.792305
+Isolation Forest,0,0.640425
+Isolation Forest,0,0.616949
+Isolation Forest,0,0.752752
+Isolation Forest,0,0.885461
+Isolation Forest,0,0.499554
+Isolation Forest,0,0.637179
+Isolation Forest,1,0.840335
+Isolation Forest,1,0.823182
+Isolation Forest,0,0.944259
+Isolation Forest,0,0.355375
+Isolation Forest,0,0.357666
+Isolation Forest,0,0.306503
+Isolation Forest,0,0.382051
+Isolation Forest,0,0.496373
+Isolation Forest,0,0.779445
+Isolation Forest,0,0.35728
+Isolation Forest,0,0.742351
+Isolation Forest,0,0.325596
+Isolation Forest,0,0.61606
+Isolation Forest,0,0.512321
+Isolation Forest,1,0.896512
+Isolation Forest,0,0.672769
+Isolation Forest,0,0.3609
+Isolation Forest,0,0.540578
+Isolation Forest,0,0.480698
+Isolation Forest,0,0.397755
+Isolation Forest,0,0.467005
+Isolation Forest,0,0.766401
+Isolation Forest,0,0.672423
+Isolation Forest,0,0.569658
+Isolation Forest,0,0.134627
+Isolation Forest,0,0.149062
+Isolation Forest,0,0.297666
+Isolation Forest,0,0.349316
+Isolation Forest,0,0.519594
+Isolation Forest,0,0.58209
+Isolation Forest,0,0.521961
+Isolation Forest,0,0.194162
+Isolation Forest,0,0.283668
+Isolation Forest,0,0.447253
+Isolation Forest,0,0.37674
+Isolation Forest,0,0.587716
+Isolation Forest,0,0.169619
+Isolation Forest,0,0.444508
+Isolation Forest,0,0.728046
+Isolation Forest,0,0.746835
+Isolation Forest,0,0.708041
+Isolation Forest,0,0.589211
+Isolation Forest,0,0.550842
+Isolation Forest,0,0.471542
+Isolation Forest,0,0.395524
+Isolation Forest,0,0.5721
+Isolation Forest,0,0.71495
+Isolation Forest,0,0.39709
+Isolation Forest,0,0.400772
+Isolation Forest,0,0.618925
+Isolation Forest,0,0.495369
+Isolation Forest,0,0.380986
+Isolation Forest,0,0.359166
+Isolation Forest,0,0.337006
+Isolation Forest,0,0.606048
+Isolation Forest,0,0.421188
+Isolation Forest,0,0.438657
+Isolation Forest,0,0.51636
+Isolation Forest,0,0.422844
+Isolation Forest,0,0.368575
+Isolation Forest,0,0.626732
+Isolation Forest,0,0.683842
+Isolation Forest,0,0.378494
+Isolation Forest,0,0.411978
+Isolation Forest,0,0.341108
+Isolation Forest,0,0.536733
+Isolation Forest,0,0.342071
+Isolation Forest,0,0.152288
+Isolation Forest,0,0.346456
+Isolation Forest,0,0.636885
+Isolation Forest,0,0.660246
+Isolation Forest,0,0.321378
+Isolation Forest,0,0.479648
+Isolation Forest,0,0.565793
+Isolation Forest,0,0.557048
+Isolation Forest,0,0.552703
+Isolation Forest,0,0.623943
+Isolation Forest,0,0.239303
+Isolation Forest,0,0.474282
+Isolation Forest,0,0.532901
+Isolation Forest,0,0.648616
+Isolation Forest,0,0.418055
+Isolation Forest,0,0.754072
+Isolation Forest,0,0.399435
+Isolation Forest,1,0.839618
+Isolation Forest,0,0.283962
+Isolation Forest,0,0.314515
+Isolation Forest,0,0.756125
+Isolation Forest,0,0.439249
+Isolation Forest,0,0.572973
+Isolation Forest,0,0.732118
+Isolation Forest,0,0.456231
+Isolation Forest,0,0.358759
+Isolation Forest,0,0.237579
+Isolation Forest,0,0.53453
+Isolation Forest,0,0.593974
+Isolation Forest,0,0.324009
+Isolation Forest,0,0.38461
+Isolation Forest,0,0.200436
+Isolation Forest,0,0.704215
+Isolation Forest,0,0.577766
+Isolation Forest,0,0.503566
+Isolation Forest,0,0.099407
+Isolation Forest,0,0.262666
+Isolation Forest,0,0.593671
+Isolation Forest,0,0.231305
+Isolation Forest,0,0.428228
+Isolation Forest,0,0.43516
+Isolation Forest,0,0.163194
+Isolation Forest,0,0.262921
+Isolation Forest,0,0.348124
+Isolation Forest,0,0.75182
+Isolation Forest,0,0.283494
+Isolation Forest,0,0.633868
+Isolation Forest,0,0.659258
+Isolation Forest,0,0.288885
+Isolation Forest,0,0.650768
+Isolation Forest,0,0.47675
+Isolation Forest,0,0.562896
+Isolation Forest,0,0.619888
+Isolation Forest,0,0.744182
+Isolation Forest,0,0.577708
+Isolation Forest,0,0.220397
+Isolation Forest,0,0.627355
+Isolation Forest,0,0.195665
+Isolation Forest,0,0.286422
+Isolation Forest,0,0.421006
+Isolation Forest,0,0.596907
+Isolation Forest,0,0.34553
+Isolation Forest,0,0.258731
+Isolation Forest,0,0.599041
+Isolation Forest,0,0.569128
+Isolation Forest,0,0.245271
+Isolation Forest,0,0.850831
+Isolation Forest,0,0.283641
+Isolation Forest,0,0.325299
+Isolation Forest,0,0.255783
+Isolation Forest,0,0.477572
+Isolation Forest,0,0.545267
+Isolation Forest,0,0.493596
+Isolation Forest,1,0.875997
+Isolation Forest,0,0.5436
+Isolation Forest,0,0.800461
+Isolation Forest,0,0.235526
+Isolation Forest,0,0.562464
+Isolation Forest,0,0.216933
+Isolation Forest,0,0.435132
+Isolation Forest,0,0.675825
+Isolation Forest,0,0.371384
+Isolation Forest,0,0.852166
+Isolation Forest,0,0.180984
+Isolation Forest,1,0.97787
+Isolation Forest,0,0.541636
+Isolation Forest,0,0.603297
+Isolation Forest,0,0.676875
+Isolation Forest,0,0.408461
+Isolation Forest,0,0.442839
+Isolation Forest,0,0.858347
+Isolation Forest,0,0.273657
+Isolation Forest,0,0.255198
+Isolation Forest,0,0.797953
+Isolation Forest,1,0.857323
+Isolation Forest,0,0.282226
+Isolation Forest,0,0.354185
+Isolation Forest,0,0.708218
+Isolation Forest,0,0.183018
+Isolation Forest,0,0.564432
+Isolation Forest,1,0.456793
+Isolation Forest,1,0.856092
+Isolation Forest,0,0.686338
+Isolation Forest,0,0.483769
+Isolation Forest,1,0.903625
+Isolation Forest,1,0.918321
+Isolation Forest,1,0.818756
+Isolation Forest,1,0.851012
+Isolation Forest,0,0.632316
+Isolation Forest,0,0.211653
+Isolation Forest,0,0.373445
+Isolation Forest,0,0.68827
+Isolation Forest,0,0.467741
+Isolation Forest,0,0.449786
+Isolation Forest,0,0.31479
+Isolation Forest,0,0.557756
+Isolation Forest,0,0.325708
+Isolation Forest,0,0.370056
+Isolation Forest,0,0.526556
+Isolation Forest,0,0.311487
+Isolation Forest,0,0.387173
+Isolation Forest,1,0.927206
+Isolation Forest,0,0.338045
+Isolation Forest,0,0.597384
+Isolation Forest,0,0.536578
+Isolation Forest,0,0.232741
+Isolation Forest,0,0.536525
+Isolation Forest,0,0.511651
+Isolation Forest,0,0.180548
+Isolation Forest,0,0.485705
+Isolation Forest,0,0.623011
+Isolation Forest,0,0.681084
+Isolation Forest,0,0.801639
+Isolation Forest,0,0.167261
+Isolation Forest,0,0.304022
+Isolation Forest,0,0.156094
+Isolation Forest,0,0.418746
+Isolation Forest,0,0.686394
+Isolation Forest,0,0.439327
+Isolation Forest,0,0.825081
+Isolation Forest,0,0.553979
+Isolation Forest,0,0.391662
+Isolation Forest,0,0.50868
+Isolation Forest,0,0.230414
+Isolation Forest,0,0.531264
+Isolation Forest,0,0.441042
+Isolation Forest,0,0.360349
+Isolation Forest,0,0.704073
+Isolation Forest,0,0.410531
+Isolation Forest,0,0.464544
+Isolation Forest,0,0.758083
+Isolation Forest,0,0.370526
+Isolation Forest,0,0.273947
+Isolation Forest,0,0.399126
+Isolation Forest,0,0.319534
+Isolation Forest,0,0.141673
+Isolation Forest,0,0.54723
+Isolation Forest,0,0.321612
+Isolation Forest,0,0.571766
+Isolation Forest,0,0.577784
+Isolation Forest,0,0.701424
+Isolation Forest,0,0.473981
+Isolation Forest,0,0.330703
+Isolation Forest,0,0.479909
+Isolation Forest,0,0.098019
+Isolation Forest,1,0.963192
+Isolation Forest,0,0.477441
+Isolation Forest,0,0.638184
+Isolation Forest,0,0.697931
+Isolation Forest,0,0.45204
+Isolation Forest,0,0.836427
+Isolation Forest,0,0.437215
+Isolation Forest,0,0.818218
+Isolation Forest,0,0.623582
+Isolation Forest,0,0.45238
+Isolation Forest,0,0.7167
+Isolation Forest,0,0.59788
+Isolation Forest,0,0.341039
+Isolation Forest,0,0.327793
+Isolation Forest,0,0.156473
+Isolation Forest,0,0.43845
+Isolation Forest,0,0.380577
+Isolation Forest,0,0.570221
+Isolation Forest,0,0.411273
+Isolation Forest,0,0.674519
+Isolation Forest,0,0.245946
+Isolation Forest,0,0.123981
+Isolation Forest,0,0.74271
+Isolation Forest,0,0.406208
+Isolation Forest,0,0.334896
+Isolation Forest,0,0.358131
+Isolation Forest,0,0.513674
+Isolation Forest,0,0.419726
+Isolation Forest,0,0.725446
+Isolation Forest,0,0.374142
+Isolation Forest,0,0.561587
+Isolation Forest,0,0.580639
+Isolation Forest,0,0.389285
+Isolation Forest,0,0.278308
+Isolation Forest,0,0.343762
+Isolation Forest,0,0.326316
+Isolation Forest,0,0.499139
+Isolation Forest,0,0.512533
+Isolation Forest,0,0.291404
+Isolation Forest,0,0.433325
+Isolation Forest,0,0.467202
+Isolation Forest,0,0.343804
+Isolation Forest,0,0.67414
+Isolation Forest,1,0.42335
+Isolation Forest,0,0.316176
+Isolation Forest,0,0.272325
+Isolation Forest,0,0.682956
+Isolation Forest,0,0.210316
+Isolation Forest,0,0.288204
+Isolation Forest,0,0.34872
+Isolation Forest,0,0.476166
+Isolation Forest,0,0.573662
+Isolation Forest,0,0.675798
+Isolation Forest,0,0.649856
+Isolation Forest,0,0.620469
+Isolation Forest,0,0.541684
+Isolation Forest,1,0.800516
+Isolation Forest,0,0.592289
+Isolation Forest,0,0.321448
+Isolation Forest,0,0.30598
+Isolation Forest,0,0.619824
+Isolation Forest,0,0.365499
+Isolation Forest,0,0.545119
+Isolation Forest,1,0.888437
+Isolation Forest,0,0.393505
+Isolation Forest,0,0.469306
+Isolation Forest,1,0.834252
+Isolation Forest,0,0.659352
+Isolation Forest,0,0.613304
+Isolation Forest,0,0.456726
+Isolation Forest,0,0.684309
+Isolation Forest,0,0.859597
+Isolation Forest,0,0.395589
+Isolation Forest,1,0.934875
+Isolation Forest,0,0.556983
+Isolation Forest,0,0.512223
+Isolation Forest,0,0.227244
+Isolation Forest,0,0.307636
+Isolation Forest,0,0.593385
+Isolation Forest,0,0.585633
+Isolation Forest,0,0.713283
+Isolation Forest,0,0.482947
+Isolation Forest,0,0.718901
+Isolation Forest,0,0.518781
+Isolation Forest,0,0.50527
+Isolation Forest,0,0.614038
+Isolation Forest,0,0.474774
+Isolation Forest,0,0.460164
+Isolation Forest,0,0.483164
+Isolation Forest,0,0.288438
+Isolation Forest,0,0.483839
+Isolation Forest,0,0.710601
+Isolation Forest,0,0.580682
+Isolation Forest,0,0.286016
+Isolation Forest,0,0.424438
+Isolation Forest,0,0.706972
+Isolation Forest,0,0.229043
+Isolation Forest,0,0.271255
+Isolation Forest,0,0.437644
+Isolation Forest,0,0.747408
+Isolation Forest,1,0.951875
+Isolation Forest,0,0.405263
+Isolation Forest,0,0.4111
+Isolation Forest,0,0.599824
+Isolation Forest,0,0.319824
+Isolation Forest,0,0.504306
+Isolation Forest,0,0.675212
+Isolation Forest,1,0.902554
+Isolation Forest,0,0.124314
+Isolation Forest,0,0.332753
+Isolation Forest,0,0.336604
+Isolation Forest,0,0.729475
+Isolation Forest,0,0.595293
+Isolation Forest,0,0.493835
+Isolation Forest,0,0.268791
+Isolation Forest,0,0.366456
+Isolation Forest,0,0.296821
+Isolation Forest,0,0.557219
+Isolation Forest,0,0.211241
+Isolation Forest,0,0.502299
+Isolation Forest,1,0.784994
+Isolation Forest,0,0.67883
+Isolation Forest,0,0.167745
+Isolation Forest,0,0.257997
+Isolation Forest,0,0.720654
+Isolation Forest,1,0.958622
+Isolation Forest,0,0.764822
+Isolation Forest,0,0.055178
+Isolation Forest,0,0.188039
+Isolation Forest,1,0.898579
+Isolation Forest,0,0.314681
+Isolation Forest,0,0.733596
+Isolation Forest,0,0.628799
+Isolation Forest,0,0.419662
+Isolation Forest,0,0.913685
+Isolation Forest,0,0.670832
+Isolation Forest,0,0.232867
+Isolation Forest,0,0.539071
+Isolation Forest,0,0.765544
+Isolation Forest,1,0.914541
+Isolation Forest,0,0.65948
+Isolation Forest,0,0.40093
+Isolation Forest,0,0.543262
+Isolation Forest,0,0.383944
+Isolation Forest,0,0.372249
+Isolation Forest,0,0.383043
+Isolation Forest,1,0.957771
+Isolation Forest,0,0.419113
+Isolation Forest,0,0.388882
+Isolation Forest,0,0.314832
+Isolation Forest,0,0.45894
+Isolation Forest,0,0.546446
+Isolation Forest,0,0.393958
+Isolation Forest,0,0.421443
+Isolation Forest,0,0.64749
+Isolation Forest,0,0.496852
+Isolation Forest,0,0.624202
+Isolation Forest,1,0.899743
+Isolation Forest,0,0.370749
+Isolation Forest,0,0.187411
+Isolation Forest,0,0.459999
+Isolation Forest,0,0.168111
+Isolation Forest,0,0.295828
+Isolation Forest,0,0.522718
+Isolation Forest,0,0.379233
+Isolation Forest,0,0.654562
+Isolation Forest,0,0.265634
+Isolation Forest,0,0.364591
+Isolation Forest,0,0.314485
+Isolation Forest,1,0.888604
+Isolation Forest,0,0.268495
+Isolation Forest,0,0.779364
+Isolation Forest,0,0.532285
+Isolation Forest,0,0.444904
+Isolation Forest,0,0.592978
+Isolation Forest,0,0.138626
+Isolation Forest,0,0.623219
+Isolation Forest,0,0.140373
+Isolation Forest,0,0.503467
+Isolation Forest,0,0.423142
+Isolation Forest,1,0.884667
+Isolation Forest,0,0.587299
+Isolation Forest,1,0.807877
+Isolation Forest,0,0.408473
+Isolation Forest,0,0.226831
+Isolation Forest,0,0.597002
+Isolation Forest,0,0.390881
+Isolation Forest,0,0.52415
+Isolation Forest,0,0.560168
+Isolation Forest,0,0.19903
+Isolation Forest,0,0.147442
+Isolation Forest,0,0.248945
+Isolation Forest,0,0.423064
+Isolation Forest,1,0.796248
+Isolation Forest,1,0.665267
+Isolation Forest,0,0.381902
+Isolation Forest,1,0.858663
+Isolation Forest,0,0.296298
+Isolation Forest,0,0.477569
+Isolation Forest,1,0.9635
+Isolation Forest,0,0.458225
+Isolation Forest,0,0.537131
+Isolation Forest,1,0.913733
+Isolation Forest,0,0.325432
+Isolation Forest,0,0.699188
+Isolation Forest,0,0.621032
+Isolation Forest,0,0.486479
+Isolation Forest,0,0.611846
+Isolation Forest,0,0.403677
+Isolation Forest,0,0.369841
+Isolation Forest,0,0.364713
+Isolation Forest,0,0.673126
+Isolation Forest,0,0.33905
+Isolation Forest,0,0.132412
+Isolation Forest,0,0.435292
+Isolation Forest,0,0.697517
+Isolation Forest,0,0.452055
+Isolation Forest,0,0.36974
+Isolation Forest,0,0.407505
+Isolation Forest,0,0.560183
+Isolation Forest,0,0.32433
+Isolation Forest,0,0.282215
+Isolation Forest,0,0.262321
+Isolation Forest,0,0.558835
+Isolation Forest,0,0.517879
+Isolation Forest,0,0.257482
+Isolation Forest,1,0.696478
+Isolation Forest,1,0.853545
+Isolation Forest,0,0.454824
+Isolation Forest,0,0.497972
+Isolation Forest,0,0.493325
+Isolation Forest,0,0.473981
+Isolation Forest,0,0.832375
+Isolation Forest,0,0.23817
+Isolation Forest,0,0.314319
+Isolation Forest,1,0.772028
+Isolation Forest,1,0.958329
+Isolation Forest,0,0.719877
+Isolation Forest,0,0.602463
+Isolation Forest,0,0.708322
+Isolation Forest,0,0.482593
+Isolation Forest,0,0.625646
+Isolation Forest,0,0.734728
+Isolation Forest,1,0.926519
+Isolation Forest,0,0.329718
+Isolation Forest,0,0.190706
+Isolation Forest,0,0.441011
+Isolation Forest,1,0.89804
+Isolation Forest,0,0.414089
+Isolation Forest,0,0.418869
+Isolation Forest,0,0.161734
+Isolation Forest,0,0.607716
+Isolation Forest,0,0.454106
+Isolation Forest,0,0.225651
+Isolation Forest,0,0.705242
+Isolation Forest,0,0.542741
+Isolation Forest,0,0.652601
+Isolation Forest,0,0.434943
+Isolation Forest,0,0.475393
+Isolation Forest,0,0.755384
+Isolation Forest,0,0.489571
+Isolation Forest,0,0.340421
+Isolation Forest,0,0.474166
+Isolation Forest,1,0.789168
+Isolation Forest,0,0.512091
+Isolation Forest,0,0.149952
+Isolation Forest,0,0.24756
+Isolation Forest,0,0.393755
+Isolation Forest,1,0.800042
+Isolation Forest,0,0.308838
+Isolation Forest,0,0.3411
+Isolation Forest,0,0.409672
+Isolation Forest,0,0.517953
+Isolation Forest,0,0.714325
+Isolation Forest,0,0.840026
+Isolation Forest,0,0.108849
+Isolation Forest,1,0.81059
+Isolation Forest,0,0.404402
+Isolation Forest,0,0.42604
+Isolation Forest,0,0.594117
+Isolation Forest,0,0.707398
+Isolation Forest,1,0.925404
+Isolation Forest,0,0.391107
+Isolation Forest,0,0.363493
+Isolation Forest,0,0.324079
+Isolation Forest,0,0.194211
+Isolation Forest,0,0.310729
+Isolation Forest,0,0.618191
+Isolation Forest,0,0.201271
+Isolation Forest,0,0.702009
+Isolation Forest,0,0.410552
+Isolation Forest,0,0.701909
+Isolation Forest,0,0.420191
+Isolation Forest,1,0.835952
+Isolation Forest,0,0.636784
+Isolation Forest,0,0.470551
+Isolation Forest,0,0.488049
+Isolation Forest,0,0.429478
+Isolation Forest,0,0.766283
+Isolation Forest,0,0.468128
+Isolation Forest,0,0.604758
+Isolation Forest,0,0.268302
+Isolation Forest,0,0.135589
+Isolation Forest,0,0.417249
+Isolation Forest,0,0.232326
+Isolation Forest,1,0.85144
+Isolation Forest,0,0.856304
+Isolation Forest,1,0.668958
+Isolation Forest,0,0.495395
+Isolation Forest,0,0.651959
+Isolation Forest,0,0.481381
+Isolation Forest,0,0.230665
+Isolation Forest,0,0.210085
+Isolation Forest,0,0.552543
+Isolation Forest,0,0.731059
+Isolation Forest,0,0.346257
+Isolation Forest,0,0.438097
+Isolation Forest,0,0.405186
+Isolation Forest,0,0.628543
+Isolation Forest,0,0.313988
+Isolation Forest,0,0.220421
+Isolation Forest,0,0.328548
+Isolation Forest,0,0.316943
+Isolation Forest,0,0.487723
+Isolation Forest,0,0.564402
+Isolation Forest,0,0.460868
+Isolation Forest,0,0.271729
+Isolation Forest,0,0.795129
+Isolation Forest,1,0.789352
+Isolation Forest,0,0.566824
+Isolation Forest,1,0.910461
+Isolation Forest,0,0.783619
+Isolation Forest,0,0.590761
+Isolation Forest,0,0.372114
+Isolation Forest,0,0.555777
+Isolation Forest,0,0.367098
+Isolation Forest,0,0.305753
+Isolation Forest,0,0.397834
+Isolation Forest,0,0.265148
+Isolation Forest,0,0.300123
+Isolation Forest,0,0.278096
+Isolation Forest,0,0.400754
+Isolation Forest,0,0.222025
+Isolation Forest,0,0.250892
+Isolation Forest,0,0.593105
+Isolation Forest,0,0.304586
+Isolation Forest,1,0.742119
+Isolation Forest,0,0.512959
+Isolation Forest,1,0.911896
+Isolation Forest,0,0.479795
+Isolation Forest,0,0.526858
+Isolation Forest,0,0.378502
+Isolation Forest,0,0.490899
+Isolation Forest,0,0.392702
+Isolation Forest,0,0.477626
+Isolation Forest,0,0.372438
+Isolation Forest,0,0.40614
+Isolation Forest,0,0.367471
+Isolation Forest,0,0.200712
+Isolation Forest,0,0.19253
+Isolation Forest,0,0.230404
+Isolation Forest,0,0.398895
+Isolation Forest,0,0.607629
+Isolation Forest,0,0.79787
+Isolation Forest,0,0.740035
+Isolation Forest,0,0.658062
+Isolation Forest,0,0.522812
+Isolation Forest,0,0.375003
+Isolation Forest,0,0.510275
+Isolation Forest,0,0.655552
+Isolation Forest,0,0.206083
+Isolation Forest,0,0.658609
+Isolation Forest,0,0.569026
+Isolation Forest,0,0.257425
+Isolation Forest,0,0.500912
+Isolation Forest,0,0.2512
+Isolation Forest,1,0.964621
+Isolation Forest,0,0.865532
+Isolation Forest,0,0.569605
+Isolation Forest,0,0.30503
+Isolation Forest,0,0.66644
+Isolation Forest,1,0.878179
+Isolation Forest,0,0.686968
+Isolation Forest,0,0.717938
+Isolation Forest,0,0.412319
+Isolation Forest,0,0.606277
+Isolation Forest,0,0.320932
+Isolation Forest,0,0.780977
+Isolation Forest,0,0.491121
+Isolation Forest,1,0.845576
+Isolation Forest,0,0.206292
+Isolation Forest,0,0.390415
+Isolation Forest,0,0.565606
+Isolation Forest,0,0.517912
+Isolation Forest,0,0.310329
+Isolation Forest,0,0.63449
+Isolation Forest,0,0.759671
+Isolation Forest,0,0.644486
+Isolation Forest,0,0.415547
+Isolation Forest,0,0.768077
+Isolation Forest,0,0.508509
+Isolation Forest,0,0.738513
+Isolation Forest,0,0.509349
+Isolation Forest,0,0.650898
+Isolation Forest,0,0.706156
+Isolation Forest,0,0.474401
+Isolation Forest,0,0.436159
+Isolation Forest,0,0.749904
+Isolation Forest,0,0.346567
+Isolation Forest,0,0.283951
+Isolation Forest,0,0.802733
+Isolation Forest,0,0.303026
+Isolation Forest,0,0.726187
+Isolation Forest,0,0.878155
+Isolation Forest,0,0.658646
+Isolation Forest,0,0.545119
+Isolation Forest,0,0.517884
+Isolation Forest,0,0.409558
+Isolation Forest,0,0.652783
+Isolation Forest,0,0.42305
+Isolation Forest,0,0.505956
+Isolation Forest,0,0.41904
+Isolation Forest,0,0.416646
+Isolation Forest,0,0.200274
+Isolation Forest,0,0.39493
+Isolation Forest,0,0.946146
+Isolation Forest,0,0.591843
+Isolation Forest,0,0.652734
+Isolation Forest,0,0.607544
+Isolation Forest,0,0.239008
+Isolation Forest,0,0.365538
+Isolation Forest,0,0.185467
+Isolation Forest,0,0.26455
+Isolation Forest,0,0.504681
+Isolation Forest,0,0.680437
+Isolation Forest,0,0.205483
+Isolation Forest,0,0.446431
+Isolation Forest,1,0.845804
+Isolation Forest,0,0.369888
+Isolation Forest,0,0.625156
+Isolation Forest,0,0.373697
+Isolation Forest,0,0.801445
+Isolation Forest,0,0.231477
+Isolation Forest,0,0.226995
+Isolation Forest,0,0.699786
+Isolation Forest,0,0.094348
+Isolation Forest,0,0.755029
+Isolation Forest,0,0.598237
+Isolation Forest,0,0.165746
+Isolation Forest,0,0.348643
+Isolation Forest,1,0.868326
+Isolation Forest,0,0.18546
+Isolation Forest,0,0.897118
+Isolation Forest,0,0.159685
+Isolation Forest,0,0.49877
+Isolation Forest,0,0.403181
+Isolation Forest,0,0.595696
+Isolation Forest,0,0.880136
+Isolation Forest,1,0.564634
+Isolation Forest,0,0.412455
+Isolation Forest,0,0.60756
+Isolation Forest,0,0.511085
+Isolation Forest,0,0.821626
+Isolation Forest,0,0.382236
+Isolation Forest,0,0.291891
+Isolation Forest,1,0.922368
+Isolation Forest,0,0.587307
+Isolation Forest,0,0.378047
+Isolation Forest,0,0.784991
+Isolation Forest,0,0.592466
+Isolation Forest,1,0.921398
+Isolation Forest,0,0.453831
+Isolation Forest,1,0.950207
+Isolation Forest,0,0.293491
+Isolation Forest,0,0.407335
+Isolation Forest,0,0.539409
+Isolation Forest,0,0.167004
+Isolation Forest,0,0.472904
+Isolation Forest,0,0.679023
+Isolation Forest,0,0.341414
+Isolation Forest,0,0.231928
+Isolation Forest,0,0.363116
+Isolation Forest,0,0.537276
+Isolation Forest,0,0.712639
+Isolation Forest,0,0.206901
+Isolation Forest,0,0.620195
+Isolation Forest,0,0.382328
+Isolation Forest,0,0.197903
+Isolation Forest,0,0.518761
+Isolation Forest,0,0.487052
+Isolation Forest,0,0.750339
+Isolation Forest,0,0.283641
+Isolation Forest,0,0.424786
+Isolation Forest,0,0.207936
+Isolation Forest,0,0.285653
+Isolation Forest,0,0.446613
+Isolation Forest,0,0.397281
+Isolation Forest,0,0.408947
+Isolation Forest,0,0.544453
+Isolation Forest,0,0.212756
+Isolation Forest,1,0.797963
+Isolation Forest,0,0.430174
+Isolation Forest,0,0.585609
+Isolation Forest,0,0.618242
+Isolation Forest,0,0.338944
+Isolation Forest,0,0.189527
+Isolation Forest,0,0.436107
+Isolation Forest,0,0.272334
+Isolation Forest,0,0.41936
+Isolation Forest,0,0.467861
+Isolation Forest,1,0.788472
+Isolation Forest,0,0.505855
+Isolation Forest,0,0.27018
+Isolation Forest,0,0.389689
+Isolation Forest,0,0.520062
+Isolation Forest,0,0.304594
+Isolation Forest,0,0.364601
+Isolation Forest,0,0.261787
+Isolation Forest,0,0.129168
+Isolation Forest,0,0.436919
+Isolation Forest,0,0.531183
+Isolation Forest,0,0.231252
+Isolation Forest,0,0.456693
+Isolation Forest,1,0.827426
+Isolation Forest,0,0.562848
+Isolation Forest,0,0.326845
+Isolation Forest,0,0.630126
+Isolation Forest,0,0.33379
+Isolation Forest,0,0.607011
+Isolation Forest,0,0.500255
+Isolation Forest,0,0.260534
+Isolation Forest,0,0.488968
+Isolation Forest,0,0.481761
+Isolation Forest,0,0.255925
+Isolation Forest,0,0.52946
+Isolation Forest,0,0.622778
+Isolation Forest,0,0.500153
+Isolation Forest,1,0.883076
+Isolation Forest,0,0.771744
+Isolation Forest,0,0.452319
+Isolation Forest,0,0.684671
+Isolation Forest,0,0.524124
+Isolation Forest,0,0.567954
+Isolation Forest,0,0.515036
+Isolation Forest,0,0.246838
+Isolation Forest,0,0.606391
+Isolation Forest,0,0.450499
+Isolation Forest,0,0.481907
+Isolation Forest,0,0.650976
+Isolation Forest,0,0.223708
+Isolation Forest,0,0.514984
+Isolation Forest,0,0.157274
+Isolation Forest,0,0.570069
+Isolation Forest,0,0.400201
+Isolation Forest,0,0.271438
+Isolation Forest,0,0.808028
+Isolation Forest,0,0.795996
+Isolation Forest,0,0.923191
+Isolation Forest,0,0.179226
+Isolation Forest,0,0.701575
+Isolation Forest,0,0.762591
+Isolation Forest,0,0.762046
+Isolation Forest,0,0.755051
+Isolation Forest,0,0.691327
+Isolation Forest,0,0.570702
+Isolation Forest,0,0.63263
+Isolation Forest,0,0.61419
+Isolation Forest,0,0.357357
+Isolation Forest,0,0.322468
+Isolation Forest,0,0.282803
+Isolation Forest,0,0.37574
+Isolation Forest,0,0.453821
+Isolation Forest,0,0.253739
+Isolation Forest,0,0.516302
+Isolation Forest,0,0.265958
+Isolation Forest,0,0.564538
+Isolation Forest,0,0.299331
+Isolation Forest,0,0.477055
+Isolation Forest,0,0.319727
+Isolation Forest,0,0.276712
+Isolation Forest,0,0.304591
+Isolation Forest,0,0.587953
+Isolation Forest,0,0.513564
+Isolation Forest,0,0.225254
+Isolation Forest,0,0.436205
+Isolation Forest,0,0.609651
+Isolation Forest,0,0.283078
+Isolation Forest,0,0.580371
+Isolation Forest,0,0.413103
+Isolation Forest,0,0.245236
+Isolation Forest,0,0.556222
+Isolation Forest,0,0.717982
+Isolation Forest,0,0.12596
+Isolation Forest,0,0.869711
+Isolation Forest,0,0.63493
+Isolation Forest,0,0.531106
+Isolation Forest,0,0.272635
+Isolation Forest,1,0.903649
+Isolation Forest,0,0.681526
+Isolation Forest,0,0.552472
+Isolation Forest,0,0.561093
+Isolation Forest,0,0.591519
+Isolation Forest,0,0.323026
+Isolation Forest,0,0.612209
+Isolation Forest,0,0.493509
+Isolation Forest,0,0.170132
+Isolation Forest,0,0.586913
+Isolation Forest,0,0.133313
+Isolation Forest,0,0.291608
+Isolation Forest,1,0.918454
+Isolation Forest,0,0.232459
+Isolation Forest,0,0.583143
+Isolation Forest,1,0.868718
+Isolation Forest,0,0.433615
+Isolation Forest,0,0.589963
+Isolation Forest,0,0.644234
+Isolation Forest,0,0.085231
+Isolation Forest,0,0.398126
+Isolation Forest,0,0.306687
+Isolation Forest,1,0.585319
+Isolation Forest,1,0.866995
+Isolation Forest,0,0.563348
+Isolation Forest,0,0.367752
+Isolation Forest,0,0.341261
+Isolation Forest,0,0.247382
+Isolation Forest,0,0.247559
+Isolation Forest,0,0.412267
+Isolation Forest,0,0.452333
+Isolation Forest,0,0.547024
+Isolation Forest,0,0.516131
+Isolation Forest,0,0.585984
+Isolation Forest,0,0.443964
+Isolation Forest,0,0.180507
+Isolation Forest,0,0.506001
+Isolation Forest,0,0.502389
+Isolation Forest,0,0.229785
+Isolation Forest,0,0.517212
+Isolation Forest,0,0.552526
+Isolation Forest,0,0.141895
+Isolation Forest,0,0.547649
+Isolation Forest,0,0.073621
+Isolation Forest,0,0.25419
+Isolation Forest,0,0.341983
+Isolation Forest,0,0.565688
+Isolation Forest,0,0.640367
+Isolation Forest,0,0.445517
+Isolation Forest,0,0.476978
+Isolation Forest,0,0.517988
+Isolation Forest,0,0.808897
+Isolation Forest,0,0.732091
+Isolation Forest,0,0.499212
+Isolation Forest,0,0.764427
+Isolation Forest,0,0.109997
+Isolation Forest,0,0.377244
+Isolation Forest,0,0.664089
+Isolation Forest,0,0.481464
+Isolation Forest,0,0.268349
+Isolation Forest,0,0.248224
+Isolation Forest,0,0.56335
+Isolation Forest,0,0.182114
+Isolation Forest,0,0.084054
+Isolation Forest,0,0.436817
+Isolation Forest,0,0.537695
+Isolation Forest,0,0.47906
+Isolation Forest,0,0.103973
+Isolation Forest,0,0.43357
+Isolation Forest,0,0.500043
+Isolation Forest,0,0.537418
+Isolation Forest,0,0.736595
+Isolation Forest,0,0.69352
+Isolation Forest,0,0.114529
+Isolation Forest,0,0.785291
+Isolation Forest,0,0.470993
+Isolation Forest,0,0.592914
+Isolation Forest,0,0.285518
+Isolation Forest,0,0.255261
+Isolation Forest,0,0.345845
+Isolation Forest,0,0.166979
+Isolation Forest,0,0.449362
+Isolation Forest,0,0.646194
+Isolation Forest,0,0.443471
+Isolation Forest,0,0.37588
+Isolation Forest,0,0.383707
+Isolation Forest,0,0.729238
+Isolation Forest,0,0.279321
+Isolation Forest,0,0.366499
+Isolation Forest,0,0.653254
+Isolation Forest,0,0.384051
+Isolation Forest,0,0.552744
+Isolation Forest,0,0.320397
+Isolation Forest,0,0.452352
+Isolation Forest,0,0.728474
+Isolation Forest,0,0.511824
+Isolation Forest,0,0.260624
+Isolation Forest,1,0.681494
+Isolation Forest,0,0.65428
+Isolation Forest,0,0.507746
+Isolation Forest,0,0.646665
+Isolation Forest,0,0.620036
+Isolation Forest,0,0.798955
+Isolation Forest,1,0.968752
+Isolation Forest,1,0.757391
+Isolation Forest,0,0.46121
+Isolation Forest,0,0.206267
+Isolation Forest,0,0.134934
+Isolation Forest,0,0.453372
+Isolation Forest,0,0.178435
+Isolation Forest,0,0.474921
+Isolation Forest,0,0.275746
+Isolation Forest,1,0.908772
+Isolation Forest,1,0.72976
+Isolation Forest,0,0.499014
+Isolation Forest,0,0.202678
+Isolation Forest,0,0.530537
+Isolation Forest,0,0.668836
+Isolation Forest,0,0.532317
+Isolation Forest,0,0.317231
+Isolation Forest,0,0.748663
+Isolation Forest,0,0.767354
+Isolation Forest,1,0.765544
+Isolation Forest,0,0.438174
+Isolation Forest,0,0.606635
+Isolation Forest,0,0.386065
+Isolation Forest,0,0.359941
+Isolation Forest,1,0.890696
+Isolation Forest,0,0.556702
+Isolation Forest,0,0.563143
+Isolation Forest,1,0.734959
+Isolation Forest,0,0.296023
+Isolation Forest,0,0.619356
+Isolation Forest,1,0.853132
+Isolation Forest,0,0.33559
+Isolation Forest,0,0.539592
+Isolation Forest,0,0.443187
+Isolation Forest,0,0.23975
+Isolation Forest,1,0.829673
+Isolation Forest,0,0.134798
+Isolation Forest,0,0.303177
+Isolation Forest,0,0.364552
+Isolation Forest,0,0.210837
+Isolation Forest,0,0.297638
+Isolation Forest,0,0.651736
+Isolation Forest,0,0.437496
+Isolation Forest,0,0.316042
+Isolation Forest,0,0.70747
+Isolation Forest,1,0.98536
+Isolation Forest,0,0.482768
+Isolation Forest,0,0.388152
+Isolation Forest,0,0.447493
+Isolation Forest,0,0.355891
+Isolation Forest,0,0.458123
+Isolation Forest,0,0.678466
+Isolation Forest,0,0.52873
+Isolation Forest,0,0.39935
+Isolation Forest,0,0.856015
+Isolation Forest,0,0.258949
+Isolation Forest,0,0.395416
+Isolation Forest,1,0.545435
+Isolation Forest,0,0.493326
+Isolation Forest,0,0.322735
+Isolation Forest,1,0.943539
+Isolation Forest,0,0.176377
+Isolation Forest,0,0.417901
+Isolation Forest,0,0.21155
+Isolation Forest,0,0.299057
+Isolation Forest,0,0.165076
+Isolation Forest,0,0.763168
+Isolation Forest,0,0.847726
+Isolation Forest,0,0.700161
+Isolation Forest,0,0.6128
+Isolation Forest,0,0.34163
+Isolation Forest,0,0.637693
+Isolation Forest,0,0.481779
+Isolation Forest,0,0.784405
+Isolation Forest,0,0.276878
+Isolation Forest,0,0.557946
+Isolation Forest,0,0.408583
+Isolation Forest,0,0.610786
+Isolation Forest,0,0.562325
+Isolation Forest,0,0.242099
+Isolation Forest,0,0.697646
+Isolation Forest,1,0.887666
+Isolation Forest,0,0.43206
+Isolation Forest,1,0.903171
+Isolation Forest,0,0.421953
+Isolation Forest,0,0.707443
+Isolation Forest,0,0.601247
+Isolation Forest,0,0.283101
+Isolation Forest,0,0.759973
+Isolation Forest,0,0.405162
+Isolation Forest,0,0.287709
+Isolation Forest,0,0.26223
+Isolation Forest,0,0.318606
+Isolation Forest,0,0.365673
+Isolation Forest,0,0.157971
+Isolation Forest,0,0.67761
+Isolation Forest,0,0.788597
+Isolation Forest,0,0.576255
+Isolation Forest,0,0.277558
+Isolation Forest,0,0.483274
+Isolation Forest,0,0.474913
+Isolation Forest,0,0.553573
+Isolation Forest,0,0.482672
+Isolation Forest,0,0.355045
+Isolation Forest,0,0.761824
+Isolation Forest,0,0.524395
+Isolation Forest,0,0.639451
+Isolation Forest,0,0.252179
+Isolation Forest,0,0.326354
+Isolation Forest,0,0.7598
+Isolation Forest,0,0.212086
+Isolation Forest,0,0.433426
+Isolation Forest,1,0.921923
+Isolation Forest,0,0.589019
+Isolation Forest,1,0.805925
+Isolation Forest,0,0.231009
+Isolation Forest,0,0.305985
+Isolation Forest,0,0.233113
+Isolation Forest,0,0.83989
+Isolation Forest,1,0.531714
+Isolation Forest,1,0.804749
+Isolation Forest,1,0.795223
+Isolation Forest,0,0.386546
+Isolation Forest,0,0.438975
+Isolation Forest,1,0.949382
+Isolation Forest,0,0.165171
+Isolation Forest,0,0.430245
+Isolation Forest,0,0.421852
+Isolation Forest,0,0.549403
+Isolation Forest,1,0.795803
+Isolation Forest,0,0.296868
+Isolation Forest,1,0.636737
+Isolation Forest,1,0.966753
+Isolation Forest,0,0.370622
+Isolation Forest,0,0.463555
+Isolation Forest,0,0.347342
+Isolation Forest,0,0.269479
+Isolation Forest,0,0.255827
+Isolation Forest,0,0.381449
+Isolation Forest,1,0.904591
+Isolation Forest,0,0.179503
+Isolation Forest,1,0.600256
+Isolation Forest,0,0.302318
+Isolation Forest,1,0.836341
+Isolation Forest,1,0.859618
+Isolation Forest,1,0.876631
+Isolation Forest,0,0.431007
+Isolation Forest,0,0.46397
+Isolation Forest,0,0.65772
+Isolation Forest,0,0.680949
+Isolation Forest,0,0.318129
+Isolation Forest,0,0.638592
+Isolation Forest,0,0.885799
+Isolation Forest,0,0.690181
+Isolation Forest,0,0.252599
+Isolation Forest,0,0.491403
+Isolation Forest,0,0.448556
+Isolation Forest,0,0.343492
+Isolation Forest,0,0.656221
+Isolation Forest,0,0.454228
+Isolation Forest,0,0.62618
+Isolation Forest,0,0.40123
+Isolation Forest,0,0.61409
+Isolation Forest,0,0.446026
+Isolation Forest,0,0.91747
+Isolation Forest,0,0.611773
+Isolation Forest,0,0.701521
+Isolation Forest,0,0.647619
+Isolation Forest,0,0.216656
+Isolation Forest,1,0.765281
+Isolation Forest,0,0.583635
+Isolation Forest,0,0.271305
+Isolation Forest,0,0.372848
+Isolation Forest,0,0.532861
+Isolation Forest,0,0.487824
+Isolation Forest,1,0.858377
+Isolation Forest,0,0.216872
+Isolation Forest,0,0.580041
+Isolation Forest,0,0.437318
+Isolation Forest,0,0.343826
+Isolation Forest,0,0.203791
+Isolation Forest,0,0.217064
+Isolation Forest,0,0.381101
+Isolation Forest,0,0.783336
+Isolation Forest,0,0.499619
+Isolation Forest,0,0.582857
+Isolation Forest,0,0.694901
+Isolation Forest,0,0.65321
+Isolation Forest,0,0.338295
+Isolation Forest,0,0.471467
+Isolation Forest,0,0.414015
+Isolation Forest,0,0.516592
+Isolation Forest,0,0.195045
+Isolation Forest,0,0.81356
+Isolation Forest,0,0.313475
+Isolation Forest,0,0.445389
+Isolation Forest,0,0.847162
+Isolation Forest,0,0.536795
+Isolation Forest,0,0.371421
+Isolation Forest,0,0.500243
+Isolation Forest,0,0.52164
+Isolation Forest,0,0.62013
+Isolation Forest,0,0.130812
+Isolation Forest,0,0.688797
+Isolation Forest,0,0.420932
+Isolation Forest,0,0.253544
+Isolation Forest,0,0.43452
+Isolation Forest,0,0.496301
+Isolation Forest,0,0.350541
+Isolation Forest,0,0.431075
+Isolation Forest,0,0.295973
+Isolation Forest,0,0.123931
+Isolation Forest,1,0.805385
+Isolation Forest,0,0.735192
+Isolation Forest,0,0.604287
+Isolation Forest,0,0.728886
+Isolation Forest,0,0.365724
+Isolation Forest,0,0.846881
+Isolation Forest,0,0.491746
+Isolation Forest,0,0.316537
+Isolation Forest,0,0.570537
+Isolation Forest,1,0.876108
+Isolation Forest,0,0.536134
+Isolation Forest,1,0.431815
+Isolation Forest,0,0.36283
+Isolation Forest,0,0.413811
+Isolation Forest,0,0.572983
+Isolation Forest,0,0.398296
+Isolation Forest,0,0.37475
+Isolation Forest,1,0.926273
+Isolation Forest,0,0.49137
+Isolation Forest,0,0.670394
+Isolation Forest,0,0.17031
+Isolation Forest,1,0.951263
+Isolation Forest,0,0.641724
+Isolation Forest,0,0.650943
+Isolation Forest,0,0.265124
+Isolation Forest,0,0.235331
+Isolation Forest,0,0.547543
+Isolation Forest,0,0.405269
+Isolation Forest,1,0.831561
+Isolation Forest,0,0.20621
+Isolation Forest,1,0.769784
+Isolation Forest,0,0.437663
+Isolation Forest,0,0.433135
+Isolation Forest,1,0.585828
+Isolation Forest,0,0.513853
+Isolation Forest,0,0.48665
+Isolation Forest,0,0.68596
+Isolation Forest,0,0.444065
+Isolation Forest,0,0.470612
+Isolation Forest,0,0.539592
+Isolation Forest,0,0.318175
+Isolation Forest,0,0.099246
+Isolation Forest,0,0.419534
+Isolation Forest,0,0.376865
+Isolation Forest,0,0.346999
+Isolation Forest,0,0.430472
+Isolation Forest,1,0.709034
+Isolation Forest,0,0.195663
+Isolation Forest,0,0.467379
+Isolation Forest,0,0.307908
+Isolation Forest,0,0.362434
+Isolation Forest,0,0.644308
+Isolation Forest,0,0.432394
+Isolation Forest,0,0.574013
+Isolation Forest,0,0.328147
+Isolation Forest,0,0.454978
+Isolation Forest,0,0.47837
+Isolation Forest,0,0.485508
+Isolation Forest,0,0.590653
+Isolation Forest,0,0.680296
+Isolation Forest,0,0.514242
+Isolation Forest,0,0.461791
+Isolation Forest,0,0.203775
+Isolation Forest,0,0.693621
+Isolation Forest,0,0.339122
+Isolation Forest,0,0.787669
+Isolation Forest,0,0.586928
+Isolation Forest,0,0.300808
+Isolation Forest,0,0.153779
+Isolation Forest,0,0.34371
+Isolation Forest,0,0.2
+Isolation Forest,0,0.623587
+Isolation Forest,0,0.463927
+Isolation Forest,0,0.337437
+Isolation Forest,0,0.377124
+Isolation Forest,0,0.113138
+Isolation Forest,1,0.883236
+Isolation Forest,0,0.383957
+Isolation Forest,0,0.715557
+Isolation Forest,0,0.522752
+Isolation Forest,0,0.404267
+Isolation Forest,0,0.590465
+Isolation Forest,0,0.828406
+Isolation Forest,0,0.424396
+Isolation Forest,0,0.29526
+Isolation Forest,0,0.312413
+Isolation Forest,0,0.457113
+Isolation Forest,0,0.607498
+Isolation Forest,0,0.625948
+Isolation Forest,0,0.376525
+Isolation Forest,1,0.962623
+Isolation Forest,0,0.630307
+Isolation Forest,0,0.350498
+Isolation Forest,0,0.473959
+Isolation Forest,0,0.442434
+Isolation Forest,0,0.206104
+Isolation Forest,0,0.14612
+Isolation Forest,0,0.678761
+Isolation Forest,0,0.797505
+Isolation Forest,0,0.401731
+Isolation Forest,0,0.551834
+Isolation Forest,0,0.423435
+Isolation Forest,0,0.238799
+Isolation Forest,0,0.403529
+Isolation Forest,0,0.289786
+Isolation Forest,0,0.445826
+Isolation Forest,0,0.384572
+Isolation Forest,0,0.516592
+Isolation Forest,0,0.190493
+Isolation Forest,1,0.873165
+Isolation Forest,0,0.339534
+Isolation Forest,0,0.766295
+Isolation Forest,0,0.514401
+Isolation Forest,0,0.479541
+Isolation Forest,0,0.499416
+Isolation Forest,0,0.165727
+Isolation Forest,0,0.452915
+Isolation Forest,0,0.672789
+Isolation Forest,0,0.436648
+Isolation Forest,1,0.288031
+Isolation Forest,0,0.401949
+Isolation Forest,0,0.403094
+Isolation Forest,0,0.561341
+Isolation Forest,0,0.424623
+Isolation Forest,0,0.563114
+Isolation Forest,0,0.596779
+Isolation Forest,1,0.856223
+Isolation Forest,0,0.294059
+Isolation Forest,0,0.422718
+Isolation Forest,0,0.221116
+Isolation Forest,0,0.756671
+Isolation Forest,0,0.360872
+Isolation Forest,0,0.597433
+Isolation Forest,0,0.167881
+Isolation Forest,0,0.219202
+Isolation Forest,0,0.348415
+Isolation Forest,0,0.420794
+Isolation Forest,0,0.503854
+Isolation Forest,0,0.535119
+Isolation Forest,0,0.198641
+Isolation Forest,0,0.601827
+Isolation Forest,0,0.502601
+Isolation Forest,0,0.494201
+Isolation Forest,0,0.324435
+Isolation Forest,0,0.769605
+Isolation Forest,0,0.449615
+Isolation Forest,1,0.882151
+Isolation Forest,0,0.226689
+Isolation Forest,0,0.592715
+Isolation Forest,0,0.597043
+Isolation Forest,0,0.541101
+Isolation Forest,0,0.216306
+Isolation Forest,0,0.112006
+Isolation Forest,0,0.497016
+Isolation Forest,1,0.919324
+Isolation Forest,0,0.454295
+Isolation Forest,0,0.392511
+Isolation Forest,0,0.623393
+Isolation Forest,0,0.330827
+Isolation Forest,0,0.744166
+Isolation Forest,0,0.497993
+Isolation Forest,0,0.500268
+Isolation Forest,0,0.470037
+Isolation Forest,0,0.220223
+Isolation Forest,0,0.541971
+Isolation Forest,0,0.370909
+Isolation Forest,0,0.520294
+Isolation Forest,0,0.239521
+Isolation Forest,0,0.502044
+Isolation Forest,0,0.389563
+Isolation Forest,0,0.217292
+Isolation Forest,0,0.476046
+Isolation Forest,0,0.353019
+Isolation Forest,0,0.418437
+Isolation Forest,0,0.265449
+Isolation Forest,0,0.304743
+Isolation Forest,0,0.537569
+Isolation Forest,0,0.621411
+Isolation Forest,0,0.436699
+Isolation Forest,1,0.693336
+Isolation Forest,0,0.232607
+Isolation Forest,0,0.298599
+Isolation Forest,0,0.440294
+Isolation Forest,0,0.662824
+Isolation Forest,0,0.368474
+Isolation Forest,0,0.207628
+Isolation Forest,0,0.473416
+Isolation Forest,1,0.879239
+Isolation Forest,0,0.400327
+Isolation Forest,0,0.530285
+Isolation Forest,0,0.497502
+Isolation Forest,0,0.614753
+Isolation Forest,0,0.436142
+Isolation Forest,0,0.312412
+Isolation Forest,1,0.591379
+Isolation Forest,0,0.504515
+Isolation Forest,0,0.597282
+Isolation Forest,0,0.241411
+Isolation Forest,0,0.558664
+Isolation Forest,0,0.199264
+Isolation Forest,0,0.599013
+Isolation Forest,0,0.816823
+Isolation Forest,0,0.225171
+Isolation Forest,0,0.626537
+Isolation Forest,0,0.4332
+Isolation Forest,0,0.458486
+Isolation Forest,0,0.138059
+Isolation Forest,1,0.850956
+Isolation Forest,0,0.123392
+Isolation Forest,0,0.380854
+Isolation Forest,1,0.737716
+Isolation Forest,0,0.573709
+Isolation Forest,0,0.356153
+Isolation Forest,0,0.406881
+Isolation Forest,0,0.720918
+Isolation Forest,0,0.557828
+Isolation Forest,0,0.291149
+Isolation Forest,0,0.346434
+Isolation Forest,0,0.180633
+Isolation Forest,0,0.524526
+Isolation Forest,0,0.5704
+Isolation Forest,0,0.464349
+Isolation Forest,0,0.688358
+Isolation Forest,0,0.284294
+Isolation Forest,0,0.342974
+Isolation Forest,0,0.213779
+Isolation Forest,0,0.486791
+Isolation Forest,0,0.534477
+Isolation Forest,0,0.872157
+Isolation Forest,0,0.650725
+Isolation Forest,0,0.619678
+Isolation Forest,1,0.877097
+Isolation Forest,0,0.751897
+Isolation Forest,1,0.791855
+Isolation Forest,0,0.687793
+Isolation Forest,0,0.298782
+Isolation Forest,0,0.376641
+Isolation Forest,0,0.399401
+Isolation Forest,0,0.6762
+Isolation Forest,0,0.159635
+Isolation Forest,0,0.358565
+Isolation Forest,0,0.416362
+Isolation Forest,0,0.554227
+Isolation Forest,0,0.651453
+Isolation Forest,0,0.204314
+Isolation Forest,0,0.358881
+Isolation Forest,0,0.448038
+Isolation Forest,1,0.964404
+Isolation Forest,0,0.134974
+Isolation Forest,0,0.794566
+Isolation Forest,0,0.221714
+Isolation Forest,0,0.660435
+Isolation Forest,0,0.72962
+Isolation Forest,0,0.399014
+Isolation Forest,0,0.856694
+Isolation Forest,0,0.565766
+Isolation Forest,0,0.324752
+Isolation Forest,0,0.220469
+Isolation Forest,0,0.346742
+Isolation Forest,0,0.232492
+Isolation Forest,0,0.316051
+Isolation Forest,1,0.774042
+Isolation Forest,0,0.140517
+Isolation Forest,0,0.178475
+Isolation Forest,0,0.151865
+Isolation Forest,0,0.698837
+Isolation Forest,0,0.665689
+Isolation Forest,0,0.554094
+Isolation Forest,0,0.436947
+Isolation Forest,0,0.356113
+Isolation Forest,0,0.535601
+Isolation Forest,0,0.735133
+Isolation Forest,0,0.621996
+Isolation Forest,0,0.644799
+Isolation Forest,0,0.434723
+Isolation Forest,0,0.708949
+Isolation Forest,0,0.396977
+Isolation Forest,0,0.535428
+Isolation Forest,0,0.579994
+Isolation Forest,0,0.416476
+Isolation Forest,0,0.363488
+Isolation Forest,0,0.66554
+Isolation Forest,0,0.472079
+Isolation Forest,0,0.340859
+Isolation Forest,0,0.337695
+Isolation Forest,0,0.442672
+Isolation Forest,0,0.102185
+Isolation Forest,0,0.446083
+Isolation Forest,0,0.752762
+Isolation Forest,0,0.197764
+Isolation Forest,0,0.352404
+Isolation Forest,1,0.962106
+Isolation Forest,0,0.666149
+Isolation Forest,0,0.427414
+Isolation Forest,0,0.457231
+Isolation Forest,0,0.17786
+Isolation Forest,0,0.100482
+Isolation Forest,0,0.442125
+Isolation Forest,0,0.662395
+Isolation Forest,0,0.705527
+Isolation Forest,0,0.786427
+Isolation Forest,0,0.780357
+Isolation Forest,0,0.774795
+Isolation Forest,0,0.574005
+Isolation Forest,0,0.17634
+Isolation Forest,0,0.62044
+Isolation Forest,0,0.346418
+Isolation Forest,0,0.33373
+Isolation Forest,0,0.150312
+Isolation Forest,0,0.568016
+Isolation Forest,0,0.478766
+Isolation Forest,0,0.555444
+Isolation Forest,0,0.50267
+Isolation Forest,0,0.370424
+Isolation Forest,0,0.114275
+Isolation Forest,0,0.520548
+Isolation Forest,0,0.530754
+Isolation Forest,1,0.887347
+Isolation Forest,0,0.522127
+Isolation Forest,0,0.821412
+Isolation Forest,0,0.562704
+Isolation Forest,0,0.36112
+Isolation Forest,0,0.16615
+Isolation Forest,1,0.595716
+Isolation Forest,0,0.489849
+Isolation Forest,0,0.310996
+Isolation Forest,0,0.332691
+Isolation Forest,0,0.158977
+Isolation Forest,0,0.583344
+Isolation Forest,0,0.139809
+Isolation Forest,0,0.212381
+Isolation Forest,0,0.198455
+Isolation Forest,1,0.735293
+Isolation Forest,0,0.234524
+Isolation Forest,0,0.781439
+Isolation Forest,0,0.549479
+Isolation Forest,0,0.334321
+Isolation Forest,0,0.249311
+Isolation Forest,0,0.207979
+Isolation Forest,1,0.47578
+Isolation Forest,0,0.51292
+Isolation Forest,0,0.370536
+Isolation Forest,1,0.902953
+Isolation Forest,0,0.587156
+Isolation Forest,0,0.308106
+Isolation Forest,0,0.470849
+Isolation Forest,0,0.391297
+Isolation Forest,0,0.561143
+Isolation Forest,0,0.376138
+Isolation Forest,0,0.509965
+Isolation Forest,0,0.339028
+Isolation Forest,0,0.602145
+Isolation Forest,0,0.533067
+Isolation Forest,0,0.276168
+Isolation Forest,0,0.596348
+Isolation Forest,0,0.309125
+Isolation Forest,0,0.607467
+Isolation Forest,0,0.436084
+Isolation Forest,0,0.480039
+Isolation Forest,1,0.89664
+Isolation Forest,0,0.529655
+Isolation Forest,0,0.461694
+Isolation Forest,0,0.283509
+Isolation Forest,0,0.089287
+Isolation Forest,1,0.916806
+Isolation Forest,0,0.486783
+Isolation Forest,0,0.363675
+Isolation Forest,0,0.581233
+Isolation Forest,0,0.309855
+Isolation Forest,0,0.463435
+Isolation Forest,0,0.137114
+Isolation Forest,0,0.10439
+Isolation Forest,0,0.414055
+Isolation Forest,0,0.18872
+Isolation Forest,1,0.896537
+Isolation Forest,0,0.382101
+Isolation Forest,0,0.452081
+Isolation Forest,0,0.121416
+Isolation Forest,0,0.770242
+Isolation Forest,0,0.421004
+Isolation Forest,0,0.511188
+Isolation Forest,0,0.574406
+Isolation Forest,0,0.11327
+Isolation Forest,0,0.7953
+Isolation Forest,0,0.321331
+Isolation Forest,0,0.630296
+Isolation Forest,0,0.385857
+Isolation Forest,0,0.268312
+Isolation Forest,0,0.239731
+Isolation Forest,0,0.367566
+Isolation Forest,0,0.163825
+Isolation Forest,0,0.787995
+Isolation Forest,0,0.373243
+Isolation Forest,0,0.769721
+Isolation Forest,0,0.176937
+Isolation Forest,0,0.386604
+Isolation Forest,0,0.380889
+Isolation Forest,0,0.286084
+Isolation Forest,1,0.791496
+Isolation Forest,0,0.46133
+Isolation Forest,0,0.361439
+Isolation Forest,0,0.461422
+Isolation Forest,0,0.166717
+Isolation Forest,0,0.421667
+Isolation Forest,0,0.426102
+Isolation Forest,0,0.323315
+Isolation Forest,0,0.344797
+Isolation Forest,0,0.717072
+Isolation Forest,0,0.486514
+Isolation Forest,0,0.667865
+Isolation Forest,0,0.705316
+Isolation Forest,0,0.470441
+Isolation Forest,0,0.306308
+Isolation Forest,0,0.118506
+Isolation Forest,0,0.266052
+Isolation Forest,0,0.337433
+Isolation Forest,0,0.570487
+Isolation Forest,1,0.811238
+Isolation Forest,0,0.177112
+Isolation Forest,0,0.174739
+Isolation Forest,0,0.517117
+Isolation Forest,0,0.408967
+Isolation Forest,0,0.565453
+Isolation Forest,0,0.639813
+Isolation Forest,0,0.38561
+Isolation Forest,0,0.575656
+Isolation Forest,0,0.279763
+Isolation Forest,0,0.26757
+Isolation Forest,0,0.509735
+Isolation Forest,0,0.320156
+Isolation Forest,0,0.111863
+Isolation Forest,0,0.422266
+Isolation Forest,0,0.181108
+Isolation Forest,0,0.380135
+Isolation Forest,0,0.633724
+Isolation Forest,0,0.554596
+Isolation Forest,0,0.429388
+Isolation Forest,0,0.408428
+Isolation Forest,0,0.430361
+Isolation Forest,0,0.433078
+Isolation Forest,0,0.55879
+Isolation Forest,0,0.46166
+Isolation Forest,0,0.333152
+Isolation Forest,0,0.156272
+Isolation Forest,0,0.453507
+Isolation Forest,0,0.606194
+Isolation Forest,0,0.835147
+Isolation Forest,0,0.478962
+Isolation Forest,0,0.575691
+Isolation Forest,0,0.439811
+Isolation Forest,0,0.676757
+Isolation Forest,0,0.658108
+Isolation Forest,0,0.373419
+Isolation Forest,1,0.940583
+Isolation Forest,0,0.382429
+Isolation Forest,0,0.144461
+Isolation Forest,0,0.26604
+Isolation Forest,0,0.19971
+Isolation Forest,1,0.893697
+Isolation Forest,0,0.328995
+Isolation Forest,0,0.586837
+Isolation Forest,0,0.528979
+Isolation Forest,0,0.319568
+Isolation Forest,0,0.305903
+Isolation Forest,0,0.424406
+Isolation Forest,0,0.636315
+Isolation Forest,0,0.207246
+Isolation Forest,0,0.41294
+Isolation Forest,0,0.277012
+Isolation Forest,0,0.510537
+Isolation Forest,0,0.354275
+Isolation Forest,0,0.293659
+Isolation Forest,0,0.141976
+Isolation Forest,0,0.738196
+Isolation Forest,0,0.202422
+Isolation Forest,0,0.383967
+Isolation Forest,0,0.509941
+Isolation Forest,0,0.530927
+Isolation Forest,0,0.486143
+Isolation Forest,1,0.877046
+Isolation Forest,0,0.310783
+Isolation Forest,0,0.28611
+Isolation Forest,0,0.361694
+Isolation Forest,0,0.507096
+Isolation Forest,0,0.832919
+Isolation Forest,0,0.410761
+Isolation Forest,0,0.551668
+Isolation Forest,0,0.561757
+Isolation Forest,1,0.830707
+Isolation Forest,0,0.319609
+Isolation Forest,0,0.446956
+Isolation Forest,0,0.6042
+Isolation Forest,0,0.414668
+Isolation Forest,1,0.878484
+Isolation Forest,0,0.305856
+Isolation Forest,0,0.634892
+Isolation Forest,0,0.592124
+Isolation Forest,0,0.438708
+Isolation Forest,1,0.786475
+Isolation Forest,0,0.17986
+Isolation Forest,0,0.614359
+Isolation Forest,0,0.592215
+Isolation Forest,0,0.751166
+Isolation Forest,0,0.692214
+Isolation Forest,0,0.447132
+Isolation Forest,0,0.385199
+Isolation Forest,0,0.37402
+Isolation Forest,0,0.743646
+Isolation Forest,0,0.759047
+Isolation Forest,0,0.539921
+Isolation Forest,0,0.407002
+Isolation Forest,0,0.650529
+Isolation Forest,0,0.549592
+Isolation Forest,0,0.660402
+Isolation Forest,0,0.896406
+Isolation Forest,0,0.20775
+Isolation Forest,0,0.533381
+Isolation Forest,0,0.305001
+Isolation Forest,0,0.677492
+Isolation Forest,0,0.340868
+Isolation Forest,0,0.418101
+Isolation Forest,0,0.525197
+Isolation Forest,0,0.443894
+Isolation Forest,0,0.478637
+Isolation Forest,0,0.233602
+Isolation Forest,0,0.355579
+Isolation Forest,0,0.493522
+Isolation Forest,1,0.814902
+Isolation Forest,0,0.107037
+Isolation Forest,0,0.461641
+Isolation Forest,0,0.30296
+Isolation Forest,0,0.53056
+Isolation Forest,0,0.232309
+Isolation Forest,0,0.431046
+Isolation Forest,0,0.434437
+Isolation Forest,0,0.511274
+Isolation Forest,0,0.355683
+Isolation Forest,0,0.382324
+Isolation Forest,0,0.609013
+Isolation Forest,0,0.70333
+Isolation Forest,0,0.318597
+Isolation Forest,0,0.245046
+Isolation Forest,0,0.579587
+Isolation Forest,0,0.547089
+Isolation Forest,0,0.357062
+Isolation Forest,0,0.25694
+Isolation Forest,0,0.51755
+Isolation Forest,0,0.345381
+Isolation Forest,0,0.851727
+Isolation Forest,0,0.356032
+Isolation Forest,0,0.397042
+Isolation Forest,0,0.359719
+Isolation Forest,0,0.449164
+Isolation Forest,0,0.546776
+Isolation Forest,0,0.784421
+Isolation Forest,1,0.961732
+Isolation Forest,0,0.666558
+Isolation Forest,0,0.235255
+Isolation Forest,0,0.3765
+Isolation Forest,0,0.41556
+Isolation Forest,0,0.505287
+Isolation Forest,1,0.803376
+Isolation Forest,0,0.723948
+Isolation Forest,0,0.640479
+Isolation Forest,0,0.387369
+Isolation Forest,0,0.518848
+Isolation Forest,1,0.813396
+Isolation Forest,0,0.641665
+Isolation Forest,0,0.502437
+Isolation Forest,0,0.098076
+Isolation Forest,0,0.323679
+Isolation Forest,0,0.299087
+Isolation Forest,0,0.283372
+Isolation Forest,1,0.50016
+Isolation Forest,0,0.450582
+Isolation Forest,0,0.572995
+Isolation Forest,0,0.395743
+Isolation Forest,0,0.449714
+Isolation Forest,0,0.513906
+Isolation Forest,0,0.326493
+Isolation Forest,0,0.359467
+Isolation Forest,0,0.49384
+Isolation Forest,0,0.449483
+Isolation Forest,1,0.858885
+Isolation Forest,0,0.233792
+Isolation Forest,0,0.672609
+Isolation Forest,0,0.190215
+Isolation Forest,0,0.431556
+Isolation Forest,0,0.389498
+Isolation Forest,0,0.679996
+Isolation Forest,0,0.658638
+Isolation Forest,0,0.193681
+Isolation Forest,0,0.473963
+Isolation Forest,0,0.509784
+Isolation Forest,0,0.358091
+Isolation Forest,0,0.442007
+Isolation Forest,1,0.958054
+Isolation Forest,1,0.944012
+Isolation Forest,0,0.23695
+Isolation Forest,0,0.511173
+Isolation Forest,0,0.467508
+Isolation Forest,0,0.653018
+Isolation Forest,0,0.318519
+Isolation Forest,0,0.337304
+Isolation Forest,0,0.603831
+Isolation Forest,0,0.497503
+Isolation Forest,0,0.6368
+Isolation Forest,0,0.204867
+Isolation Forest,0,0.32305
+Isolation Forest,0,0.365864
+Isolation Forest,0,0.410737
+Isolation Forest,0,0.485341
+Isolation Forest,0,0.257517
+Isolation Forest,0,0.516557
+Isolation Forest,0,0.388206
+Isolation Forest,0,0.477993
+Isolation Forest,0,0.673375
+Isolation Forest,0,0.834511
+Isolation Forest,0,0.35217
+Isolation Forest,0,0.361856
+Isolation Forest,0,0.47488
+Isolation Forest,0,0.314014
+Isolation Forest,0,0.274475
+Isolation Forest,0,0.147302
+Isolation Forest,1,0.907596
+Isolation Forest,0,0.503165
+Isolation Forest,0,0.547085
+Isolation Forest,0,0.541767
+Isolation Forest,0,0.35254
+Isolation Forest,0,0.352412
+Isolation Forest,0,0.580603
+Isolation Forest,0,0.596948
+Isolation Forest,0,0.751962
+Isolation Forest,0,0.665317
+Isolation Forest,0,0.757436
+Isolation Forest,0,0.618601
+Isolation Forest,0,0.571666
+Isolation Forest,0,0.449342
+Isolation Forest,0,0.707702
+Isolation Forest,0,0.249303
+Isolation Forest,0,0.456706
+Isolation Forest,1,0.745049
+Isolation Forest,1,0.485553
+Isolation Forest,0,0.337795
+Isolation Forest,0,0.502908
+Isolation Forest,0,0.595629
+Isolation Forest,0,0.516354
+Isolation Forest,0,0.419833
+Isolation Forest,0,0.239083
+Isolation Forest,0,0.30436
+Isolation Forest,0,0.2511
+Isolation Forest,0,0.829675
+Isolation Forest,0,0.392802
+Isolation Forest,0,0.171317
+Isolation Forest,0,0.401224
+Isolation Forest,0,0.61179
+Isolation Forest,0,0.629089
+Isolation Forest,0,0.324662
+Isolation Forest,0,0.225296
+Isolation Forest,0,0.312621
+Isolation Forest,0,0.705621
+Isolation Forest,0,0.497964
+Isolation Forest,0,0.549354
+Isolation Forest,0,0.262299
+Isolation Forest,0,0.60829
+Isolation Forest,0,0.463699
+Isolation Forest,0,0.670209
+Isolation Forest,0,0.631309
+Isolation Forest,0,0.658331
+Isolation Forest,0,0.516024
+Isolation Forest,0,0.381081
+Isolation Forest,1,0.595779
+Isolation Forest,0,0.552157
+Isolation Forest,0,0.417071
+Isolation Forest,0,0.278273
+Isolation Forest,0,0.775581
+Isolation Forest,0,0.43772
+Isolation Forest,0,0.79717
+Isolation Forest,0,0.196622
+Isolation Forest,1,0.66396
+Isolation Forest,1,0.61178
+Isolation Forest,0,0.505821
+Isolation Forest,0,0.488166
+Isolation Forest,1,0.930732
+Isolation Forest,0,0.66738
+Isolation Forest,0,0.540683
+Isolation Forest,1,0.823975
+Isolation Forest,0,0.433948
+Isolation Forest,0,0.669707
+Isolation Forest,0,0.457554
+Isolation Forest,0,0.521713
+Isolation Forest,0,0.615622
+Isolation Forest,0,0.444945
+Isolation Forest,0,0.624582
+Isolation Forest,0,0.688242
+Isolation Forest,0,0.297426
+Isolation Forest,1,0.70017
+Isolation Forest,0,0.605231
+Isolation Forest,0,0.270173
+Isolation Forest,0,0.614258
+Isolation Forest,0,0.390907
+Isolation Forest,1,0.81518
+Isolation Forest,0,0.462641
+Isolation Forest,0,0.855444
+Isolation Forest,0,0.368367
+Isolation Forest,0,0.742956
+Isolation Forest,0,0.575245
+Isolation Forest,0,0.750562
+Isolation Forest,0,0.66754
+Isolation Forest,0,0.457184
+Isolation Forest,0,0.447039
+Isolation Forest,0,0.453308
+Isolation Forest,0,0.415894
+Isolation Forest,0,0.389215
+Isolation Forest,0,0.70636
+Isolation Forest,0,0.389915
+Isolation Forest,1,0.940116
+Isolation Forest,0,0.304988
+Isolation Forest,0,0.354958
+Isolation Forest,0,0.261883
+Isolation Forest,0,0.571871
+Isolation Forest,1,0.778067
+Isolation Forest,0,0.407976
+Isolation Forest,0,0.357847
+Isolation Forest,0,0.601549
+Isolation Forest,0,0.561689
+Isolation Forest,0,0.238823
+Isolation Forest,0,0.208619
+Isolation Forest,0,0.433669
+Isolation Forest,0,0.430137
+Isolation Forest,0,0.222688
+Isolation Forest,0,0.477972
+Isolation Forest,0,0.350245
+Isolation Forest,0,0.814658
+Isolation Forest,0,0.405369
+Isolation Forest,0,0.513401
+Isolation Forest,0,0.171094
+Isolation Forest,0,0.700312
+Isolation Forest,0,0.702458
+Isolation Forest,0,0.551217
+Isolation Forest,0,0.553966
+Isolation Forest,0,0.343267
+Isolation Forest,0,0.411439
+Isolation Forest,0,0.481266
+Isolation Forest,0,0.660509
+Isolation Forest,0,0.36503
+Isolation Forest,0,0.764338
+Isolation Forest,0,0.415484
+Isolation Forest,0,0.48332
+Isolation Forest,0,0.232165
+Isolation Forest,1,0.943238
+Isolation Forest,0,0.452491
+Isolation Forest,0,0.285497
+Isolation Forest,0,0.473929
+Isolation Forest,0,0.216063
+Isolation Forest,0,0.419043
+Isolation Forest,0,0.711228
+Isolation Forest,0,0.70382
+Isolation Forest,1,0.53803
+Isolation Forest,0,0.66718
+Isolation Forest,0,0.63591
+Isolation Forest,0,0.682488
+Isolation Forest,1,0.793708
+Isolation Forest,0,0.681974
+Isolation Forest,0,0.619707
+Isolation Forest,0,0.243229
+Isolation Forest,0,0.537867
+Isolation Forest,0,0.445398
+Isolation Forest,0,0.46318
+Isolation Forest,0,0.432987
+Isolation Forest,0,0.299556
+Isolation Forest,0,0.271113
+Isolation Forest,0,0.207552
+Isolation Forest,0,0.786753
+Isolation Forest,0,0.334246
+Isolation Forest,0,0.214071
+Isolation Forest,0,0.642711
+Isolation Forest,0,0.532667
+Isolation Forest,0,0.280696
+Isolation Forest,0,0.647045
+Isolation Forest,0,0.471591
+Isolation Forest,0,0.347224
+Isolation Forest,0,0.744951
+Isolation Forest,0,0.364096
+Isolation Forest,0,0.385753
+Isolation Forest,0,0.746859
+Isolation Forest,0,0.516782
+Isolation Forest,0,0.529135
+Isolation Forest,0,0.603643
+Isolation Forest,1,0.532057
+Isolation Forest,0,0.272545
+Isolation Forest,0,0.216235
+Isolation Forest,0,0.491683
+Isolation Forest,0,0.401292
+Isolation Forest,0,0.45642
+Isolation Forest,1,0.789947
+Isolation Forest,0,0.610353
+Isolation Forest,0,0.270702
+Isolation Forest,0,0.639504
+Isolation Forest,0,0.278228
+Isolation Forest,0,0.25177
+Isolation Forest,0,0.795911
+Isolation Forest,0,0.68433
+Isolation Forest,0,0.615786
+Isolation Forest,0,0.423447
+Isolation Forest,0,0.221673
+Isolation Forest,0,0.725252
+Isolation Forest,1,0.95325
+Isolation Forest,0,0.197627
+Isolation Forest,0,0.319999
+Isolation Forest,0,0.207499
+Isolation Forest,1,0.908937
+Isolation Forest,0,0.663825
+Isolation Forest,0,0.202735
+Isolation Forest,0,0.809057
+Isolation Forest,0,0.474386
+Isolation Forest,0,0.258809
+Isolation Forest,0,0.495334
+Isolation Forest,0,0.473637
+Isolation Forest,0,0.520208
+Isolation Forest,0,0.509674
+Isolation Forest,0,0.443216
+Isolation Forest,0,0.246598
+Isolation Forest,0,0.735204
+Isolation Forest,0,0.267028
+Isolation Forest,0,0.635527
+Isolation Forest,0,0.665931
+Isolation Forest,0,0.36612
+Isolation Forest,0,0.403575
+Isolation Forest,0,0.310039
+Isolation Forest,0,0.395321
+Isolation Forest,0,0.302006
+Isolation Forest,0,0.212204
+Isolation Forest,0,0.742413
+Isolation Forest,0,0.207527
+Isolation Forest,0,0.562148
+Isolation Forest,0,0.274057
+Isolation Forest,0,0.269392
+Isolation Forest,0,0.316275
+Isolation Forest,0,0.602661
+Isolation Forest,0,0.447433
+Isolation Forest,0,0.555117
+Isolation Forest,0,0.358081
+Isolation Forest,0,0.216674
+Isolation Forest,0,0.327879
+Isolation Forest,0,0.167691
+Isolation Forest,0,0.397658
+Isolation Forest,0,0.696715
+Isolation Forest,1,0.908671
+Isolation Forest,0,0.862998
+Isolation Forest,0,0.654657
+Isolation Forest,0,0.200115
+Isolation Forest,0,0.388405
+Isolation Forest,0,0.509008
+Isolation Forest,0,0.846427
+Isolation Forest,0,0.243198
+Isolation Forest,1,0.92883
+Isolation Forest,0,0.236323
+Isolation Forest,1,0.816487
+Isolation Forest,1,0.881107
+Isolation Forest,0,0.371785
+Isolation Forest,0,0.612847
+Isolation Forest,0,0.551309
+Isolation Forest,0,0.450581
+Isolation Forest,0,0.419535
+Isolation Forest,0,0.363041
+Isolation Forest,0,0.371977
+Isolation Forest,0,0.179285
+Isolation Forest,0,0.573718
+Isolation Forest,0,0.364108
+Isolation Forest,0,0.529962
+Isolation Forest,0,0.330937
+Isolation Forest,1,0.912711
+Isolation Forest,0,0.684168
+Isolation Forest,0,0.279428
+Isolation Forest,0,0.298879
+Isolation Forest,0,0.237812
+Isolation Forest,0,0.527683
+Isolation Forest,0,0.280673
+Isolation Forest,0,0.516746
+Isolation Forest,0,0.57649
+Isolation Forest,0,0.77429
+Isolation Forest,0,0.494969
+Isolation Forest,0,0.163168
+Isolation Forest,0,0.636085
+Isolation Forest,0,0.451955
+Isolation Forest,0,0.607771
+Isolation Forest,0,0.697357
+Isolation Forest,0,0.651248
+Isolation Forest,0,0.447965
+Isolation Forest,0,0.59485
+Isolation Forest,0,0.320176
+Isolation Forest,0,0.411417
+Isolation Forest,0,0.370814
+Isolation Forest,1,0.919479
+Isolation Forest,0,0.452382
+Isolation Forest,1,0.885078
+Isolation Forest,0,0.780898
+Isolation Forest,0,0.494258
+Isolation Forest,0,0.202096
+Isolation Forest,0,0.778525
+Isolation Forest,0,0.485145
+Isolation Forest,0,0.314933
+Isolation Forest,0,0.217935
+Isolation Forest,1,0.942644
+Isolation Forest,0,0.542773
+Isolation Forest,0,0.347057
+Isolation Forest,1,0.79173
+Isolation Forest,0,0.098036
+Isolation Forest,0,0.36278
+Isolation Forest,0,0.183883
+Isolation Forest,0,0.312831
+Isolation Forest,0,0.279455
+Isolation Forest,0,0.366894
+Isolation Forest,0,0.5168
+Isolation Forest,0,0.244562
+Isolation Forest,0,0.268574
+Isolation Forest,0,0.850507
+Isolation Forest,0,0.366569
+Isolation Forest,0,0.245467
+Isolation Forest,0,0.243021
+Isolation Forest,0,0.467109
+Isolation Forest,1,0.924113
+Isolation Forest,0,0.795195
+Isolation Forest,0,0.322441
+Isolation Forest,0,0.785409
+Isolation Forest,0,0.259259
+Isolation Forest,0,0.493744
+Isolation Forest,0,0.249804
+Isolation Forest,0,0.696859
+Isolation Forest,1,0.973402
+Isolation Forest,0,0.612635
+Isolation Forest,0,0.487197
+Isolation Forest,0,0.293808
+Isolation Forest,0,0.663995
+Isolation Forest,1,0.631169
+Isolation Forest,1,0.873008
+Isolation Forest,0,0.357168
+Isolation Forest,0,0.278633
+Isolation Forest,0,0.532415
+Isolation Forest,0,0.563106
+Isolation Forest,1,0.938563
+Isolation Forest,0,0.942843
+Isolation Forest,0,0.685139
+Isolation Forest,0,0.604033
+Isolation Forest,0,0.446672
+Isolation Forest,1,0.671471
+Isolation Forest,0,0.710173
+Isolation Forest,0,0.412146
+Isolation Forest,0,0.550196
+Isolation Forest,0,0.211412
+Isolation Forest,0,0.463811
+Isolation Forest,0,0.726854
+Isolation Forest,1,0.935985
+Isolation Forest,0,0.654636
+Isolation Forest,0,0.393548
+Isolation Forest,0,0.666008
+Isolation Forest,0,0.608223
+Isolation Forest,0,0.55934
+Isolation Forest,0,0.619654
+Isolation Forest,0,0.113216
+Isolation Forest,0,0.612804
+Isolation Forest,0,0.578413
+Isolation Forest,0,0.59604
+Isolation Forest,0,0.588186
+Isolation Forest,0,0.515514
+Isolation Forest,0,0.703332
+Isolation Forest,0,0.213088
+Isolation Forest,0,0.423534
+Isolation Forest,0,0.518034
+Isolation Forest,0,0.664809
+Isolation Forest,0,0.443069
+Isolation Forest,0,0.480695
+Isolation Forest,0,0.191351
+Isolation Forest,1,0.76003
+Isolation Forest,0,0.562669
+Isolation Forest,0,0.280655
+Isolation Forest,1,0.957499
+Isolation Forest,0,0.296101
+Isolation Forest,0,0.242683
+Isolation Forest,0,0.191443
+Isolation Forest,1,0.575619
+Isolation Forest,0,0.472785
+Isolation Forest,1,0.805701
+Isolation Forest,0,0.532291
+Isolation Forest,1,0.908912
+Isolation Forest,0,0.57695
+Isolation Forest,0,0.214164
+Isolation Forest,0,0.520988
+Isolation Forest,0,0.18317
+Isolation Forest,0,0.277476
+Isolation Forest,1,0.908098
+Isolation Forest,1,0.928811
+Isolation Forest,0,0.567392
+Isolation Forest,0,0.854125
+Isolation Forest,0,0.142755
+Isolation Forest,0,0.285589
+AutoEncoder,0,0.504512
+AutoEncoder,0,0.18589
+AutoEncoder,0,0.61457
+AutoEncoder,1,0.91448
+AutoEncoder,0,0.242607
+AutoEncoder,0,0.428343
+AutoEncoder,0,0.40519
+AutoEncoder,0,0.744725
+AutoEncoder,0,0.616609
+AutoEncoder,0,0.566989
+AutoEncoder,0,0.558223
+AutoEncoder,0,0.330096
+AutoEncoder,0,0.512419
+AutoEncoder,0,0.357397
+AutoEncoder,0,0.455918
+AutoEncoder,0,0.565489
+AutoEncoder,0,0.28771
+AutoEncoder,0,0.40107
+AutoEncoder,0,0.368692
+AutoEncoder,0,0.132912
+AutoEncoder,0,0.307131
+AutoEncoder,0,0.469974
+AutoEncoder,0,0.416954
+AutoEncoder,0,0.717317
+AutoEncoder,0,0.589871
+AutoEncoder,0,0.072083
+AutoEncoder,0,0.528687
+AutoEncoder,0,0.477015
+AutoEncoder,0,0.640156
+AutoEncoder,0,0.12467
+AutoEncoder,0,0.846113
+AutoEncoder,0,0.429005
+AutoEncoder,1,0.953773
+AutoEncoder,0,0.224868
+AutoEncoder,0,0.349537
+AutoEncoder,0,0.717022
+AutoEncoder,0,0.332222
+AutoEncoder,0,0.565731
+AutoEncoder,0,0.226557
+AutoEncoder,0,0.515016
+AutoEncoder,0,0.511085
+AutoEncoder,0,0.69951
+AutoEncoder,0,0.576721
+AutoEncoder,0,0.266422
+AutoEncoder,0,0.148594
+AutoEncoder,0,0.395384
+AutoEncoder,0,0.276088
+AutoEncoder,0,0.258305
+AutoEncoder,0,0.135481
+AutoEncoder,0,0.630807
+AutoEncoder,0,0.614348
+AutoEncoder,0,0.31035
+AutoEncoder,0,0.40489
+AutoEncoder,0,0.338984
+AutoEncoder,0,0.667155
+AutoEncoder,0,0.259303
+AutoEncoder,1,0.761779
+AutoEncoder,1,0.799142
+AutoEncoder,0,0.428459
+AutoEncoder,0,0.291675
+AutoEncoder,0,0.400679
+AutoEncoder,0,0.486738
+AutoEncoder,0,0.54165
+AutoEncoder,0,0.548133
+AutoEncoder,0,0.77035
+AutoEncoder,1,0.849004
+AutoEncoder,0,0.129774
+AutoEncoder,0,0.46044
+AutoEncoder,0,0.595816
+AutoEncoder,0,0.261875
+AutoEncoder,0,0.495745
+AutoEncoder,0,0.800116
+AutoEncoder,0,0.345102
+AutoEncoder,0,0.592948
+AutoEncoder,0,0.52686
+AutoEncoder,1,0.844448
+AutoEncoder,0,0.180608
+AutoEncoder,0,0.389317
+AutoEncoder,0,0.506536
+AutoEncoder,0,0.279526
+AutoEncoder,0,0.788516
+AutoEncoder,1,0.832237
+AutoEncoder,0,0.268015
+AutoEncoder,0,0.286156
+AutoEncoder,0,0.788978
+AutoEncoder,0,0.350824
+AutoEncoder,0,0.824864
+AutoEncoder,0,0.243458
+AutoEncoder,0,0.458391
+AutoEncoder,1,0.820997
+AutoEncoder,0,0.17589
+AutoEncoder,0,0.625299
+AutoEncoder,0,0.695415
+AutoEncoder,0,0.559614
+AutoEncoder,0,0.250884
+AutoEncoder,0,0.231053
+AutoEncoder,0,0.381417
+AutoEncoder,0,0.232161
+AutoEncoder,0,0.587087
+AutoEncoder,0,0.240544
+AutoEncoder,0,0.66122
+AutoEncoder,0,0.563086
+AutoEncoder,0,0.578686
+AutoEncoder,0,0.575176
+AutoEncoder,0,0.21705
+AutoEncoder,0,0.82271
+AutoEncoder,0,0.592478
+AutoEncoder,0,0.583309
+AutoEncoder,0,0.397427
+AutoEncoder,0,0.290238
+AutoEncoder,0,0.429445
+AutoEncoder,1,0.932471
+AutoEncoder,0,0.607538
+AutoEncoder,0,0.255303
+AutoEncoder,0,0.337023
+AutoEncoder,0,0.605425
+AutoEncoder,0,0.450195
+AutoEncoder,1,0.915734
+AutoEncoder,0,0.42887
+AutoEncoder,0,0.394
+AutoEncoder,0,0.24535
+AutoEncoder,0,0.777381
+AutoEncoder,0,0.281632
+AutoEncoder,0,0.434189
+AutoEncoder,0,0.633571
+AutoEncoder,0,0.387047
+AutoEncoder,0,0.832547
+AutoEncoder,0,0.529072
+AutoEncoder,0,0.664569
+AutoEncoder,0,0.634467
+AutoEncoder,1,0.835644
+AutoEncoder,0,0.477629
+AutoEncoder,0,0.609263
+AutoEncoder,0,0.719995
+AutoEncoder,0,0.426975
+AutoEncoder,0,0.402988
+AutoEncoder,0,0.469641
+AutoEncoder,0,0.747725
+AutoEncoder,0,0.495114
+AutoEncoder,0,0.140901
+AutoEncoder,0,0.814814
+AutoEncoder,0,0.618137
+AutoEncoder,0,0.421346
+AutoEncoder,0,0.440259
+AutoEncoder,0,0.519632
+AutoEncoder,0,0.589603
+AutoEncoder,0,0.600681
+AutoEncoder,0,0.36355
+AutoEncoder,0,0.725339
+AutoEncoder,0,0.209506
+AutoEncoder,0,0.822924
+AutoEncoder,0,0.602236
+AutoEncoder,0,0.43143
+AutoEncoder,0,0.142097
+AutoEncoder,0,0.553265
+AutoEncoder,0,0.391245
+AutoEncoder,0,0.398867
+AutoEncoder,0,0.437465
+AutoEncoder,0,0.476181
+AutoEncoder,0,0.371976
+AutoEncoder,0,0.490524
+AutoEncoder,0,0.607656
+AutoEncoder,0,0.170533
+AutoEncoder,0,0.616031
+AutoEncoder,1,0.968571
+AutoEncoder,0,0.586007
+AutoEncoder,0,0.560809
+AutoEncoder,0,0.388306
+AutoEncoder,0,0.852769
+AutoEncoder,1,0.87947
+AutoEncoder,0,0.54851
+AutoEncoder,0,0.708629
+AutoEncoder,0,0.387128
+AutoEncoder,0,0.762076
+AutoEncoder,1,0.849528
+AutoEncoder,0,0.715069
+AutoEncoder,0,0.230505
+AutoEncoder,0,0.450491
+AutoEncoder,0,0.604381
+AutoEncoder,0,0.286083
+AutoEncoder,0,0.5582
+AutoEncoder,0,0.648334
+AutoEncoder,0,0.587746
+AutoEncoder,1,0.561983
+AutoEncoder,0,0.576176
+AutoEncoder,0,0.285273
+AutoEncoder,0,0.534518
+AutoEncoder,0,0.705325
+AutoEncoder,0,0.405857
+AutoEncoder,0,0.566614
+AutoEncoder,0,0.169723
+AutoEncoder,0,0.416402
+AutoEncoder,0,0.33354
+AutoEncoder,0,0.452438
+AutoEncoder,0,0.468372
+AutoEncoder,0,0.227038
+AutoEncoder,0,0.558478
+AutoEncoder,0,0.77651
+AutoEncoder,0,0.451914
+AutoEncoder,0,0.430813
+AutoEncoder,0,0.40795
+AutoEncoder,0,0.542693
+AutoEncoder,0,0.444833
+AutoEncoder,0,0.518808
+AutoEncoder,0,0.262321
+AutoEncoder,0,0.492264
+AutoEncoder,0,0.250766
+AutoEncoder,0,0.537965
+AutoEncoder,0,0.508534
+AutoEncoder,0,0.476589
+AutoEncoder,0,0.287632
+AutoEncoder,0,0.294454
+AutoEncoder,0,0.442246
+AutoEncoder,0,0.835084
+AutoEncoder,0,0.365822
+AutoEncoder,0,0.570588
+AutoEncoder,0,0.605671
+AutoEncoder,0,0.438625
+AutoEncoder,0,0.417165
+AutoEncoder,0,0.575476
+AutoEncoder,0,0.631917
+AutoEncoder,0,0.321805
+AutoEncoder,0,0.326169
+AutoEncoder,0,0.781163
+AutoEncoder,0,0.371753
+AutoEncoder,1,0.868974
+AutoEncoder,1,0.88737
+AutoEncoder,0,0.752079
+AutoEncoder,0,0.333096
+AutoEncoder,0,0.334513
+AutoEncoder,0,0.596976
+AutoEncoder,0,0.516753
+AutoEncoder,1,0.899196
+AutoEncoder,0,0.112909
+AutoEncoder,0,0.09999
+AutoEncoder,0,0.260698
+AutoEncoder,0,0.37873
+AutoEncoder,0,0.298192
+AutoEncoder,0,0.425027
+AutoEncoder,0,0.326991
+AutoEncoder,0,0.449692
+AutoEncoder,0,0.312908
+AutoEncoder,0,0.502208
+AutoEncoder,0,0.768716
+AutoEncoder,0,0.456984
+AutoEncoder,0,0.373275
+AutoEncoder,0,0.596524
+AutoEncoder,0,0.243632
+AutoEncoder,0,0.54673
+AutoEncoder,0,0.177125
+AutoEncoder,0,0.15636
+AutoEncoder,0,0.414711
+AutoEncoder,0,0.394183
+AutoEncoder,0,0.341305
+AutoEncoder,0,0.830824
+AutoEncoder,0,0.338413
+AutoEncoder,0,0.202796
+AutoEncoder,0,0.583029
+AutoEncoder,0,0.592487
+AutoEncoder,0,0.331483
+AutoEncoder,0,0.718821
+AutoEncoder,0,0.224889
+AutoEncoder,0,0.226518
+AutoEncoder,0,0.46363
+AutoEncoder,0,0.532374
+AutoEncoder,0,0.491186
+AutoEncoder,0,0.340978
+AutoEncoder,0,0.79269
+AutoEncoder,0,0.397127
+AutoEncoder,0,0.459878
+AutoEncoder,0,0.394372
+AutoEncoder,0,0.685741
+AutoEncoder,0,0.878938
+AutoEncoder,0,0.207477
+AutoEncoder,0,0.391112
+AutoEncoder,0,0.467156
+AutoEncoder,0,0.639373
+AutoEncoder,0,0.394078
+AutoEncoder,0,0.510484
+AutoEncoder,0,0.455765
+AutoEncoder,0,0.494497
+AutoEncoder,0,0.538708
+AutoEncoder,1,0.793686
+AutoEncoder,0,0.560521
+AutoEncoder,0,0.676323
+AutoEncoder,1,0.9322
+AutoEncoder,0,0.182794
+AutoEncoder,0,0.260582
+AutoEncoder,0,0.647576
+AutoEncoder,0,0.489994
+AutoEncoder,0,0.694801
+AutoEncoder,0,0.508442
+AutoEncoder,0,0.335603
+AutoEncoder,0,0.545511
+AutoEncoder,0,0.374846
+AutoEncoder,0,0.616284
+AutoEncoder,0,0.182496
+AutoEncoder,0,0.222893
+AutoEncoder,0,0.429614
+AutoEncoder,0,0.495028
+AutoEncoder,0,0.202868
+AutoEncoder,0,0.152007
+AutoEncoder,0,0.438347
+AutoEncoder,0,0.463221
+AutoEncoder,0,0.768433
+AutoEncoder,0,0.437169
+AutoEncoder,0,0.835127
+AutoEncoder,1,0.454184
+AutoEncoder,0,0.4885
+AutoEncoder,0,0.612251
+AutoEncoder,0,0.502044
+AutoEncoder,0,0.126739
+AutoEncoder,0,0.434898
+AutoEncoder,0,0.565543
+AutoEncoder,0,0.214108
+AutoEncoder,1,0.828527
+AutoEncoder,0,0.774753
+AutoEncoder,0,0.3238
+AutoEncoder,0,0.250218
+AutoEncoder,0,0.521381
+AutoEncoder,0,0.590875
+AutoEncoder,0,0.454552
+AutoEncoder,0,0.371372
+AutoEncoder,0,0.464879
+AutoEncoder,0,0.348281
+AutoEncoder,0,0.748678
+AutoEncoder,1,0.698834
+AutoEncoder,0,0.543717
+AutoEncoder,0,0.42728
+AutoEncoder,0,0.598048
+AutoEncoder,0,0.439012
+AutoEncoder,0,0.431076
+AutoEncoder,0,0.467554
+AutoEncoder,0,0.469682
+AutoEncoder,0,0.353169
+AutoEncoder,0,0.525367
+AutoEncoder,0,0.176505
+AutoEncoder,0,0.330154
+AutoEncoder,1,0.923203
+AutoEncoder,0,0.480476
+AutoEncoder,1,0.595162
+AutoEncoder,0,0.533904
+AutoEncoder,0,0.224472
+AutoEncoder,0,0.399583
+AutoEncoder,0,0.437592
+AutoEncoder,0,0.593849
+AutoEncoder,0,0.566297
+AutoEncoder,0,0.526905
+AutoEncoder,0,0.672117
+AutoEncoder,0,0.250977
+AutoEncoder,0,0.752776
+AutoEncoder,1,0.830842
+AutoEncoder,0,0.671134
+AutoEncoder,0,0.359812
+AutoEncoder,0,0.244454
+AutoEncoder,0,0.282305
+AutoEncoder,0,0.685563
+AutoEncoder,1,0.959931
+AutoEncoder,0,0.444701
+AutoEncoder,0,0.333727
+AutoEncoder,0,0.503043
+AutoEncoder,0,0.272714
+AutoEncoder,0,0.742227
+AutoEncoder,0,0.286698
+AutoEncoder,0,0.444981
+AutoEncoder,0,0.504358
+AutoEncoder,0,0.44374
+AutoEncoder,0,0.536862
+AutoEncoder,0,0.770513
+AutoEncoder,0,0.22579
+AutoEncoder,0,0.730787
+AutoEncoder,0,0.703611
+AutoEncoder,0,0.692982
+AutoEncoder,0,0.809664
+AutoEncoder,0,0.315845
+AutoEncoder,1,0.857991
+AutoEncoder,0,0.436018
+AutoEncoder,0,0.532776
+AutoEncoder,1,0.961844
+AutoEncoder,0,0.247162
+AutoEncoder,0,0.195487
+AutoEncoder,0,0.55236
+AutoEncoder,0,0.527335
+AutoEncoder,0,0.239666
+AutoEncoder,0,0.691394
+AutoEncoder,0,0.17511
+AutoEncoder,1,0.939487
+AutoEncoder,0,0.354841
+AutoEncoder,0,0.502283
+AutoEncoder,0,0.513
+AutoEncoder,0,0.221445
+AutoEncoder,0,0.428943
+AutoEncoder,0,0.247552
+AutoEncoder,0,0.625618
+AutoEncoder,0,0.17933
+AutoEncoder,0,0.471954
+AutoEncoder,0,0.28364
+AutoEncoder,0,0.594802
+AutoEncoder,0,0.479897
+AutoEncoder,0,0.168628
+AutoEncoder,0,0.816371
+AutoEncoder,0,0.258171
+AutoEncoder,0,0.68983
+AutoEncoder,0,0.786874
+AutoEncoder,0,0.514742
+AutoEncoder,1,0.855102
+AutoEncoder,0,0.473383
+AutoEncoder,0,0.348658
+AutoEncoder,0,0.275911
+AutoEncoder,0,0.532154
+AutoEncoder,0,0.512002
+AutoEncoder,0,0.420929
+AutoEncoder,0,0.782522
+AutoEncoder,0,0.608222
+AutoEncoder,0,0.532518
+AutoEncoder,0,0.772335
+AutoEncoder,0,0.326327
+AutoEncoder,0,0.664941
+AutoEncoder,0,0.527493
+AutoEncoder,0,0.518269
+AutoEncoder,0,0.520012
+AutoEncoder,1,0.826139
+AutoEncoder,0,0.207988
+AutoEncoder,0,0.711914
+AutoEncoder,0,0.347888
+AutoEncoder,0,0.166103
+AutoEncoder,0,0.446547
+AutoEncoder,1,0.638896
+AutoEncoder,1,0.966042
+AutoEncoder,0,0.323467
+AutoEncoder,0,0.684321
+AutoEncoder,0,0.567702
+AutoEncoder,0,0.566872
+AutoEncoder,0,0.570312
+AutoEncoder,0,0.616211
+AutoEncoder,0,0.331119
+AutoEncoder,0,0.485
+AutoEncoder,1,0.841749
+AutoEncoder,1,0.772106
+AutoEncoder,0,0.836036
+AutoEncoder,0,0.153903
+AutoEncoder,0,0.647017
+AutoEncoder,0,0.266007
+AutoEncoder,0,0.22329
+AutoEncoder,0,0.58805
+AutoEncoder,0,0.444262
+AutoEncoder,0,0.456112
+AutoEncoder,0,0.189759
+AutoEncoder,1,0.844783
+AutoEncoder,1,0.956023
+AutoEncoder,0,0.505138
+AutoEncoder,0,0.160185
+AutoEncoder,0,0.167641
+AutoEncoder,0,0.411453
+AutoEncoder,0,0.470302
+AutoEncoder,0,0.317148
+AutoEncoder,0,0.294465
+AutoEncoder,0,0.433686
+AutoEncoder,0,0.190926
+AutoEncoder,1,0.80991
+AutoEncoder,0,0.694294
+AutoEncoder,0,0.4801
+AutoEncoder,0,0.451352
+AutoEncoder,0,0.153484
+AutoEncoder,0,0.450304
+AutoEncoder,0,0.400807
+AutoEncoder,0,0.552586
+AutoEncoder,0,0.457736
+AutoEncoder,0,0.513728
+AutoEncoder,0,0.577199
+AutoEncoder,1,0.874945
+AutoEncoder,0,0.180313
+AutoEncoder,0,0.68088
+AutoEncoder,0,0.61467
+AutoEncoder,0,0.092938
+AutoEncoder,0,0.199476
+AutoEncoder,0,0.569514
+AutoEncoder,0,0.590504
+AutoEncoder,0,0.606403
+AutoEncoder,0,0.304413
+AutoEncoder,1,0.848709
+AutoEncoder,0,0.446911
+AutoEncoder,0,0.648721
+AutoEncoder,0,0.305934
+AutoEncoder,0,0.51303
+AutoEncoder,0,0.36108
+AutoEncoder,0,0.394635
+AutoEncoder,0,0.705177
+AutoEncoder,0,0.297524
+AutoEncoder,0,0.15581
+AutoEncoder,0,0.767215
+AutoEncoder,0,0.342421
+AutoEncoder,0,0.438659
+AutoEncoder,0,0.807931
+AutoEncoder,0,0.689835
+AutoEncoder,0,0.177667
+AutoEncoder,0,0.728547
+AutoEncoder,0,0.24957
+AutoEncoder,0,0.37459
+AutoEncoder,0,0.523
+AutoEncoder,0,0.78798
+AutoEncoder,0,0.318283
+AutoEncoder,0,0.395984
+AutoEncoder,0,0.641533
+AutoEncoder,0,0.686028
+AutoEncoder,0,0.459015
+AutoEncoder,0,0.62136
+AutoEncoder,0,0.444779
+AutoEncoder,0,0.682944
+AutoEncoder,0,0.214706
+AutoEncoder,0,0.748222
+AutoEncoder,0,0.717267
+AutoEncoder,0,0.573381
+AutoEncoder,0,0.65187
+AutoEncoder,0,0.734041
+AutoEncoder,0,0.225633
+AutoEncoder,1,0.877394
+AutoEncoder,0,0.470451
+AutoEncoder,0,0.417547
+AutoEncoder,0,0.604711
+AutoEncoder,0,0.604069
+AutoEncoder,0,0.893493
+AutoEncoder,0,0.197103
+AutoEncoder,0,0.255756
+AutoEncoder,0,0.380841
+AutoEncoder,0,0.556935
+AutoEncoder,0,0.653938
+AutoEncoder,0,0.434163
+AutoEncoder,0,0.305549
+AutoEncoder,0,0.524793
+AutoEncoder,0,0.664605
+AutoEncoder,0,0.184531
+AutoEncoder,0,0.445113
+AutoEncoder,0,0.569481
+AutoEncoder,0,0.234773
+AutoEncoder,0,0.761729
+AutoEncoder,0,0.685821
+AutoEncoder,0,0.188661
+AutoEncoder,0,0.49889
+AutoEncoder,0,0.612563
+AutoEncoder,0,0.203091
+AutoEncoder,0,0.265483
+AutoEncoder,0,0.406519
+AutoEncoder,0,0.251941
+AutoEncoder,0,0.283623
+AutoEncoder,0,0.318884
+AutoEncoder,0,0.722448
+AutoEncoder,0,0.490226
+AutoEncoder,0,0.807344
+AutoEncoder,0,0.851331
+AutoEncoder,0,0.534989
+AutoEncoder,0,0.589019
+AutoEncoder,0,0.291181
+AutoEncoder,0,0.555279
+AutoEncoder,1,0.660401
+AutoEncoder,0,0.693073
+AutoEncoder,0,0.458332
+AutoEncoder,0,0.653522
+AutoEncoder,0,0.849832
+AutoEncoder,0,0.189809
+AutoEncoder,0,0.518758
+AutoEncoder,0,0.148751
+AutoEncoder,0,0.607791
+AutoEncoder,0,0.520551
+AutoEncoder,0,0.194525
+AutoEncoder,0,0.801591
+AutoEncoder,0,0.386003
+AutoEncoder,1,0.978664
+AutoEncoder,1,0.823448
+AutoEncoder,0,0.278639
+AutoEncoder,0,0.81279
+AutoEncoder,0,0.514798
+AutoEncoder,0,0.494324
+AutoEncoder,0,0.244568
+AutoEncoder,0,0.447618
+AutoEncoder,0,0.302421
+AutoEncoder,1,0.857828
+AutoEncoder,0,0.358943
+AutoEncoder,0,0.392069
+AutoEncoder,0,0.541303
+AutoEncoder,0,0.511775
+AutoEncoder,0,0.303557
+AutoEncoder,0,0.48116
+AutoEncoder,1,0.764501
+AutoEncoder,0,0.617805
+AutoEncoder,0,0.191157
+AutoEncoder,0,0.60344
+AutoEncoder,0,0.469938
+AutoEncoder,0,0.347283
+AutoEncoder,0,0.302821
+AutoEncoder,0,0.474673
+AutoEncoder,0,0.705031
+AutoEncoder,0,0.717847
+AutoEncoder,0,0.203155
+AutoEncoder,1,0.744144
+AutoEncoder,0,0.154802
+AutoEncoder,0,0.567431
+AutoEncoder,0,0.548763
+AutoEncoder,0,0.447394
+AutoEncoder,0,0.085437
+AutoEncoder,0,0.335534
+AutoEncoder,0,0.126557
+AutoEncoder,0,0.45311
+AutoEncoder,0,0.419942
+AutoEncoder,0,0.544145
+AutoEncoder,0,0.57475
+AutoEncoder,0,0.666685
+AutoEncoder,0,0.335072
+AutoEncoder,0,0.496002
+AutoEncoder,0,0.382742
+AutoEncoder,0,0.773468
+AutoEncoder,0,0.643658
+AutoEncoder,0,0.331851
+AutoEncoder,0,0.782606
+AutoEncoder,0,0.416282
+AutoEncoder,0,0.262464
+AutoEncoder,0,0.757251
+AutoEncoder,0,0.580106
+AutoEncoder,0,0.709561
+AutoEncoder,0,0.323319
+AutoEncoder,0,0.442818
+AutoEncoder,0,0.480102
+AutoEncoder,0,0.463814
+AutoEncoder,0,0.548805
+AutoEncoder,1,0.965816
+AutoEncoder,0,0.560767
+AutoEncoder,1,0.779882
+AutoEncoder,0,0.634498
+AutoEncoder,0,0.189321
+AutoEncoder,0,0.786922
+AutoEncoder,0,0.658352
+AutoEncoder,0,0.615084
+AutoEncoder,1,0.802896
+AutoEncoder,0,0.393066
+AutoEncoder,0,0.601626
+AutoEncoder,0,0.231317
+AutoEncoder,0,0.440715
+AutoEncoder,0,0.489382
+AutoEncoder,0,0.361196
+AutoEncoder,0,0.517703
+AutoEncoder,0,0.392298
+AutoEncoder,0,0.202225
+AutoEncoder,1,0.668354
+AutoEncoder,0,0.598274
+AutoEncoder,0,0.680459
+AutoEncoder,1,0.729436
+AutoEncoder,0,0.57131
+AutoEncoder,0,0.322257
+AutoEncoder,0,0.201665
+AutoEncoder,0,0.81283
+AutoEncoder,0,0.309495
+AutoEncoder,0,0.442391
+AutoEncoder,0,0.298952
+AutoEncoder,0,0.185916
+AutoEncoder,0,0.452126
+AutoEncoder,0,0.216229
+AutoEncoder,1,0.728723
+AutoEncoder,0,0.399133
+AutoEncoder,0,0.348652
+AutoEncoder,0,0.732
+AutoEncoder,0,0.233709
+AutoEncoder,0,0.7623
+AutoEncoder,0,0.539171
+AutoEncoder,0,0.116109
+AutoEncoder,1,0.958804
+AutoEncoder,0,0.187853
+AutoEncoder,0,0.412546
+AutoEncoder,0,0.627529
+AutoEncoder,0,0.660875
+AutoEncoder,0,0.528793
+AutoEncoder,0,0.773676
+AutoEncoder,0,0.441594
+AutoEncoder,0,0.379904
+AutoEncoder,0,0.603949
+AutoEncoder,0,0.203905
+AutoEncoder,0,0.103885
+AutoEncoder,0,0.504401
+AutoEncoder,0,0.237895
+AutoEncoder,0,0.551451
+AutoEncoder,0,0.320285
+AutoEncoder,0,0.339798
+AutoEncoder,0,0.199978
+AutoEncoder,0,0.524139
+AutoEncoder,0,0.231484
+AutoEncoder,0,0.766413
+AutoEncoder,0,0.64849
+AutoEncoder,0,0.829769
+AutoEncoder,0,0.521303
+AutoEncoder,0,0.416041
+AutoEncoder,0,0.473213
+AutoEncoder,0,0.248843
+AutoEncoder,0,0.571556
+AutoEncoder,1,0.862071
+AutoEncoder,1,0.884197
+AutoEncoder,0,0.743097
+AutoEncoder,0,0.748913
+AutoEncoder,0,0.475719
+AutoEncoder,0,0.328875
+AutoEncoder,1,0.734824
+AutoEncoder,0,0.42789
+AutoEncoder,0,0.543294
+AutoEncoder,0,0.615853
+AutoEncoder,0,0.664217
+AutoEncoder,0,0.432935
+AutoEncoder,0,0.187037
+AutoEncoder,0,0.511697
+AutoEncoder,0,0.455923
+AutoEncoder,0,0.805061
+AutoEncoder,0,0.275691
+AutoEncoder,0,0.344165
+AutoEncoder,0,0.651587
+AutoEncoder,1,0.900231
+AutoEncoder,0,0.473303
+AutoEncoder,0,0.660387
+AutoEncoder,0,0.464809
+AutoEncoder,0,0.560941
+AutoEncoder,0,0.674135
+AutoEncoder,0,0.437161
+AutoEncoder,0,0.540675
+AutoEncoder,0,0.320025
+AutoEncoder,0,0.701876
+AutoEncoder,0,0.649899
+AutoEncoder,1,0.72214
+AutoEncoder,0,0.169408
+AutoEncoder,0,0.367303
+AutoEncoder,0,0.520377
+AutoEncoder,0,0.287145
+AutoEncoder,0,0.45489
+AutoEncoder,0,0.676727
+AutoEncoder,0,0.61929
+AutoEncoder,0,0.272545
+AutoEncoder,0,0.256818
+AutoEncoder,0,0.684604
+AutoEncoder,0,0.693116
+AutoEncoder,0,0.158313
+AutoEncoder,0,0.737562
+AutoEncoder,0,0.123226
+AutoEncoder,0,0.351242
+AutoEncoder,0,0.779008
+AutoEncoder,0,0.308253
+AutoEncoder,0,0.376259
+AutoEncoder,1,0.853168
+AutoEncoder,0,0.539687
+AutoEncoder,0,0.616374
+AutoEncoder,0,0.704317
+AutoEncoder,0,0.245299
+AutoEncoder,1,0.959401
+AutoEncoder,0,0.474622
+AutoEncoder,0,0.713589
+AutoEncoder,1,0.790643
+AutoEncoder,0,0.247662
+AutoEncoder,0,0.459682
+AutoEncoder,0,0.644851
+AutoEncoder,0,0.415496
+AutoEncoder,0,0.738292
+AutoEncoder,0,0.602317
+AutoEncoder,0,0.775091
+AutoEncoder,0,0.11557
+AutoEncoder,0,0.270551
+AutoEncoder,0,0.421435
+AutoEncoder,0,0.664676
+AutoEncoder,0,0.395987
+AutoEncoder,0,0.633413
+AutoEncoder,0,0.419635
+AutoEncoder,0,0.773071
+AutoEncoder,0,0.61765
+AutoEncoder,1,0.735469
+AutoEncoder,0,0.482525
+AutoEncoder,0,0.433242
+AutoEncoder,0,0.81048
+AutoEncoder,0,0.456867
+AutoEncoder,0,0.334496
+AutoEncoder,0,0.238127
+AutoEncoder,0,0.25172
+AutoEncoder,0,0.191078
+AutoEncoder,0,0.345974
+AutoEncoder,0,0.343667
+AutoEncoder,0,0.407453
+AutoEncoder,0,0.346185
+AutoEncoder,0,0.502002
+AutoEncoder,0,0.429915
+AutoEncoder,0,0.568129
+AutoEncoder,0,0.123909
+AutoEncoder,0,0.185624
+AutoEncoder,0,0.582122
+AutoEncoder,0,0.608268
+AutoEncoder,0,0.08259
+AutoEncoder,1,0.674537
+AutoEncoder,0,0.59336
+AutoEncoder,1,0.788453
+AutoEncoder,0,0.092431
+AutoEncoder,1,0.828142
+AutoEncoder,0,0.311576
+AutoEncoder,0,0.474814
+AutoEncoder,0,0.808569
+AutoEncoder,0,0.386021
+AutoEncoder,0,0.597097
+AutoEncoder,1,0.877109
+AutoEncoder,0,0.654854
+AutoEncoder,0,0.50632
+AutoEncoder,0,0.391282
+AutoEncoder,0,0.25122
+AutoEncoder,0,0.467124
+AutoEncoder,0,0.196224
+AutoEncoder,0,0.641448
+AutoEncoder,0,0.773666
+AutoEncoder,0,0.297051
+AutoEncoder,0,0.16291
+AutoEncoder,0,0.358673
+AutoEncoder,0,0.626583
+AutoEncoder,0,0.327657
+AutoEncoder,0,0.233239
+AutoEncoder,0,0.537279
+AutoEncoder,1,0.862538
+AutoEncoder,0,0.410022
+AutoEncoder,0,0.22479
+AutoEncoder,0,0.729897
+AutoEncoder,0,0.339314
+AutoEncoder,0,0.506778
+AutoEncoder,0,0.255257
+AutoEncoder,0,0.587009
+AutoEncoder,1,0.724726
+AutoEncoder,0,0.122258
+AutoEncoder,0,0.420609
+AutoEncoder,0,0.687398
+AutoEncoder,0,0.75391
+AutoEncoder,1,0.736637
+AutoEncoder,0,0.181487
+AutoEncoder,1,0.61882
+AutoEncoder,0,0.687927
+AutoEncoder,0,0.383497
+AutoEncoder,0,0.305097
+AutoEncoder,0,0.566293
+AutoEncoder,0,0.375495
+AutoEncoder,0,0.464512
+AutoEncoder,0,0.412879
+AutoEncoder,0,0.478321
+AutoEncoder,0,0.817621
+AutoEncoder,0,0.713168
+AutoEncoder,0,0.319483
+AutoEncoder,1,0.825148
+AutoEncoder,0,0.299507
+AutoEncoder,0,0.124003
+AutoEncoder,0,0.61537
+AutoEncoder,1,0.817545
+AutoEncoder,0,0.161485
+AutoEncoder,0,0.461669
+AutoEncoder,0,0.44489
+AutoEncoder,0,0.296318
+AutoEncoder,0,0.303501
+AutoEncoder,0,0.567283
+AutoEncoder,0,0.685962
+AutoEncoder,0,0.345292
+AutoEncoder,0,0.262213
+AutoEncoder,0,0.592866
+AutoEncoder,0,0.501826
+AutoEncoder,1,0.847752
+AutoEncoder,0,0.597237
+AutoEncoder,0,0.681585
+AutoEncoder,0,0.404502
+AutoEncoder,0,0.390652
+AutoEncoder,0,0.437925
+AutoEncoder,0,0.455316
+AutoEncoder,0,0.724248
+AutoEncoder,1,0.879327
+AutoEncoder,0,0.690327
+AutoEncoder,0,0.769675
+AutoEncoder,0,0.517157
+AutoEncoder,0,0.399955
+AutoEncoder,0,0.280488
+AutoEncoder,0,0.435927
+AutoEncoder,0,0.507659
+AutoEncoder,0,0.336063
+AutoEncoder,0,0.585873
+AutoEncoder,0,0.733667
+AutoEncoder,0,0.63251
+AutoEncoder,0,0.690246
+AutoEncoder,0,0.525508
+AutoEncoder,0,0.514773
+AutoEncoder,0,0.367769
+AutoEncoder,0,0.441011
+AutoEncoder,1,0.900887
+AutoEncoder,0,0.655955
+AutoEncoder,0,0.54074
+AutoEncoder,0,0.474844
+AutoEncoder,0,0.349384
+AutoEncoder,0,0.393767
+AutoEncoder,0,0.550513
+AutoEncoder,0,0.47788
+AutoEncoder,0,0.387337
+AutoEncoder,0,0.093827
+AutoEncoder,0,0.12654
+AutoEncoder,0,0.213927
+AutoEncoder,0,0.61905
+AutoEncoder,0,0.43105
+AutoEncoder,1,0.855799
+AutoEncoder,0,0.548461
+AutoEncoder,0,0.708289
+AutoEncoder,0,0.266688
+AutoEncoder,0,0.058554
+AutoEncoder,0,0.471832
+AutoEncoder,0,0.641817
+AutoEncoder,0,0.650002
+AutoEncoder,0,0.214478
+AutoEncoder,0,0.367846
+AutoEncoder,0,0.16122
+AutoEncoder,0,0.877068
+AutoEncoder,0,0.523397
+AutoEncoder,0,0.575246
+AutoEncoder,0,0.453805
+AutoEncoder,0,0.395383
+AutoEncoder,0,0.61345
+AutoEncoder,0,0.496402
+AutoEncoder,0,0.605886
+AutoEncoder,0,0.353889
+AutoEncoder,0,0.493378
+AutoEncoder,1,0.846774
+AutoEncoder,0,0.811849
+AutoEncoder,0,0.241894
+AutoEncoder,0,0.371296
+AutoEncoder,0,0.455214
+AutoEncoder,0,0.608651
+AutoEncoder,0,0.579927
+AutoEncoder,0,0.440777
+AutoEncoder,0,0.825335
+AutoEncoder,0,0.346713
+AutoEncoder,0,0.293524
+AutoEncoder,0,0.380175
+AutoEncoder,0,0.523551
+AutoEncoder,0,0.442792
+AutoEncoder,1,0.872121
+AutoEncoder,0,0.397502
+AutoEncoder,0,0.626667
+AutoEncoder,0,0.656933
+AutoEncoder,0,0.73238
+AutoEncoder,0,0.38446
+AutoEncoder,0,0.650598
+AutoEncoder,0,0.533447
+AutoEncoder,1,0.743032
+AutoEncoder,0,0.46929
+AutoEncoder,0,0.587332
+AutoEncoder,0,0.540722
+AutoEncoder,0,0.500004
+AutoEncoder,0,0.628377
+AutoEncoder,0,0.474154
+AutoEncoder,0,0.676169
+AutoEncoder,0,0.55673
+AutoEncoder,0,0.660555
+AutoEncoder,1,0.861312
+AutoEncoder,0,0.156802
+AutoEncoder,0,0.583202
+AutoEncoder,0,0.159055
+AutoEncoder,1,0.861692
+AutoEncoder,0,0.405897
+AutoEncoder,0,0.665992
+AutoEncoder,0,0.588823
+AutoEncoder,0,0.207927
+AutoEncoder,0,0.412172
+AutoEncoder,0,0.466809
+AutoEncoder,0,0.790987
+AutoEncoder,0,0.485455
+AutoEncoder,1,0.863051
+AutoEncoder,0,0.752108
+AutoEncoder,0,0.623224
+AutoEncoder,0,0.36664
+AutoEncoder,0,0.230874
+AutoEncoder,0,0.539829
+AutoEncoder,0,0.660144
+AutoEncoder,0,0.466982
+AutoEncoder,0,0.665305
+AutoEncoder,0,0.302572
+AutoEncoder,0,0.3484
+AutoEncoder,0,0.513604
+AutoEncoder,0,0.722927
+AutoEncoder,0,0.321885
+AutoEncoder,0,0.440702
+AutoEncoder,0,0.920429
+AutoEncoder,0,0.417471
+AutoEncoder,0,0.466535
+AutoEncoder,0,0.829078
+AutoEncoder,0,0.705499
+AutoEncoder,0,0.398135
+AutoEncoder,0,0.340999
+AutoEncoder,0,0.483511
+AutoEncoder,0,0.291805
+AutoEncoder,0,0.723234
+AutoEncoder,0,0.705097
+AutoEncoder,0,0.35853
+AutoEncoder,0,0.659444
+AutoEncoder,0,0.353048
+AutoEncoder,0,0.293694
+AutoEncoder,0,0.674128
+AutoEncoder,0,0.769969
+AutoEncoder,0,0.733378
+AutoEncoder,0,0.459248
+AutoEncoder,0,0.407336
+AutoEncoder,0,0.597796
+AutoEncoder,0,0.600775
+AutoEncoder,0,0.637878
+AutoEncoder,0,0.246713
+AutoEncoder,0,0.61465
+AutoEncoder,0,0.635829
+AutoEncoder,0,0.474041
+AutoEncoder,0,0.534166
+AutoEncoder,0,0.633775
+AutoEncoder,0,0.271998
+AutoEncoder,0,0.41278
+AutoEncoder,0,0.701981
+AutoEncoder,0,0.136288
+AutoEncoder,0,0.735293
+AutoEncoder,0,0.244957
+AutoEncoder,0,0.294087
+AutoEncoder,0,0.229262
+AutoEncoder,0,0.259273
+AutoEncoder,0,0.735595
+AutoEncoder,0,0.748491
+AutoEncoder,0,0.425972
+AutoEncoder,0,0.60593
+AutoEncoder,0,0.579964
+AutoEncoder,0,0.398251
+AutoEncoder,0,0.443952
+AutoEncoder,0,0.547793
+AutoEncoder,1,0.941447
+AutoEncoder,0,0.69604
+AutoEncoder,0,0.254699
+AutoEncoder,0,0.413439
+AutoEncoder,0,0.418522
+AutoEncoder,0,0.42955
+AutoEncoder,0,0.484228
+AutoEncoder,0,0.732177
+AutoEncoder,0,0.473646
+AutoEncoder,0,0.316609
+AutoEncoder,0,0.659971
+AutoEncoder,0,0.45932
+AutoEncoder,1,0.881445
+AutoEncoder,0,0.8379
+AutoEncoder,0,0.697879
+AutoEncoder,0,0.632519
+AutoEncoder,0,0.46782
+AutoEncoder,0,0.737196
+AutoEncoder,0,0.578617
+AutoEncoder,1,0.907582
+AutoEncoder,0,0.667573
+AutoEncoder,0,0.563605
+AutoEncoder,0,0.367655
+AutoEncoder,0,0.517785
+AutoEncoder,0,0.341549
+AutoEncoder,0,0.233493
+AutoEncoder,0,0.233578
+AutoEncoder,1,0.480319
+AutoEncoder,0,0.583769
+AutoEncoder,0,0.647361
+AutoEncoder,0,0.431061
+AutoEncoder,1,0.927303
+AutoEncoder,0,0.491771
+AutoEncoder,0,0.408091
+AutoEncoder,0,0.51153
+AutoEncoder,0,0.755503
+AutoEncoder,0,0.39362
+AutoEncoder,0,0.40815
+AutoEncoder,0,0.336028
+AutoEncoder,0,0.754259
+AutoEncoder,0,0.455874
+AutoEncoder,0,0.70601
+AutoEncoder,0,0.236659
+AutoEncoder,0,0.235046
+AutoEncoder,0,0.358654
+AutoEncoder,0,0.229866
+AutoEncoder,0,0.638862
+AutoEncoder,0,0.432311
+AutoEncoder,0,0.427975
+AutoEncoder,0,0.911302
+AutoEncoder,0,0.40041
+AutoEncoder,0,0.180658
+AutoEncoder,0,0.30587
+AutoEncoder,0,0.49397
+AutoEncoder,0,0.308776
+AutoEncoder,0,0.461752
+AutoEncoder,1,0.693485
+AutoEncoder,1,0.845457
+AutoEncoder,0,0.766826
+AutoEncoder,0,0.355338
+AutoEncoder,0,0.398413
+AutoEncoder,0,0.862657
+AutoEncoder,0,0.27547
+AutoEncoder,0,0.446652
+AutoEncoder,0,0.086611
+AutoEncoder,0,0.5156
+AutoEncoder,1,0.618316
+AutoEncoder,0,0.339924
+AutoEncoder,0,0.864058
+AutoEncoder,1,0.779295
+AutoEncoder,1,0.839502
+AutoEncoder,0,0.439336
+AutoEncoder,0,0.563542
+AutoEncoder,0,0.609349
+AutoEncoder,1,0.839747
+AutoEncoder,0,0.889107
+AutoEncoder,0,0.868451
+AutoEncoder,0,0.649771
+AutoEncoder,1,0.70575
+AutoEncoder,0,0.603535
+AutoEncoder,0,0.883571
+AutoEncoder,0,0.756205
+AutoEncoder,0,0.249206
+AutoEncoder,0,0.472054
+AutoEncoder,0,0.206856
+AutoEncoder,0,0.798962
+AutoEncoder,0,0.55063
+AutoEncoder,0,0.464118
+AutoEncoder,0,0.276007
+AutoEncoder,0,0.324054
+AutoEncoder,0,0.654976
+AutoEncoder,0,0.660295
+AutoEncoder,0,0.627349
+AutoEncoder,0,0.205871
+AutoEncoder,1,0.896233
+AutoEncoder,0,0.607496
+AutoEncoder,0,0.528119
+AutoEncoder,0,0.532402
+AutoEncoder,0,0.41091
+AutoEncoder,0,0.61571
+AutoEncoder,0,0.411093
+AutoEncoder,0,0.492974
+AutoEncoder,0,0.282479
+AutoEncoder,0,0.400052
+AutoEncoder,0,0.278039
+AutoEncoder,0,0.212127
+AutoEncoder,0,0.642777
+AutoEncoder,0,0.673143
+AutoEncoder,0,0.6758
+AutoEncoder,0,0.367827
+AutoEncoder,0,0.218639
+AutoEncoder,0,0.562887
+AutoEncoder,0,0.218582
+AutoEncoder,1,0.844058
+AutoEncoder,0,0.224291
+AutoEncoder,1,0.896579
+AutoEncoder,0,0.355981
+AutoEncoder,0,0.637436
+AutoEncoder,0,0.548037
+AutoEncoder,0,0.256546
+AutoEncoder,0,0.544482
+AutoEncoder,1,0.926006
+AutoEncoder,0,0.430944
+AutoEncoder,0,0.714092
+AutoEncoder,0,0.487594
+AutoEncoder,0,0.297379
+AutoEncoder,1,0.89837
+AutoEncoder,0,0.178489
+AutoEncoder,1,0.719031
+AutoEncoder,0,0.121577
+AutoEncoder,1,0.738353
+AutoEncoder,0,0.598157
+AutoEncoder,0,0.798693
+AutoEncoder,0,0.383964
+AutoEncoder,0,0.368878
+AutoEncoder,0,0.553292
+AutoEncoder,0,0.464955
+AutoEncoder,0,0.879243
+AutoEncoder,0,0.31187
+AutoEncoder,0,0.469422
+AutoEncoder,0,0.396414
+AutoEncoder,0,0.287874
+AutoEncoder,0,0.764331
+AutoEncoder,0,0.107706
+AutoEncoder,0,0.862334
+AutoEncoder,0,0.179636
+AutoEncoder,0,0.699471
+AutoEncoder,0,0.175067
+AutoEncoder,0,0.159603
+AutoEncoder,0,0.769373
+AutoEncoder,0,0.778683
+AutoEncoder,0,0.23224
+AutoEncoder,0,0.595569
+AutoEncoder,0,0.649696
+AutoEncoder,0,0.717668
+AutoEncoder,0,0.2995
+AutoEncoder,0,0.561673
+AutoEncoder,0,0.240612
+AutoEncoder,1,0.924608
+AutoEncoder,1,0.753914
+AutoEncoder,0,0.389886
+AutoEncoder,0,0.326834
+AutoEncoder,0,0.77907
+AutoEncoder,0,0.559116
+AutoEncoder,0,0.42447
+AutoEncoder,0,0.477158
+AutoEncoder,0,0.436524
+AutoEncoder,0,0.327045
+AutoEncoder,0,0.344506
+AutoEncoder,0,0.129816
+AutoEncoder,0,0.425514
+AutoEncoder,0,0.457282
+AutoEncoder,0,0.432525
+AutoEncoder,0,0.143887
+AutoEncoder,0,0.508816
+AutoEncoder,0,0.406588
+AutoEncoder,0,0.520958
+AutoEncoder,0,0.386768
+AutoEncoder,0,0.522293
+AutoEncoder,0,0.26978
+AutoEncoder,0,0.338999
+AutoEncoder,0,0.482058
+AutoEncoder,0,0.291144
+AutoEncoder,0,0.458225
+AutoEncoder,0,0.253654
+AutoEncoder,0,0.726234
+AutoEncoder,0,0.435709
+AutoEncoder,0,0.788694
+AutoEncoder,0,0.708361
+AutoEncoder,0,0.387181
+AutoEncoder,0,0.064745
+AutoEncoder,0,0.302073
+AutoEncoder,0,0.639489
+AutoEncoder,0,0.827819
+AutoEncoder,0,0.686554
+AutoEncoder,0,0.483141
+AutoEncoder,0,0.182049
+AutoEncoder,0,0.66865
+AutoEncoder,0,0.494396
+AutoEncoder,0,0.772161
+AutoEncoder,0,0.334925
+AutoEncoder,0,0.746306
+AutoEncoder,0,0.632726
+AutoEncoder,0,0.138144
+AutoEncoder,0,0.170983
+AutoEncoder,0,0.601063
+AutoEncoder,0,0.292195
+AutoEncoder,0,0.267276
+AutoEncoder,1,0.929848
+AutoEncoder,0,0.55938
+AutoEncoder,0,0.456678
+AutoEncoder,0,0.07818
+AutoEncoder,0,0.563982
+AutoEncoder,0,0.471477
+AutoEncoder,0,0.387661
+AutoEncoder,0,0.635618
+AutoEncoder,0,0.079825
+AutoEncoder,0,0.140302
+AutoEncoder,0,0.339723
+AutoEncoder,0,0.716476
+AutoEncoder,0,0.456365
+AutoEncoder,0,0.631655
+AutoEncoder,0,0.219163
+AutoEncoder,0,0.092232
+AutoEncoder,0,0.562362
+AutoEncoder,0,0.62104
+AutoEncoder,1,0.796193
+AutoEncoder,0,0.390842
+AutoEncoder,0,0.618912
+AutoEncoder,0,0.21142
+AutoEncoder,0,0.523384
+AutoEncoder,0,0.494164
+AutoEncoder,0,0.329933
+AutoEncoder,0,0.484402
+AutoEncoder,0,0.301265
+AutoEncoder,0,0.579866
+AutoEncoder,0,0.380221
+AutoEncoder,0,0.582712
+AutoEncoder,0,0.240409
+AutoEncoder,0,0.208443
+AutoEncoder,0,0.307758
+AutoEncoder,0,0.517543
+AutoEncoder,0,0.635091
+AutoEncoder,0,0.179666
+AutoEncoder,0,0.108872
+AutoEncoder,0,0.261839
+AutoEncoder,0,0.569556
+AutoEncoder,0,0.616273
+AutoEncoder,0,0.470116
+AutoEncoder,0,0.61862
+AutoEncoder,0,0.763794
+AutoEncoder,0,0.604851
+AutoEncoder,0,0.583225
+AutoEncoder,0,0.755612
+AutoEncoder,0,0.240799
+AutoEncoder,0,0.3985
+AutoEncoder,0,0.454483
+AutoEncoder,0,0.836384
+AutoEncoder,0,0.395509
+AutoEncoder,0,0.834861
+AutoEncoder,0,0.656667
+AutoEncoder,0,0.549198
+AutoEncoder,0,0.450414
+AutoEncoder,0,0.358418
+AutoEncoder,0,0.555259
+AutoEncoder,0,0.350996
+AutoEncoder,0,0.567139
+AutoEncoder,0,0.309529
+AutoEncoder,0,0.823259
+AutoEncoder,0,0.48567
+AutoEncoder,0,0.252403
+AutoEncoder,0,0.781484
+AutoEncoder,0,0.788573
+AutoEncoder,0,0.582496
+AutoEncoder,0,0.224907
+AutoEncoder,0,0.599393
+AutoEncoder,0,0.578837
+AutoEncoder,0,0.560942
+AutoEncoder,0,0.284584
+AutoEncoder,1,0.929493
+AutoEncoder,0,0.31912
+AutoEncoder,0,0.216995
+AutoEncoder,0,0.333927
+AutoEncoder,0,0.78091
+AutoEncoder,0,0.450468
+AutoEncoder,0,0.269886
+AutoEncoder,0,0.351777
+AutoEncoder,1,0.937551
+AutoEncoder,1,0.879191
+AutoEncoder,0,0.657465
+AutoEncoder,1,0.899486
+AutoEncoder,0,0.780237
+AutoEncoder,0,0.373166
+AutoEncoder,0,0.57597
+AutoEncoder,0,0.431255
+AutoEncoder,0,0.571762
+AutoEncoder,0,0.345343
+AutoEncoder,0,0.116059
+AutoEncoder,0,0.438258
+AutoEncoder,1,0.582829
+AutoEncoder,0,0.613035
+AutoEncoder,0,0.277995
+AutoEncoder,0,0.475166
+AutoEncoder,0,0.616393
+AutoEncoder,0,0.355943
+AutoEncoder,0,0.295048
+AutoEncoder,0,0.558558
+AutoEncoder,0,0.477493
+AutoEncoder,0,0.440699
+AutoEncoder,0,0.734432
+AutoEncoder,0,0.259027
+AutoEncoder,0,0.711721
+AutoEncoder,0,0.702557
+AutoEncoder,0,0.303178
+AutoEncoder,1,0.652588
+AutoEncoder,0,0.175914
+AutoEncoder,0,0.055909
+AutoEncoder,0,0.469717
+AutoEncoder,0,0.377557
+AutoEncoder,0,0.237698
+AutoEncoder,0,0.741976
+AutoEncoder,0,0.290524
+AutoEncoder,0,0.660891
+AutoEncoder,0,0.54691
+AutoEncoder,1,0.892578
+AutoEncoder,0,0.498561
+AutoEncoder,0,0.51598
+AutoEncoder,0,0.330177
+AutoEncoder,0,0.186591
+AutoEncoder,0,0.305932
+AutoEncoder,0,0.678735
+AutoEncoder,1,0.8808
+AutoEncoder,0,0.331347
+AutoEncoder,0,0.75569
+AutoEncoder,0,0.726335
+AutoEncoder,0,0.255548
+AutoEncoder,0,0.153693
+AutoEncoder,0,0.307197
+AutoEncoder,0,0.745617
+AutoEncoder,0,0.303439
+AutoEncoder,0,0.189888
+AutoEncoder,0,0.29147
+AutoEncoder,0,0.501027
+AutoEncoder,0,0.383937
+AutoEncoder,0,0.59737
+AutoEncoder,0,0.266393
+AutoEncoder,0,0.781294
+AutoEncoder,0,0.321555
+AutoEncoder,0,0.602768
+AutoEncoder,0,0.531357
+AutoEncoder,0,0.706323
+AutoEncoder,0,0.412909
+AutoEncoder,0,0.519546
+AutoEncoder,0,0.298544
+AutoEncoder,0,0.340773
+AutoEncoder,0,0.268446
+AutoEncoder,1,0.737026
+AutoEncoder,0,0.400317
+AutoEncoder,0,0.583098
+AutoEncoder,0,0.31744
+AutoEncoder,0,0.468789
+AutoEncoder,0,0.55908
+AutoEncoder,0,0.616865
+AutoEncoder,0,0.247576
+AutoEncoder,0,0.404685
+AutoEncoder,0,0.364534
+AutoEncoder,1,0.953798
+AutoEncoder,0,0.533116
+AutoEncoder,0,0.607111
+AutoEncoder,0,0.210528
+AutoEncoder,0,0.340486
+AutoEncoder,0,0.55658
+AutoEncoder,0,0.527164
+AutoEncoder,0,0.288223
+AutoEncoder,0,0.362816
+AutoEncoder,0,0.271613
+AutoEncoder,0,0.222051
+AutoEncoder,1,0.748053
+AutoEncoder,0,0.633526
+AutoEncoder,0,0.250821
+AutoEncoder,1,0.960944
+AutoEncoder,0,0.64183
+AutoEncoder,0,0.328396
+AutoEncoder,1,0.799169
+AutoEncoder,1,0.706039
+AutoEncoder,0,0.171121
+AutoEncoder,0,0.718025
+AutoEncoder,0,0.2101
+AutoEncoder,0,0.797654
+AutoEncoder,0,0.265884
+AutoEncoder,0,0.376872
+AutoEncoder,0,0.762485
+AutoEncoder,0,0.635182
+AutoEncoder,0,0.559591
+AutoEncoder,0,0.28814
+AutoEncoder,0,0.414469
+AutoEncoder,0,0.562558
+AutoEncoder,0,0.577156
+AutoEncoder,0,0.692005
+AutoEncoder,0,0.572846
+AutoEncoder,0,0.694891
+AutoEncoder,0,0.387408
+AutoEncoder,0,0.177063
+AutoEncoder,0,0.112658
+AutoEncoder,0,0.546527
+AutoEncoder,0,0.469891
+AutoEncoder,0,0.772003
+AutoEncoder,1,0.669028
+AutoEncoder,0,0.157994
+AutoEncoder,0,0.601771
+AutoEncoder,0,0.522806
+AutoEncoder,0,0.46463
+AutoEncoder,1,0.555243
+AutoEncoder,0,0.607964
+AutoEncoder,0,0.700674
+AutoEncoder,0,0.381007
+AutoEncoder,0,0.363965
+AutoEncoder,0,0.424675
+AutoEncoder,0,0.363664
+AutoEncoder,0,0.472581
+AutoEncoder,0,0.625809
+AutoEncoder,0,0.597742
+AutoEncoder,1,0.822807
+AutoEncoder,0,0.331082
+AutoEncoder,0,0.352691
+AutoEncoder,0,0.191678
+AutoEncoder,0,0.386148
+AutoEncoder,0,0.533682
+AutoEncoder,0,0.734095
+AutoEncoder,0,0.186081
+AutoEncoder,0,0.618193
+AutoEncoder,0,0.558632
+AutoEncoder,0,0.676664
+AutoEncoder,0,0.496084
+AutoEncoder,0,0.293346
+AutoEncoder,0,0.44765
+AutoEncoder,0,0.195922
+AutoEncoder,1,0.630167
+AutoEncoder,0,0.469461
+AutoEncoder,0,0.431859
+AutoEncoder,0,0.907616
+AutoEncoder,0,0.247217
+AutoEncoder,0,0.474776
+AutoEncoder,0,0.388567
+AutoEncoder,0,0.493013
+AutoEncoder,0,0.492282
+AutoEncoder,0,0.521109
+AutoEncoder,0,0.443857
+AutoEncoder,0,0.601301
+AutoEncoder,0,0.233908
+AutoEncoder,0,0.158183
+AutoEncoder,0,0.311052
+AutoEncoder,0,0.491488
+AutoEncoder,0,0.399429
+AutoEncoder,0,0.328667
+AutoEncoder,0,0.480135
+AutoEncoder,0,0.618162
+AutoEncoder,0,0.639016
+AutoEncoder,0,0.38382
+AutoEncoder,0,0.561012
+AutoEncoder,0,0.556728
+AutoEncoder,0,0.484944
+AutoEncoder,0,0.712985
+AutoEncoder,0,0.374115
+AutoEncoder,0,0.461941
+AutoEncoder,0,0.429342
+AutoEncoder,0,0.338845
+AutoEncoder,0,0.32698
+AutoEncoder,0,0.439545
+AutoEncoder,0,0.4594
+AutoEncoder,0,0.646925
+AutoEncoder,0,0.154453
+AutoEncoder,1,0.492427
+AutoEncoder,0,0.697747
+AutoEncoder,1,0.883765
+AutoEncoder,1,0.900907
+AutoEncoder,0,0.795491
+AutoEncoder,0,0.562548
+AutoEncoder,0,0.504959
+AutoEncoder,0,0.177163
+AutoEncoder,0,0.34658
+AutoEncoder,0,0.511152
+AutoEncoder,0,0.240755
+AutoEncoder,0,0.324264
+AutoEncoder,0,0.476923
+AutoEncoder,0,0.339106
+AutoEncoder,0,0.805967
+AutoEncoder,0,0.639575
+AutoEncoder,0,0.690132
+AutoEncoder,1,0.93559
+AutoEncoder,0,0.427326
+AutoEncoder,1,0.675224
+AutoEncoder,0,0.707301
+AutoEncoder,0,0.138156
+AutoEncoder,0,0.683037
+AutoEncoder,0,0.569964
+AutoEncoder,0,0.400015
+AutoEncoder,0,0.592176
+AutoEncoder,0,0.439544
+AutoEncoder,0,0.498671
+AutoEncoder,0,0.402646
+AutoEncoder,0,0.298786
+AutoEncoder,0,0.522899
+AutoEncoder,0,0.661185
+AutoEncoder,0,0.29963
+AutoEncoder,0,0.435342
+AutoEncoder,0,0.39855
+AutoEncoder,0,0.405367
+AutoEncoder,0,0.363863
+AutoEncoder,0,0.868811
+AutoEncoder,0,0.173576
+AutoEncoder,1,0.789199
+AutoEncoder,0,0.506934
+AutoEncoder,0,0.313665
+AutoEncoder,0,0.400751
+AutoEncoder,0,0.586525
+AutoEncoder,0,0.613854
+AutoEncoder,0,0.679624
+AutoEncoder,0,0.809586
+AutoEncoder,0,0.168524
+AutoEncoder,0,0.667011
+AutoEncoder,0,0.303178
+AutoEncoder,0,0.748102
+AutoEncoder,1,0.904081
+AutoEncoder,1,0.841576
+AutoEncoder,0,0.306323
+AutoEncoder,0,0.625171
+AutoEncoder,0,0.599363
+AutoEncoder,0,0.374456
+AutoEncoder,0,0.395368
+AutoEncoder,0,0.406476
+AutoEncoder,0,0.521326
+AutoEncoder,0,0.552221
+AutoEncoder,0,0.457816
+AutoEncoder,1,0.912139
+AutoEncoder,0,0.633425
+AutoEncoder,1,0.859549
+AutoEncoder,0,0.641331
+AutoEncoder,0,0.561796
+AutoEncoder,0,0.525512
+AutoEncoder,0,0.458498
+AutoEncoder,0,0.515428
+AutoEncoder,0,0.214552
+AutoEncoder,0,0.600933
+AutoEncoder,0,0.75594
+AutoEncoder,1,0.850682
+AutoEncoder,0,0.285875
+AutoEncoder,0,0.777012
+AutoEncoder,0,0.586335
+AutoEncoder,0,0.252757
+AutoEncoder,0,0.722684
+AutoEncoder,0,0.126808
+AutoEncoder,0,0.729745
+AutoEncoder,1,0.781705
+AutoEncoder,1,0.787526
+AutoEncoder,0,0.727077
+AutoEncoder,0,0.419497
+AutoEncoder,0,0.48088
+AutoEncoder,0,0.366166
+AutoEncoder,0,0.284
+AutoEncoder,0,0.653074
+AutoEncoder,0,0.517148
+AutoEncoder,0,0.727453
+AutoEncoder,0,0.341709
+AutoEncoder,0,0.245878
+AutoEncoder,0,0.453471
+AutoEncoder,0,0.440081
+AutoEncoder,1,0.815112
+AutoEncoder,0,0.433868
+AutoEncoder,1,0.887844
+AutoEncoder,0,0.39849
+AutoEncoder,0,0.703557
+AutoEncoder,0,0.202294
+AutoEncoder,0,0.618906
+AutoEncoder,0,0.428157
+AutoEncoder,1,0.768245
+AutoEncoder,0,0.224238
+AutoEncoder,1,0.790723
+AutoEncoder,1,0.872532
+AutoEncoder,0,0.494103
+AutoEncoder,0,0.097395
+AutoEncoder,0,0.330394
+AutoEncoder,0,0.409823
+AutoEncoder,0,0.469033
+AutoEncoder,1,0.740463
+AutoEncoder,0,0.313933
+AutoEncoder,0,0.639263
+AutoEncoder,0,0.598567
+AutoEncoder,1,0.700141
+AutoEncoder,0,0.650314
+AutoEncoder,0,0.184578
+AutoEncoder,0,0.45785
+AutoEncoder,0,0.521096
+AutoEncoder,1,0.671641
+AutoEncoder,1,0.556999
+AutoEncoder,1,0.82106
+AutoEncoder,1,0.773601
+AutoEncoder,0,0.448067
+AutoEncoder,0,0.734383
+AutoEncoder,0,0.793087
+AutoEncoder,0,0.257687
+AutoEncoder,0,0.203633
+AutoEncoder,1,0.687956
+AutoEncoder,0,0.572408
+AutoEncoder,0,0.553024
+AutoEncoder,1,0.844785
+AutoEncoder,0,0.237186
+AutoEncoder,0,0.628206
+AutoEncoder,0,0.280285
+AutoEncoder,1,0.882556
+AutoEncoder,0,0.473787
+AutoEncoder,0,0.285762
+AutoEncoder,0,0.86749
+AutoEncoder,0,0.511689
+AutoEncoder,0,0.843451
+AutoEncoder,0,0.384665
+AutoEncoder,0,0.606078
+AutoEncoder,0,0.399734
+AutoEncoder,0,0.261142
+AutoEncoder,1,0.929501
+AutoEncoder,0,0.2368
+AutoEncoder,1,0.920569
+AutoEncoder,0,0.737471
+AutoEncoder,0,0.72153
+AutoEncoder,0,0.257377
+AutoEncoder,0,0.46801
+AutoEncoder,0,0.655028
+AutoEncoder,0,0.51896
+AutoEncoder,0,0.193905
+AutoEncoder,0,0.165488
+AutoEncoder,0,0.605868
+AutoEncoder,0,0.745214
+AutoEncoder,0,0.115105
+AutoEncoder,0,0.593738
+AutoEncoder,0,0.495134
+AutoEncoder,0,0.383078
+AutoEncoder,0,0.778687
+AutoEncoder,0,0.436428
+AutoEncoder,1,0.920303
+AutoEncoder,0,0.602842
+AutoEncoder,0,0.658935
+AutoEncoder,0,0.404025
+AutoEncoder,0,0.335105
+AutoEncoder,0,0.310712
+AutoEncoder,0,0.755582
+AutoEncoder,0,0.57233
+AutoEncoder,0,0.822707
+AutoEncoder,0,0.741592
+AutoEncoder,1,0.927793
+AutoEncoder,0,0.595142
+AutoEncoder,0,0.326005
+AutoEncoder,0,0.461077
+AutoEncoder,0,0.606926
+AutoEncoder,0,0.144758
+AutoEncoder,0,0.82494
+AutoEncoder,1,0.692269
+AutoEncoder,0,0.386831
+AutoEncoder,0,0.391096
+AutoEncoder,0,0.457298
+AutoEncoder,0,0.718105
+AutoEncoder,0,0.403363
+AutoEncoder,0,0.218899
+AutoEncoder,0,0.188819
+AutoEncoder,0,0.215333
+AutoEncoder,0,0.60492
+AutoEncoder,0,0.791184
+AutoEncoder,0,0.219089
+AutoEncoder,0,0.644374
+AutoEncoder,0,0.453784
+AutoEncoder,0,0.589126
+AutoEncoder,0,0.60278
+AutoEncoder,1,0.872395
+AutoEncoder,0,0.42684
+AutoEncoder,0,0.460983
+AutoEncoder,0,0.668384
+AutoEncoder,0,0.549989
+AutoEncoder,0,0.461082
+AutoEncoder,1,0.891902
+AutoEncoder,0,0.46401
+AutoEncoder,0,0.430018
+AutoEncoder,0,0.210567
+AutoEncoder,0,0.73281
+AutoEncoder,0,0.445416
+AutoEncoder,0,0.52899
+AutoEncoder,0,0.302616
+AutoEncoder,0,0.555193
+AutoEncoder,0,0.51008
+AutoEncoder,0,0.609927
+AutoEncoder,0,0.606653
+AutoEncoder,0,0.587608
+AutoEncoder,0,0.296243
+AutoEncoder,0,0.183764
+AutoEncoder,0,0.751754
+AutoEncoder,0,0.717827
+AutoEncoder,0,0.531773
+AutoEncoder,0,0.280597
+AutoEncoder,0,0.446156
+AutoEncoder,0,0.416994
+AutoEncoder,0,0.337682
+AutoEncoder,0,0.694466
+AutoEncoder,0,0.418029
+AutoEncoder,0,0.629535
+AutoEncoder,0,0.240792
+AutoEncoder,0,0.178884
+AutoEncoder,0,0.127112
+AutoEncoder,0,0.594797
+AutoEncoder,1,0.962568
+AutoEncoder,0,0.640162
+AutoEncoder,0,0.287002
+AutoEncoder,1,0.608769
+AutoEncoder,0,0.747219
+AutoEncoder,1,0.825121
+AutoEncoder,0,0.093142
+AutoEncoder,0,0.440122
+AutoEncoder,0,0.346004
+AutoEncoder,0,0.511286
+AutoEncoder,1,0.753041
+AutoEncoder,0,0.51753
+AutoEncoder,0,0.317651
+AutoEncoder,0,0.247464
+AutoEncoder,1,0.725124
+AutoEncoder,0,0.77595
+AutoEncoder,0,0.1506
+AutoEncoder,0,0.306583
+AutoEncoder,0,0.653976
+AutoEncoder,0,0.380693
+AutoEncoder,0,0.339383
+AutoEncoder,0,0.763672
+AutoEncoder,0,0.555453
+AutoEncoder,0,0.331255
+AutoEncoder,0,0.674926
+AutoEncoder,0,0.552944
+AutoEncoder,0,0.53457
+AutoEncoder,0,0.628051
+AutoEncoder,0,0.205064
+AutoEncoder,0,0.08962
+AutoEncoder,0,0.141784
+AutoEncoder,0,0.437763
+AutoEncoder,1,0.842822
+AutoEncoder,0,0.408216
+AutoEncoder,0,0.236632
+AutoEncoder,0,0.586637
+AutoEncoder,0,0.87589
+AutoEncoder,0,0.343084
+AutoEncoder,0,0.597982
+AutoEncoder,0,0.85598
+AutoEncoder,0,0.779215
+AutoEncoder,1,0.817755
+AutoEncoder,0,0.28592
+AutoEncoder,0,0.531125
+AutoEncoder,0,0.357853
+AutoEncoder,0,0.734013
+AutoEncoder,1,0.691151
+AutoEncoder,0,0.642537
+AutoEncoder,0,0.522649
+AutoEncoder,0,0.31583
+AutoEncoder,0,0.621555
+AutoEncoder,1,0.553408
+AutoEncoder,0,0.259931
+AutoEncoder,0,0.278503
+AutoEncoder,0,0.532217
+AutoEncoder,0,0.229212
+AutoEncoder,1,0.914683
+AutoEncoder,0,0.606165
+AutoEncoder,0,0.299379
+AutoEncoder,0,0.231135
+AutoEncoder,0,0.599438
+AutoEncoder,0,0.610745
+AutoEncoder,1,0.824077
+AutoEncoder,1,0.667212
+AutoEncoder,0,0.375881
+AutoEncoder,0,0.506631
+AutoEncoder,0,0.213937
+AutoEncoder,0,0.678367
+AutoEncoder,0,0.365057
+AutoEncoder,1,0.854461
+AutoEncoder,0,0.238576
+AutoEncoder,0,0.835654
+AutoEncoder,0,0.162358
+AutoEncoder,0,0.596426
+AutoEncoder,0,0.761477
+AutoEncoder,1,0.816418
+AutoEncoder,0,0.602814
+AutoEncoder,0,0.394364
+AutoEncoder,1,0.883179
+AutoEncoder,0,0.338487
+AutoEncoder,0,0.598816
+AutoEncoder,0,0.532132
+AutoEncoder,0,0.41976
+AutoEncoder,0,0.48025
+AutoEncoder,1,0.529059
+AutoEncoder,0,0.632348
+AutoEncoder,0,0.470082
+AutoEncoder,0,0.416536
+AutoEncoder,0,0.60158
+AutoEncoder,0,0.483135
+AutoEncoder,0,0.480631
+AutoEncoder,0,0.650655
+AutoEncoder,0,0.544458
+AutoEncoder,0,0.229036
+AutoEncoder,0,0.448133
+AutoEncoder,0,0.409014
+AutoEncoder,0,0.513885
+AutoEncoder,0,0.489121
+AutoEncoder,0,0.547838
+AutoEncoder,0,0.36763
+AutoEncoder,0,0.592214
+AutoEncoder,1,0.852955
+AutoEncoder,0,0.425839
+AutoEncoder,0,0.247102
+AutoEncoder,0,0.176176
+AutoEncoder,0,0.248929
+AutoEncoder,0,0.33541
+AutoEncoder,0,0.482239
+AutoEncoder,0,0.467446
+AutoEncoder,0,0.376989
+AutoEncoder,1,0.752417
+AutoEncoder,1,0.887995
+AutoEncoder,0,0.259407
+AutoEncoder,0,0.511785
+AutoEncoder,0,0.204892
+AutoEncoder,0,0.502362
+AutoEncoder,0,0.307216
+AutoEncoder,0,0.176538
+AutoEncoder,1,0.861504
+AutoEncoder,0,0.725076
+AutoEncoder,0,0.314586
+AutoEncoder,0,0.577454
+AutoEncoder,0,0.383162
+AutoEncoder,0,0.482483
+AutoEncoder,0,0.366612
+AutoEncoder,1,0.696975
+AutoEncoder,0,0.498672
+AutoEncoder,0,0.723071
+AutoEncoder,0,0.104076
+AutoEncoder,0,0.289893
+AutoEncoder,0,0.33001
+AutoEncoder,0,0.109092
+AutoEncoder,0,0.157479
+AutoEncoder,0,0.406814
+AutoEncoder,0,0.701597
+AutoEncoder,1,0.777382
+AutoEncoder,0,0.340142
+AutoEncoder,0,0.378058
+AutoEncoder,0,0.54239
+AutoEncoder,0,0.509413
+AutoEncoder,0,0.35627
+AutoEncoder,0,0.614347
+AutoEncoder,0,0.719122
+AutoEncoder,0,0.326212
+AutoEncoder,0,0.283444
+AutoEncoder,0,0.706923
+AutoEncoder,0,0.69133
+AutoEncoder,0,0.291613
+AutoEncoder,0,0.547473
+AutoEncoder,0,0.395689
+AutoEncoder,0,0.25947
+AutoEncoder,0,0.518847
+AutoEncoder,0,0.538153
+AutoEncoder,0,0.685591
+AutoEncoder,0,0.56765
+AutoEncoder,0,0.470376
+AutoEncoder,0,0.513925
+AutoEncoder,0,0.448185
+AutoEncoder,0,0.484215
+AutoEncoder,0,0.235195
+AutoEncoder,0,0.30151
+AutoEncoder,0,0.447252
+AutoEncoder,1,0.802171
+AutoEncoder,0,0.445508
+AutoEncoder,0,0.209647
+AutoEncoder,0,0.465266
+AutoEncoder,1,0.780015
+AutoEncoder,0,0.589877
+AutoEncoder,0,0.367001
+AutoEncoder,0,0.836047
+AutoEncoder,0,0.684257
+AutoEncoder,0,0.481955
+AutoEncoder,0,0.259928
+AutoEncoder,0,0.479727
+AutoEncoder,0,0.449675
+AutoEncoder,0,0.329171
+AutoEncoder,0,0.450434
+AutoEncoder,0,0.377776
+AutoEncoder,0,0.731864
+AutoEncoder,1,0.769029
+AutoEncoder,0,0.605232
+AutoEncoder,0,0.819966
+AutoEncoder,1,0.74534
+AutoEncoder,0,0.586165
+AutoEncoder,0,0.233593
+AutoEncoder,0,0.557269
+AutoEncoder,0,0.606225
+AutoEncoder,0,0.301401
+AutoEncoder,0,0.418891
+AutoEncoder,1,0.814899
+AutoEncoder,0,0.244078
+AutoEncoder,0,0.376666
+AutoEncoder,0,0.512809
+AutoEncoder,0,0.335578
+AutoEncoder,0,0.33987
+AutoEncoder,0,0.140912
+AutoEncoder,0,0.641809
+AutoEncoder,0,0.478496
+AutoEncoder,0,0.40799
+AutoEncoder,0,0.244901
+AutoEncoder,0,0.642124
+AutoEncoder,0,0.510692
+AutoEncoder,0,0.453197
+AutoEncoder,0,0.183964
+AutoEncoder,0,0.734691
+AutoEncoder,0,0.49128
+AutoEncoder,0,0.221169
+AutoEncoder,0,0.148329
+AutoEncoder,0,0.071114
+AutoEncoder,0,0.284023
+AutoEncoder,0,0.217405
+AutoEncoder,0,0.61292
+AutoEncoder,0,0.611823
+AutoEncoder,0,0.449863
+AutoEncoder,1,0.718229
+AutoEncoder,0,0.686412
+AutoEncoder,0,0.297554
+AutoEncoder,0,0.643206
+AutoEncoder,0,0.382607
+AutoEncoder,0,0.36216
+AutoEncoder,0,0.160926
+AutoEncoder,0,0.492453
+AutoEncoder,0,0.542165
+AutoEncoder,0,0.693034
+AutoEncoder,0,0.247729
+AutoEncoder,0,0.281455
+AutoEncoder,0,0.529397
+AutoEncoder,0,0.361616
+AutoEncoder,0,0.644871
+AutoEncoder,0,0.234057
+AutoEncoder,0,0.27764
+AutoEncoder,0,0.411343
+AutoEncoder,0,0.55551
+AutoEncoder,0,0.547258
+AutoEncoder,0,0.246465
+AutoEncoder,0,0.319106
+AutoEncoder,0,0.38284
+AutoEncoder,0,0.718184
+AutoEncoder,1,0.969
+AutoEncoder,0,0.647363
+AutoEncoder,0,0.299804
+AutoEncoder,0,0.511393
+AutoEncoder,0,0.380994
+AutoEncoder,0,0.591263
+AutoEncoder,0,0.453624
+AutoEncoder,0,0.491125
+AutoEncoder,0,0.252047
+AutoEncoder,0,0.335929
+AutoEncoder,0,0.526532
+AutoEncoder,0,0.393677
+AutoEncoder,1,0.791859
+AutoEncoder,0,0.53348
+AutoEncoder,0,0.138121
+AutoEncoder,0,0.396003
+AutoEncoder,0,0.337683
+AutoEncoder,0,0.639637
+AutoEncoder,0,0.659079
+AutoEncoder,0,0.498927
+AutoEncoder,0,0.396802
+AutoEncoder,0,0.3285
+AutoEncoder,0,0.629126
+AutoEncoder,0,0.601257
+AutoEncoder,1,0.666887
+AutoEncoder,0,0.393137
+AutoEncoder,0,0.452147
+AutoEncoder,0,0.738421
+AutoEncoder,0,0.575687
+AutoEncoder,1,0.465918
+AutoEncoder,0,0.570702
+AutoEncoder,0,0.624784
+AutoEncoder,0,0.561947
+AutoEncoder,0,0.718145
+AutoEncoder,0,0.548917
+AutoEncoder,0,0.665842
+AutoEncoder,0,0.854007
+AutoEncoder,0,0.125333
+AutoEncoder,0,0.201334
+AutoEncoder,0,0.568686
+AutoEncoder,0,0.403141
+AutoEncoder,0,0.639501
+AutoEncoder,0,0.609113
+AutoEncoder,1,0.822479
+AutoEncoder,1,0.835526
+AutoEncoder,0,0.690063
+AutoEncoder,0,0.448075
+AutoEncoder,0,0.210637
+AutoEncoder,0,0.412818
+AutoEncoder,0,0.424598
+AutoEncoder,0,0.492226
+AutoEncoder,0,0.654139
+AutoEncoder,0,0.546714
+AutoEncoder,0,0.603701
+AutoEncoder,0,0.582103
+AutoEncoder,0,0.197802
+AutoEncoder,0,0.654215
+AutoEncoder,0,0.109083
+AutoEncoder,0,0.824208
+AutoEncoder,0,0.6059
+AutoEncoder,0,0.321141
+AutoEncoder,0,0.761377
+AutoEncoder,0,0.27902
+AutoEncoder,0,0.849886
+AutoEncoder,0,0.309216
+AutoEncoder,0,0.139599
+AutoEncoder,0,0.446784
+AutoEncoder,0,0.510875
+AutoEncoder,0,0.2872
+AutoEncoder,0,0.590677
+AutoEncoder,0,0.620647
+AutoEncoder,0,0.532406
+AutoEncoder,0,0.481352
+AutoEncoder,0,0.658666
+AutoEncoder,0,0.140364
+AutoEncoder,0,0.45512
+AutoEncoder,0,0.35191
+AutoEncoder,0,0.547386
+AutoEncoder,0,0.193983
+AutoEncoder,0,0.24304
+AutoEncoder,0,0.338282
+AutoEncoder,0,0.891714
+AutoEncoder,0,0.889866
+AutoEncoder,0,0.682517
+AutoEncoder,0,0.48228
+AutoEncoder,0,0.247741
+AutoEncoder,0,0.534027
+AutoEncoder,0,0.727554
+AutoEncoder,0,0.265937
+AutoEncoder,0,0.691176
+AutoEncoder,0,0.773702
+AutoEncoder,0,0.569427
+AutoEncoder,0,0.226373
+AutoEncoder,0,0.538591
+AutoEncoder,0,0.29946
+AutoEncoder,0,0.589757
+AutoEncoder,0,0.337577
+AutoEncoder,0,0.619328
+AutoEncoder,0,0.667199
+AutoEncoder,0,0.231238
+AutoEncoder,0,0.655783
+AutoEncoder,0,0.624242
+AutoEncoder,0,0.318844
+AutoEncoder,0,0.358694
+AutoEncoder,0,0.558437
+AutoEncoder,0,0.357573
+AutoEncoder,1,0.976557
+AutoEncoder,0,0.475054
+AutoEncoder,0,0.337387
+AutoEncoder,0,0.141765
+AutoEncoder,0,0.390627
+AutoEncoder,0,0.54301
+AutoEncoder,0,0.18363
+AutoEncoder,0,0.525306
+AutoEncoder,0,0.397272
+AutoEncoder,0,0.36175
+AutoEncoder,0,0.34251
+AutoEncoder,0,0.269085
+AutoEncoder,0,0.80762
+AutoEncoder,1,0.888875
+AutoEncoder,0,0.637132
+AutoEncoder,0,0.41244
+AutoEncoder,0,0.344957
+AutoEncoder,1,0.882376
+AutoEncoder,0,0.546722
+AutoEncoder,0,0.349889
+AutoEncoder,0,0.211846
+AutoEncoder,0,0.421531
+AutoEncoder,0,0.256642
+AutoEncoder,0,0.410177
+AutoEncoder,0,0.593952
+AutoEncoder,0,0.166785
+AutoEncoder,0,0.329554
+AutoEncoder,1,0.694139
+AutoEncoder,0,0.625273
+AutoEncoder,0,0.233216
+AutoEncoder,0,0.260693
+AutoEncoder,0,0.389206
+AutoEncoder,0,0.768351
+AutoEncoder,0,0.143219
+AutoEncoder,0,0.531962
+AutoEncoder,0,0.178523
+AutoEncoder,0,0.712414
+AutoEncoder,0,0.182785
+AutoEncoder,0,0.297267
+AutoEncoder,0,0.36039
+AutoEncoder,0,0.667189
+AutoEncoder,0,0.611619
+AutoEncoder,0,0.539445
+AutoEncoder,0,0.1468
+AutoEncoder,0,0.324086
+AutoEncoder,0,0.402961
+AutoEncoder,0,0.440591
+AutoEncoder,0,0.476065
+AutoEncoder,0,0.121607
+AutoEncoder,0,0.698963
+AutoEncoder,0,0.399154
+AutoEncoder,0,0.84216
+AutoEncoder,0,0.217354
+AutoEncoder,0,0.317332
+AutoEncoder,0,0.495012
+AutoEncoder,0,0.454424
+AutoEncoder,0,0.48906
+AutoEncoder,0,0.521479
+AutoEncoder,0,0.312472
+AutoEncoder,0,0.162707
+AutoEncoder,0,0.659601
+AutoEncoder,0,0.26608
+AutoEncoder,0,0.787175
+AutoEncoder,1,0.955399
+AutoEncoder,0,0.69534
+AutoEncoder,0,0.278489
+AutoEncoder,1,0.837792
+AutoEncoder,0,0.596963
+AutoEncoder,0,0.399496
+AutoEncoder,0,0.511305
+AutoEncoder,0,0.149476
+AutoEncoder,0,0.409437
+AutoEncoder,0,0.546501
+AutoEncoder,0,0.418364
+AutoEncoder,0,0.476798
+AutoEncoder,0,0.703121
+AutoEncoder,0,0.477344
+AutoEncoder,0,0.448792
+AutoEncoder,0,0.291088
+AutoEncoder,0,0.81752
+AutoEncoder,0,0.579576
+AutoEncoder,0,0.416071
+AutoEncoder,0,0.41098
+AutoEncoder,0,0.35363
+AutoEncoder,0,0.456887
+AutoEncoder,0,0.36767
+AutoEncoder,0,0.41755
+AutoEncoder,0,0.659366
+AutoEncoder,0,0.674312
+AutoEncoder,1,0.911017
+AutoEncoder,0,0.685311
+AutoEncoder,0,0.722997
+AutoEncoder,0,0.427489
+AutoEncoder,0,0.557307
+AutoEncoder,0,0.224139
+AutoEncoder,1,0.917811
+AutoEncoder,0,0.25299
+AutoEncoder,0,0.687703
+AutoEncoder,0,0.381773
+AutoEncoder,0,0.217536
+AutoEncoder,0,0.149169
+AutoEncoder,1,0.904728
+AutoEncoder,0,0.505652
+AutoEncoder,0,0.460293
+AutoEncoder,0,0.514901
+AutoEncoder,0,0.445511
+AutoEncoder,0,0.788275
+AutoEncoder,1,0.739916
+AutoEncoder,0,0.508983
+AutoEncoder,1,0.804471
+AutoEncoder,0,0.40403
+AutoEncoder,0,0.596928
+AutoEncoder,0,0.165999
+AutoEncoder,0,0.277012
+AutoEncoder,1,0.920896
+AutoEncoder,0,0.572505
+AutoEncoder,0,0.54094
+AutoEncoder,0,0.242853
+AutoEncoder,0,0.495541
+AutoEncoder,0,0.379532
+AutoEncoder,0,0.074979
+AutoEncoder,0,0.405418
+AutoEncoder,0,0.422344
+AutoEncoder,0,0.13191
+AutoEncoder,0,0.187365
+AutoEncoder,1,0.926082
+AutoEncoder,0,0.557243
+AutoEncoder,0,0.60996
+AutoEncoder,0,0.452296
+AutoEncoder,0,0.713662
+AutoEncoder,0,0.598274
+AutoEncoder,0,0.275393
+AutoEncoder,0,0.493372
+AutoEncoder,0,0.294468
+AutoEncoder,0,0.549453
+AutoEncoder,0,0.238988
+AutoEncoder,1,0.878715
+AutoEncoder,0,0.425951
+AutoEncoder,0,0.290277
+AutoEncoder,0,0.52412
+AutoEncoder,0,0.600502
+AutoEncoder,0,0.51439
+AutoEncoder,0,0.246485
+AutoEncoder,0,0.325073
+AutoEncoder,0,0.265824
+AutoEncoder,0,0.186631
+AutoEncoder,0,0.502953
+AutoEncoder,0,0.669396
+AutoEncoder,0,0.206671
+AutoEncoder,0,0.432488
+AutoEncoder,0,0.416262
+AutoEncoder,0,0.398226
+AutoEncoder,0,0.571803
+AutoEncoder,0,0.173909
+AutoEncoder,0,0.122518
+AutoEncoder,0,0.586809
+AutoEncoder,1,0.636425
+AutoEncoder,1,0.927005
+AutoEncoder,0,0.842549
+AutoEncoder,0,0.782368
+AutoEncoder,0,0.713794
+AutoEncoder,1,0.875386
+AutoEncoder,0,0.506135
+AutoEncoder,0,0.175199
+AutoEncoder,0,0.398504
+AutoEncoder,1,0.870047
+AutoEncoder,0,0.429707
+AutoEncoder,1,0.939298
+AutoEncoder,0,0.118027
+AutoEncoder,0,0.68399
+AutoEncoder,0,0.485342
+AutoEncoder,0,0.350645
+AutoEncoder,0,0.428568
+AutoEncoder,0,0.19901
+AutoEncoder,0,0.383552
+AutoEncoder,0,0.390699
+AutoEncoder,0,0.425947
+AutoEncoder,0,0.783596
+AutoEncoder,0,0.493897
+AutoEncoder,0,0.534146
+AutoEncoder,0,0.073678
+AutoEncoder,0,0.621075
+AutoEncoder,0,0.263399
+AutoEncoder,0,0.360542
+AutoEncoder,0,0.718742
+AutoEncoder,1,0.872317
+AutoEncoder,0,0.312154
+AutoEncoder,0,0.505841
+AutoEncoder,0,0.336724
+AutoEncoder,0,0.187666
+AutoEncoder,0,0.706998
+AutoEncoder,0,0.513027
+AutoEncoder,0,0.499553
+AutoEncoder,0,0.195247
+AutoEncoder,0,0.667829
+AutoEncoder,0,0.619777
+AutoEncoder,0,0.386851
+AutoEncoder,0,0.345077
+AutoEncoder,0,0.538244
+AutoEncoder,0,0.567557
+AutoEncoder,1,0.719509
+AutoEncoder,0,0.575284
+AutoEncoder,0,0.46385
+AutoEncoder,0,0.441416
+AutoEncoder,0,0.47822
+AutoEncoder,0,0.516181
+AutoEncoder,0,0.554556
+AutoEncoder,0,0.435121
+AutoEncoder,0,0.80944
+AutoEncoder,0,0.379025
+AutoEncoder,0,0.758724
+AutoEncoder,0,0.333038
+AutoEncoder,0,0.471306
+AutoEncoder,0,0.633366
+AutoEncoder,0,0.684195
+AutoEncoder,0,0.36011
+AutoEncoder,0,0.350521
+AutoEncoder,0,0.455155
+AutoEncoder,0,0.282181
+AutoEncoder,0,0.617166
+AutoEncoder,0,0.450082
+AutoEncoder,0,0.8061
+AutoEncoder,0,0.689821
+AutoEncoder,0,0.393502
+AutoEncoder,0,0.508223
+AutoEncoder,1,0.878749
+AutoEncoder,0,0.35406
+AutoEncoder,0,0.383109
+AutoEncoder,0,0.197419
+AutoEncoder,0,0.444278
+AutoEncoder,0,0.371717
+AutoEncoder,0,0.259214
+AutoEncoder,0,0.53444
+AutoEncoder,1,0.694973
+AutoEncoder,0,0.217249
+AutoEncoder,0,0.16887
+AutoEncoder,1,0.770759
+AutoEncoder,0,0.688611
+AutoEncoder,0,0.742978
+AutoEncoder,0,0.540205
+AutoEncoder,0,0.227129
+AutoEncoder,0,0.857073
+AutoEncoder,0,0.608447
+AutoEncoder,0,0.328691
+AutoEncoder,0,0.321349
+AutoEncoder,0,0.784635
+AutoEncoder,0,0.157698
+AutoEncoder,0,0.641038
+AutoEncoder,0,0.250294
+AutoEncoder,0,0.225876
+AutoEncoder,0,0.270817
+AutoEncoder,0,0.524438
+AutoEncoder,0,0.602462
+AutoEncoder,0,0.294568
+AutoEncoder,0,0.636179
+AutoEncoder,0,0.255509
+AutoEncoder,0,0.289899
+AutoEncoder,0,0.597575
+AutoEncoder,0,0.506051
+AutoEncoder,0,0.248783
+AutoEncoder,0,0.306208
+AutoEncoder,0,0.295182
+AutoEncoder,0,0.724977
+AutoEncoder,0,0.655762
+AutoEncoder,0,0.505413
+AutoEncoder,0,0.500184
+AutoEncoder,0,0.536969
+AutoEncoder,0,0.585
+AutoEncoder,0,0.218029
+AutoEncoder,0,0.155064
+AutoEncoder,0,0.549851
+AutoEncoder,0,0.478194
+AutoEncoder,0,0.278543
+AutoEncoder,0,0.523343
+AutoEncoder,0,0.680626
+AutoEncoder,0,0.563094
+AutoEncoder,0,0.166026
+AutoEncoder,0,0.365659
+AutoEncoder,0,0.27694
+AutoEncoder,0,0.218835
+AutoEncoder,0,0.431063
+AutoEncoder,0,0.423517
+AutoEncoder,0,0.413684
+AutoEncoder,0,0.369353
+AutoEncoder,0,0.251179
+AutoEncoder,0,0.449416
+AutoEncoder,0,0.456305
+AutoEncoder,0,0.657551
+AutoEncoder,0,0.604229
+AutoEncoder,0,0.580851
+AutoEncoder,0,0.210261
+AutoEncoder,0,0.402216
+AutoEncoder,1,0.902806
+AutoEncoder,1,0.719677
+AutoEncoder,0,0.790065
+AutoEncoder,0,0.415615
+AutoEncoder,0,0.521594
+AutoEncoder,0,0.266746
+AutoEncoder,0,0.164897
+AutoEncoder,0,0.079351
+AutoEncoder,0,0.331511
+AutoEncoder,1,0.931018
+AutoEncoder,0,0.434927
+AutoEncoder,0,0.32772
+AutoEncoder,0,0.361522
+AutoEncoder,0,0.411797
+AutoEncoder,0,0.470515
+AutoEncoder,0,0.322489
+AutoEncoder,0,0.277463
+AutoEncoder,0,0.602277
+AutoEncoder,0,0.690761
+AutoEncoder,1,0.718031
+AutoEncoder,0,0.212973
+AutoEncoder,0,0.346807
+AutoEncoder,0,0.287971
+AutoEncoder,0,0.180694
+AutoEncoder,0,0.455283
+AutoEncoder,0,0.724411
+AutoEncoder,0,0.667323
+AutoEncoder,0,0.593891
+AutoEncoder,0,0.772424
+AutoEncoder,0,0.48732
+AutoEncoder,0,0.428282
+AutoEncoder,0,0.548383
+AutoEncoder,0,0.444176
+AutoEncoder,0,0.16536
+AutoEncoder,1,0.634654
+AutoEncoder,0,0.292044
+AutoEncoder,0,0.516431
+AutoEncoder,0,0.454032
+AutoEncoder,0,0.362355
+AutoEncoder,0,0.848114
+AutoEncoder,0,0.253195
+AutoEncoder,0,0.593321
+AutoEncoder,0,0.622991
+AutoEncoder,0,0.745056
+AutoEncoder,0,0.54946
+AutoEncoder,0,0.295099
+AutoEncoder,0,0.289987
+AutoEncoder,0,0.647616
+AutoEncoder,0,0.775918
+AutoEncoder,0,0.266025
+AutoEncoder,0,0.176167
+AutoEncoder,0,0.615446
+AutoEncoder,0,0.738078
+AutoEncoder,0,0.17956
+AutoEncoder,0,0.648161
+AutoEncoder,0,0.767545
+AutoEncoder,0,0.419971
+AutoEncoder,0,0.338381
+AutoEncoder,0,0.395993
+AutoEncoder,0,0.25302
+AutoEncoder,0,0.435551
+AutoEncoder,0,0.787181
+AutoEncoder,0,0.692158
+AutoEncoder,0,0.423335
+AutoEncoder,0,0.339385
+AutoEncoder,0,0.235693
+AutoEncoder,0,0.511486
+AutoEncoder,1,0.614326
+AutoEncoder,0,0.224613
+AutoEncoder,0,0.663044
+AutoEncoder,0,0.652791
+AutoEncoder,0,0.433598
+AutoEncoder,1,0.860512
+AutoEncoder,0,0.493601
+AutoEncoder,1,0.810008
+AutoEncoder,1,0.894239
+AutoEncoder,0,0.725217
+AutoEncoder,0,0.452061
+AutoEncoder,0,0.322658
+AutoEncoder,0,0.391776
+AutoEncoder,0,0.252058
+AutoEncoder,1,0.86197
+AutoEncoder,0,0.484835
+AutoEncoder,0,0.386491
+AutoEncoder,0,0.56486
+AutoEncoder,0,0.470053
+AutoEncoder,0,0.276732
+AutoEncoder,0,0.445449
+AutoEncoder,0,0.700455
+AutoEncoder,0,0.755625
+AutoEncoder,0,0.458592
+AutoEncoder,0,0.353622
+AutoEncoder,0,0.526204
+AutoEncoder,1,0.888055
+AutoEncoder,0,0.3654
+AutoEncoder,0,0.726797
+AutoEncoder,0,0.293501
+AutoEncoder,0,0.538693
+AutoEncoder,0,0.472096
+AutoEncoder,0,0.458138
+AutoEncoder,1,0.931231
+AutoEncoder,0,0.468819
+AutoEncoder,0,0.335095
+AutoEncoder,0,0.294939
+AutoEncoder,0,0.479583
+AutoEncoder,0,0.440762
+AutoEncoder,0,0.595535
+AutoEncoder,0,0.58704
+AutoEncoder,0,0.587604
+AutoEncoder,0,0.742129
+AutoEncoder,0,0.194977
+AutoEncoder,0,0.631959
+AutoEncoder,0,0.658952
+AutoEncoder,0,0.520225
+AutoEncoder,0,0.81444
+AutoEncoder,0,0.645622
+AutoEncoder,0,0.477904
+AutoEncoder,0,0.426118
+AutoEncoder,0,0.044388
+AutoEncoder,1,0.957324
+AutoEncoder,0,0.476052
+AutoEncoder,0,0.703093
+AutoEncoder,0,0.27669
+AutoEncoder,1,0.843115
+AutoEncoder,0,0.254957
+AutoEncoder,0,0.412605
+AutoEncoder,0,0.223144
+AutoEncoder,0,0.533221
+AutoEncoder,0,0.729025
+AutoEncoder,0,0.786546
+AutoEncoder,0,0.442758
+AutoEncoder,0,0.214029
+AutoEncoder,0,0.529468
+AutoEncoder,0,0.809241
+AutoEncoder,0,0.359455
+AutoEncoder,0,0.320948
+AutoEncoder,0,0.129282
+AutoEncoder,0,0.685843
+AutoEncoder,0,0.327241
+AutoEncoder,0,0.391829
+AutoEncoder,1,0.81612
+AutoEncoder,0,0.614581
+AutoEncoder,0,0.532092
+AutoEncoder,0,0.293543
+AutoEncoder,0,0.759413
+AutoEncoder,0,0.37493
+AutoEncoder,0,0.291108
+AutoEncoder,0,0.597034
+AutoEncoder,0,0.632925
+AutoEncoder,0,0.22503
+AutoEncoder,0,0.553978
+AutoEncoder,0,0.109672
+AutoEncoder,0,0.665143
+AutoEncoder,0,0.611567
+AutoEncoder,0,0.570522
+AutoEncoder,0,0.73242
+AutoEncoder,0,0.182666
+AutoEncoder,0,0.530195
+AutoEncoder,0,0.578013
+AutoEncoder,1,0.860785
+AutoEncoder,0,0.689284
+AutoEncoder,0,0.188057
+AutoEncoder,0,0.428642
+AutoEncoder,0,0.304072
+AutoEncoder,0,0.373634
+AutoEncoder,0,0.562914
+AutoEncoder,0,0.796453
+AutoEncoder,0,0.650262
+AutoEncoder,0,0.521819
+AutoEncoder,0,0.600126
+AutoEncoder,0,0.09848
+AutoEncoder,1,0.737603
+AutoEncoder,0,0.051268
+AutoEncoder,0,0.277318
+AutoEncoder,0,0.220075
+AutoEncoder,0,0.08828
+AutoEncoder,0,0.232382
+AutoEncoder,0,0.121164
+AutoEncoder,0,0.302876
+AutoEncoder,0,0.253788
+AutoEncoder,0,0.417458
+AutoEncoder,0,0.360813
+AutoEncoder,0,0.15151
+AutoEncoder,0,0.15801
+AutoEncoder,0,0.469229
+AutoEncoder,0,0.721365
+AutoEncoder,0,0.440282
+AutoEncoder,0,0.536225
+AutoEncoder,0,0.604917
+AutoEncoder,1,0.77522
+AutoEncoder,0,0.520731
+AutoEncoder,0,0.607842
+AutoEncoder,0,0.203217
+AutoEncoder,0,0.416858
+AutoEncoder,0,0.282803
+AutoEncoder,1,0.790918
+AutoEncoder,0,0.528826
+AutoEncoder,0,0.421572
+AutoEncoder,0,0.603167
+AutoEncoder,0,0.223621
+AutoEncoder,0,0.58946
+AutoEncoder,0,0.464044
+AutoEncoder,0,0.399165
+AutoEncoder,0,0.685552
+AutoEncoder,0,0.543788
+AutoEncoder,0,0.510888
+AutoEncoder,0,0.465045
+AutoEncoder,1,0.900101
+AutoEncoder,0,0.666678
+AutoEncoder,0,0.323085
+AutoEncoder,0,0.40942
+AutoEncoder,0,0.61707
+AutoEncoder,0,0.329885
+AutoEncoder,0,0.124785
+AutoEncoder,0,0.455435
+AutoEncoder,0,0.326891
+AutoEncoder,0,0.751931
+AutoEncoder,0,0.473247
+AutoEncoder,0,0.609675
+AutoEncoder,0,0.612021
+AutoEncoder,0,0.204178
+AutoEncoder,1,0.927688
+AutoEncoder,0,0.741751
+AutoEncoder,0,0.536035
+AutoEncoder,0,0.488141
+AutoEncoder,0,0.603259
+AutoEncoder,1,0.896067
+AutoEncoder,0,0.366684
+AutoEncoder,0,0.237522
+AutoEncoder,0,0.763755
+AutoEncoder,0,0.464003
+AutoEncoder,0,0.723502
+AutoEncoder,0,0.740206
+AutoEncoder,0,0.349817
+AutoEncoder,0,0.48786
+AutoEncoder,0,0.326438
+AutoEncoder,0,0.791475
+AutoEncoder,0,0.302188
+AutoEncoder,0,0.547806
+AutoEncoder,0,0.347686
+AutoEncoder,0,0.49752
+AutoEncoder,0,0.118552
+AutoEncoder,0,0.716296
+AutoEncoder,0,0.617622
+AutoEncoder,0,0.441428
+AutoEncoder,0,0.349968
+AutoEncoder,0,0.412168
+AutoEncoder,0,0.506317
+AutoEncoder,0,0.585353
+AutoEncoder,0,0.439388
+AutoEncoder,0,0.73453
+AutoEncoder,0,0.355456
+AutoEncoder,0,0.772013
+AutoEncoder,0,0.540042
+AutoEncoder,0,0.397866
+AutoEncoder,0,0.287288
+AutoEncoder,0,0.590618
+AutoEncoder,0,0.341312
+AutoEncoder,0,0.467012
+AutoEncoder,0,0.546667
+AutoEncoder,0,0.173339
+AutoEncoder,0,0.203141
+AutoEncoder,0,0.609177
+AutoEncoder,1,0.754953
+AutoEncoder,0,0.733045
+AutoEncoder,0,0.665067
+AutoEncoder,0,0.58049
+AutoEncoder,0,0.634282
+AutoEncoder,0,0.587156
+AutoEncoder,0,0.554918
+AutoEncoder,0,0.252418
+AutoEncoder,0,0.894794
+AutoEncoder,0,0.359106
+AutoEncoder,0,0.279921
+AutoEncoder,0,0.666512
+AutoEncoder,0,0.573126
+DeepSVDD,1,0.793513
+DeepSVDD,0,0.820799
+DeepSVDD,0,0.399257
+DeepSVDD,0,0.52415
+DeepSVDD,0,0.536761
+DeepSVDD,0,0.100774
+DeepSVDD,0,0.577338
+DeepSVDD,0,0.705559
+DeepSVDD,0,0.401083
+DeepSVDD,0,0.711806
+DeepSVDD,0,0.728941
+DeepSVDD,1,0.787682
+DeepSVDD,0,0.405598
+DeepSVDD,0,0.56395
+DeepSVDD,0,0.227673
+DeepSVDD,1,0.673604
+DeepSVDD,0,0.272228
+DeepSVDD,0,0.489372
+DeepSVDD,0,0.753043
+DeepSVDD,0,0.74014
+DeepSVDD,0,0.497204
+DeepSVDD,0,0.51595
+DeepSVDD,0,0.42803
+DeepSVDD,0,0.235409
+DeepSVDD,1,0.887058
+DeepSVDD,0,0.506797
+DeepSVDD,0,0.164315
+DeepSVDD,1,0.871842
+DeepSVDD,0,0.409387
+DeepSVDD,0,0.556765
+DeepSVDD,0,0.719314
+DeepSVDD,0,0.909866
+DeepSVDD,0,0.511237
+DeepSVDD,1,0.546989
+DeepSVDD,0,0.589431
+DeepSVDD,0,0.796542
+DeepSVDD,0,0.561095
+DeepSVDD,0,0.779823
+DeepSVDD,0,0.564576
+DeepSVDD,0,0.550497
+DeepSVDD,1,0.695229
+DeepSVDD,0,0.487926
+DeepSVDD,0,0.248133
+DeepSVDD,0,0.652731
+DeepSVDD,0,0.705043
+DeepSVDD,0,0.366517
+DeepSVDD,0,0.646715
+DeepSVDD,1,0.723343
+DeepSVDD,0,0.573035
+DeepSVDD,0,0.191988
+DeepSVDD,0,0.431593
+DeepSVDD,0,0.243112
+DeepSVDD,0,0.534725
+DeepSVDD,0,0.38663
+DeepSVDD,0,0.611316
+DeepSVDD,0,0.320119
+DeepSVDD,0,0.22892
+DeepSVDD,0,0.178838
+DeepSVDD,0,0.673268
+DeepSVDD,0,0.296506
+DeepSVDD,0,0.469871
+DeepSVDD,1,0.911156
+DeepSVDD,0,0.692285
+DeepSVDD,1,0.789932
+DeepSVDD,0,0.536891
+DeepSVDD,0,0.121896
+DeepSVDD,0,0.769316
+DeepSVDD,0,0.480278
+DeepSVDD,1,0.646755
+DeepSVDD,0,0.371802
+DeepSVDD,0,0.644719
+DeepSVDD,0,0.382741
+DeepSVDD,0,0.227293
+DeepSVDD,0,0.678847
+DeepSVDD,0,0.487407
+DeepSVDD,0,0.243883
+DeepSVDD,0,0.605579
+DeepSVDD,0,0.254289
+DeepSVDD,0,0.492682
+DeepSVDD,0,0.493937
+DeepSVDD,1,0.827654
+DeepSVDD,0,0.139162
+DeepSVDD,0,0.532079
+DeepSVDD,0,0.693192
+DeepSVDD,0,0.653414
+DeepSVDD,1,0.874123
+DeepSVDD,0,0.376301
+DeepSVDD,1,0.666697
+DeepSVDD,0,0.656252
+DeepSVDD,0,0.2817
+DeepSVDD,0,0.44558
+DeepSVDD,0,0.671821
+DeepSVDD,0,0.60101
+DeepSVDD,0,0.50293
+DeepSVDD,0,0.431005
+DeepSVDD,0,0.39359
+DeepSVDD,0,0.445379
+DeepSVDD,0,0.161667
+DeepSVDD,0,0.093971
+DeepSVDD,0,0.791528
+DeepSVDD,0,0.770042
+DeepSVDD,0,0.763105
+DeepSVDD,0,0.291869
+DeepSVDD,1,0.727656
+DeepSVDD,0,0.667788
+DeepSVDD,0,0.206429
+DeepSVDD,0,0.356148
+DeepSVDD,0,0.365706
+DeepSVDD,0,0.342333
+DeepSVDD,0,0.645361
+DeepSVDD,0,0.288474
+DeepSVDD,0,0.461688
+DeepSVDD,0,0.467574
+DeepSVDD,0,0.399114
+DeepSVDD,0,0.347716
+DeepSVDD,0,0.749562
+DeepSVDD,0,0.380277
+DeepSVDD,0,0.854559
+DeepSVDD,1,0.746626
+DeepSVDD,0,0.497454
+DeepSVDD,0,0.680254
+DeepSVDD,0,0.572248
+DeepSVDD,0,0.365278
+DeepSVDD,0,0.267927
+DeepSVDD,0,0.481862
+DeepSVDD,0,0.5945
+DeepSVDD,0,0.471674
+DeepSVDD,0,0.26718
+DeepSVDD,0,0.666883
+DeepSVDD,0,0.774069
+DeepSVDD,0,0.573068
+DeepSVDD,0,0.625184
+DeepSVDD,0,0.811345
+DeepSVDD,0,0.196896
+DeepSVDD,0,0.081826
+DeepSVDD,0,0.261319
+DeepSVDD,0,0.869511
+DeepSVDD,0,0.168728
+DeepSVDD,0,0.517715
+DeepSVDD,0,0.402601
+DeepSVDD,0,0.799925
+DeepSVDD,0,0.179695
+DeepSVDD,0,0.319025
+DeepSVDD,1,0.674492
+DeepSVDD,0,0.362718
+DeepSVDD,0,0.288126
+DeepSVDD,0,0.646213
+DeepSVDD,0,0.054086
+DeepSVDD,0,0.269653
+DeepSVDD,0,0.328181
+DeepSVDD,1,0.683144
+DeepSVDD,0,0.318665
+DeepSVDD,0,0.101351
+DeepSVDD,0,0.293184
+DeepSVDD,0,0.492576
+DeepSVDD,0,0.312709
+DeepSVDD,0,0.754448
+DeepSVDD,0,0.582162
+DeepSVDD,0,0.290568
+DeepSVDD,0,0.433934
+DeepSVDD,0,0.438452
+DeepSVDD,0,0.545729
+DeepSVDD,0,0.19281
+DeepSVDD,1,0.431728
+DeepSVDD,0,0.374158
+DeepSVDD,0,0.514669
+DeepSVDD,0,0.414875
+DeepSVDD,0,0.636738
+DeepSVDD,0,0.615453
+DeepSVDD,0,0.387575
+DeepSVDD,0,0.299537
+DeepSVDD,0,0.502738
+DeepSVDD,0,0.472689
+DeepSVDD,0,0.79496
+DeepSVDD,0,0.341292
+DeepSVDD,0,0.675846
+DeepSVDD,0,0.848851
+DeepSVDD,0,0.235164
+DeepSVDD,0,0.291082
+DeepSVDD,0,0.143117
+DeepSVDD,0,0.778829
+DeepSVDD,0,0.186286
+DeepSVDD,0,0.070537
+DeepSVDD,0,0.15641
+DeepSVDD,0,0.329512
+DeepSVDD,0,0.128824
+DeepSVDD,1,0.491197
+DeepSVDD,0,0.294976
+DeepSVDD,0,0.71939
+DeepSVDD,0,0.526919
+DeepSVDD,0,0.289445
+DeepSVDD,1,0.603729
+DeepSVDD,0,0.135384
+DeepSVDD,1,0.746153
+DeepSVDD,0,0.155921
+DeepSVDD,0,0.754814
+DeepSVDD,0,0.595401
+DeepSVDD,1,0.830578
+DeepSVDD,0,0.518278
+DeepSVDD,0,0.177912
+DeepSVDD,0,0.592109
+DeepSVDD,0,0.276309
+DeepSVDD,0,0.864752
+DeepSVDD,0,0.39298
+DeepSVDD,0,0.093414
+DeepSVDD,0,0.242969
+DeepSVDD,0,0.466868
+DeepSVDD,0,0.545323
+DeepSVDD,0,0.451077
+DeepSVDD,0,0.49085
+DeepSVDD,0,0.372444
+DeepSVDD,0,0.314185
+DeepSVDD,1,0.492271
+DeepSVDD,0,0.345139
+DeepSVDD,0,0.551999
+DeepSVDD,0,0.687851
+DeepSVDD,0,0.768935
+DeepSVDD,0,0.171545
+DeepSVDD,0,0.286417
+DeepSVDD,1,0.665314
+DeepSVDD,0,0.463512
+DeepSVDD,1,0.840472
+DeepSVDD,0,0.274531
+DeepSVDD,0,0.107587
+DeepSVDD,0,0.640336
+DeepSVDD,0,0.380029
+DeepSVDD,0,0.683605
+DeepSVDD,0,0.11794
+DeepSVDD,0,0.432831
+DeepSVDD,0,0.29423
+DeepSVDD,0,0.287488
+DeepSVDD,1,0.919471
+DeepSVDD,0,0.24445
+DeepSVDD,1,0.641194
+DeepSVDD,0,0.239537
+DeepSVDD,1,0.858485
+DeepSVDD,1,0.762646
+DeepSVDD,0,0.182475
+DeepSVDD,0,0.671558
+DeepSVDD,0,0.708564
+DeepSVDD,0,0.733386
+DeepSVDD,0,0.111615
+DeepSVDD,0,0.488727
+DeepSVDD,0,0.589075
+DeepSVDD,0,0.277097
+DeepSVDD,0,0.739687
+DeepSVDD,0,0.605843
+DeepSVDD,0,0.333502
+DeepSVDD,0,0.521249
+DeepSVDD,0,0.358335
+DeepSVDD,0,0.394486
+DeepSVDD,0,0.566211
+DeepSVDD,0,0.365152
+DeepSVDD,0,0.551684
+DeepSVDD,0,0.699339
+DeepSVDD,0,0.416837
+DeepSVDD,1,0.80402
+DeepSVDD,0,0.414774
+DeepSVDD,0,0.4598
+DeepSVDD,0,0.309534
+DeepSVDD,0,0.414502
+DeepSVDD,0,0.144069
+DeepSVDD,0,0.615717
+DeepSVDD,0,0.214373
+DeepSVDD,0,0.637869
+DeepSVDD,0,0.102612
+DeepSVDD,0,0.864891
+DeepSVDD,0,0.786585
+DeepSVDD,0,0.791808
+DeepSVDD,0,0.532115
+DeepSVDD,0,0.521954
+DeepSVDD,0,0.481198
+DeepSVDD,0,0.193404
+DeepSVDD,0,0.232138
+DeepSVDD,0,0.294052
+DeepSVDD,0,0.299289
+DeepSVDD,0,0.609449
+DeepSVDD,0,0.449834
+DeepSVDD,0,0.743951
+DeepSVDD,0,0.3376
+DeepSVDD,0,0.476964
+DeepSVDD,0,0.473715
+DeepSVDD,0,0.536233
+DeepSVDD,0,0.641338
+DeepSVDD,0,0.522737
+DeepSVDD,0,0.436751
+DeepSVDD,0,0.893111
+DeepSVDD,0,0.250886
+DeepSVDD,0,0.270137
+DeepSVDD,0,0.212113
+DeepSVDD,0,0.407227
+DeepSVDD,0,0.330591
+DeepSVDD,0,0.301082
+DeepSVDD,0,0.415132
+DeepSVDD,0,0.528765
+DeepSVDD,0,0.291737
+DeepSVDD,0,0.309384
+DeepSVDD,0,0.683208
+DeepSVDD,0,0.467464
+DeepSVDD,0,0.556763
+DeepSVDD,0,0.138179
+DeepSVDD,0,0.36604
+DeepSVDD,0,0.740642
+DeepSVDD,0,0.828821
+DeepSVDD,0,0.405491
+DeepSVDD,0,0.489546
+DeepSVDD,0,0.088393
+DeepSVDD,1,0.744529
+DeepSVDD,1,0.69885
+DeepSVDD,1,0.662582
+DeepSVDD,0,0.252753
+DeepSVDD,0,0.473392
+DeepSVDD,0,0.812843
+DeepSVDD,0,0.154352
+DeepSVDD,0,0.320062
+DeepSVDD,0,0.263048
+DeepSVDD,0,0.765105
+DeepSVDD,0,0.442411
+DeepSVDD,0,0.510938
+DeepSVDD,0,0.623971
+DeepSVDD,0,0.892433
+DeepSVDD,0,0.352369
+DeepSVDD,0,0.624097
+DeepSVDD,0,0.211213
+DeepSVDD,0,0.496945
+DeepSVDD,0,0.206535
+DeepSVDD,0,0.271077
+DeepSVDD,0,0.461096
+DeepSVDD,0,0.187254
+DeepSVDD,0,0.401007
+DeepSVDD,0,0.565363
+DeepSVDD,0,0.339471
+DeepSVDD,0,0.636593
+DeepSVDD,0,0.756065
+DeepSVDD,0,0.277613
+DeepSVDD,0,0.330238
+DeepSVDD,0,0.940554
+DeepSVDD,0,0.520109
+DeepSVDD,0,0.389488
+DeepSVDD,0,0.607155
+DeepSVDD,0,0.36786
+DeepSVDD,0,0.350176
+DeepSVDD,0,0.27127
+DeepSVDD,0,0.22022
+DeepSVDD,0,0.55622
+DeepSVDD,0,0.316956
+DeepSVDD,0,0.568729
+DeepSVDD,0,0.546192
+DeepSVDD,0,0.178479
+DeepSVDD,0,0.293272
+DeepSVDD,0,0.46205
+DeepSVDD,0,0.394778
+DeepSVDD,0,0.15974
+DeepSVDD,0,0.324259
+DeepSVDD,0,0.411762
+DeepSVDD,0,0.649145
+DeepSVDD,0,0.22975
+DeepSVDD,0,0.535117
+DeepSVDD,0,0.713438
+DeepSVDD,0,0.59385
+DeepSVDD,0,0.383499
+DeepSVDD,1,0.706617
+DeepSVDD,1,0.764233
+DeepSVDD,0,0.346097
+DeepSVDD,0,0.681314
+DeepSVDD,0,0.635779
+DeepSVDD,0,0.664761
+DeepSVDD,0,0.743785
+DeepSVDD,0,0.663952
+DeepSVDD,0,0.512875
+DeepSVDD,0,0.47091
+DeepSVDD,0,0.516648
+DeepSVDD,1,0.731829
+DeepSVDD,0,0.414004
+DeepSVDD,0,0.591624
+DeepSVDD,0,0.719223
+DeepSVDD,0,0.507443
+DeepSVDD,0,0.284651
+DeepSVDD,0,0.210657
+DeepSVDD,0,0.697511
+DeepSVDD,0,0.391404
+DeepSVDD,0,0.308109
+DeepSVDD,0,0.452245
+DeepSVDD,0,0.473178
+DeepSVDD,0,0.335567
+DeepSVDD,0,0.183345
+DeepSVDD,0,0.7438
+DeepSVDD,0,0.280168
+DeepSVDD,0,0.515275
+DeepSVDD,0,0.536206
+DeepSVDD,0,0.486151
+DeepSVDD,0,0.112793
+DeepSVDD,1,0.748794
+DeepSVDD,0,0.51677
+DeepSVDD,0,0.170374
+DeepSVDD,0,0.713707
+DeepSVDD,0,0.549957
+DeepSVDD,0,0.56351
+DeepSVDD,0,0.256655
+DeepSVDD,0,0.281821
+DeepSVDD,0,0.515199
+DeepSVDD,1,0.793097
+DeepSVDD,0,0.228373
+DeepSVDD,0,0.629051
+DeepSVDD,0,0.254235
+DeepSVDD,0,0.553779
+DeepSVDD,0,0.351902
+DeepSVDD,0,0.733818
+DeepSVDD,0,0.497461
+DeepSVDD,0,0.51809
+DeepSVDD,0,0.392213
+DeepSVDD,1,0.847803
+DeepSVDD,0,0.341954
+DeepSVDD,0,0.531729
+DeepSVDD,0,0.312184
+DeepSVDD,0,0.658337
+DeepSVDD,0,0.805036
+DeepSVDD,0,0.655078
+DeepSVDD,0,0.651964
+DeepSVDD,0,0.318
+DeepSVDD,0,0.667573
+DeepSVDD,0,0.635481
+DeepSVDD,0,0.56628
+DeepSVDD,0,0.335334
+DeepSVDD,0,0.456205
+DeepSVDD,0,0.366435
+DeepSVDD,0,0.546774
+DeepSVDD,0,0.259544
+DeepSVDD,0,0.381354
+DeepSVDD,0,0.461031
+DeepSVDD,0,0.265844
+DeepSVDD,0,0.270053
+DeepSVDD,0,0.575323
+DeepSVDD,0,0.283053
+DeepSVDD,0,0.511143
+DeepSVDD,0,0.172136
+DeepSVDD,0,0.588512
+DeepSVDD,0,0.468038
+DeepSVDD,0,0.223752
+DeepSVDD,0,0.690619
+DeepSVDD,0,0.7638
+DeepSVDD,0,0.280884
+DeepSVDD,0,0.673709
+DeepSVDD,0,0.61144
+DeepSVDD,0,0.52128
+DeepSVDD,0,0.598507
+DeepSVDD,0,0.464357
+DeepSVDD,0,0.212433
+DeepSVDD,0,0.602701
+DeepSVDD,0,0.761477
+DeepSVDD,0,0.250508
+DeepSVDD,0,0.275963
+DeepSVDD,0,0.203731
+DeepSVDD,0,0.648219
+DeepSVDD,0,0.559753
+DeepSVDD,0,0.246061
+DeepSVDD,0,0.417557
+DeepSVDD,0,0.547827
+DeepSVDD,0,0.639814
+DeepSVDD,0,0.535026
+DeepSVDD,0,0.205998
+DeepSVDD,0,0.554517
+DeepSVDD,0,0.609691
+DeepSVDD,0,0.287594
+DeepSVDD,0,0.318339
+DeepSVDD,0,0.756022
+DeepSVDD,0,0.617029
+DeepSVDD,0,0.460702
+DeepSVDD,0,0.265281
+DeepSVDD,0,0.33409
+DeepSVDD,0,0.447229
+DeepSVDD,0,0.58773
+DeepSVDD,0,0.14338
+DeepSVDD,1,0.80413
+DeepSVDD,0,0.43517
+DeepSVDD,0,0.445
+DeepSVDD,0,0.205803
+DeepSVDD,1,0.590744
+DeepSVDD,0,0.647204
+DeepSVDD,0,0.922516
+DeepSVDD,0,0.180619
+DeepSVDD,0,0.217297
+DeepSVDD,0,0.470088
+DeepSVDD,0,0.185879
+DeepSVDD,0,0.501147
+DeepSVDD,0,0.344947
+DeepSVDD,0,0.492767
+DeepSVDD,0,0.151767
+DeepSVDD,0,0.650433
+DeepSVDD,0,0.642126
+DeepSVDD,0,0.157293
+DeepSVDD,0,0.331353
+DeepSVDD,0,0.634899
+DeepSVDD,0,0.445623
+DeepSVDD,0,0.500021
+DeepSVDD,0,0.439361
+DeepSVDD,1,0.541321
+DeepSVDD,0,0.291521
+DeepSVDD,0,0.265334
+DeepSVDD,0,0.335805
+DeepSVDD,0,0.774786
+DeepSVDD,0,0.567569
+DeepSVDD,0,0.320327
+DeepSVDD,0,0.548006
+DeepSVDD,1,0.899966
+DeepSVDD,0,0.212567
+DeepSVDD,0,0.07631
+DeepSVDD,0,0.72638
+DeepSVDD,0,0.500708
+DeepSVDD,0,0.237139
+DeepSVDD,0,0.902277
+DeepSVDD,0,0.243462
+DeepSVDD,0,0.231217
+DeepSVDD,0,0.86953
+DeepSVDD,0,0.359588
+DeepSVDD,1,0.927947
+DeepSVDD,0,0.514798
+DeepSVDD,0,0.47015
+DeepSVDD,0,0.122152
+DeepSVDD,0,0.658264
+DeepSVDD,0,0.271748
+DeepSVDD,0,0.23212
+DeepSVDD,1,0.907756
+DeepSVDD,0,0.338823
+DeepSVDD,0,0.493415
+DeepSVDD,0,0.168774
+DeepSVDD,0,0.550947
+DeepSVDD,0,0.409733
+DeepSVDD,0,0.281433
+DeepSVDD,0,0.0987
+DeepSVDD,0,0.201468
+DeepSVDD,0,0.482271
+DeepSVDD,0,0.324059
+DeepSVDD,0,0.563297
+DeepSVDD,0,0.689068
+DeepSVDD,0,0.534184
+DeepSVDD,0,0.150255
+DeepSVDD,0,0.211663
+DeepSVDD,0,0.588734
+DeepSVDD,0,0.784536
+DeepSVDD,0,0.811702
+DeepSVDD,0,0.64872
+DeepSVDD,0,0.252869
+DeepSVDD,0,0.473338
+DeepSVDD,1,0.691057
+DeepSVDD,0,0.410085
+DeepSVDD,0,0.395109
+DeepSVDD,0,0.525776
+DeepSVDD,0,0.384886
+DeepSVDD,0,0.903039
+DeepSVDD,0,0.322294
+DeepSVDD,0,0.658199
+DeepSVDD,0,0.748177
+DeepSVDD,0,0.383553
+DeepSVDD,0,0.162611
+DeepSVDD,0,0.736197
+DeepSVDD,0,0.240011
+DeepSVDD,1,0.580885
+DeepSVDD,0,0.261456
+DeepSVDD,0,0.491819
+DeepSVDD,0,0.566481
+DeepSVDD,0,0.644011
+DeepSVDD,0,0.517704
+DeepSVDD,0,0.276651
+DeepSVDD,0,0.500847
+DeepSVDD,0,0.671318
+DeepSVDD,0,0.206774
+DeepSVDD,0,0.434288
+DeepSVDD,0,0.218711
+DeepSVDD,0,0.605637
+DeepSVDD,0,0.333373
+DeepSVDD,0,0.535368
+DeepSVDD,0,0.248153
+DeepSVDD,0,0.618453
+DeepSVDD,0,0.876343
+DeepSVDD,0,0.116212
+DeepSVDD,0,0.456313
+DeepSVDD,0,0.494516
+DeepSVDD,0,0.766074
+DeepSVDD,0,0.658921
+DeepSVDD,0,0.553509
+DeepSVDD,0,0.304903
+DeepSVDD,0,0.44644
+DeepSVDD,0,0.927133
+DeepSVDD,0,0.508269
+DeepSVDD,0,0.53999
+DeepSVDD,0,0.598335
+DeepSVDD,0,0.768742
+DeepSVDD,1,0.782145
+DeepSVDD,0,0.391366
+DeepSVDD,0,0.755478
+DeepSVDD,0,0.475252
+DeepSVDD,0,0.357327
+DeepSVDD,0,0.094706
+DeepSVDD,0,0.756994
+DeepSVDD,0,0.391446
+DeepSVDD,0,0.51294
+DeepSVDD,0,0.607807
+DeepSVDD,1,0.846062
+DeepSVDD,0,0.509973
+DeepSVDD,0,0.13436
+DeepSVDD,0,0.493553
+DeepSVDD,0,0.286758
+DeepSVDD,1,0.907816
+DeepSVDD,0,0.257149
+DeepSVDD,1,0.618146
+DeepSVDD,0,0.547901
+DeepSVDD,0,0.656638
+DeepSVDD,0,0.697365
+DeepSVDD,1,0.839724
+DeepSVDD,0,0.605438
+DeepSVDD,0,0.807286
+DeepSVDD,0,0.252497
+DeepSVDD,0,0.225688
+DeepSVDD,0,0.55534
+DeepSVDD,0,0.808104
+DeepSVDD,1,0.680024
+DeepSVDD,0,0.642141
+DeepSVDD,0,0.412336
+DeepSVDD,0,0.761306
+DeepSVDD,0,0.307813
+DeepSVDD,0,0.61146
+DeepSVDD,0,0.733634
+DeepSVDD,0,0.653356
+DeepSVDD,0,0.704499
+DeepSVDD,0,0.55397
+DeepSVDD,0,0.546618
+DeepSVDD,0,0.353113
+DeepSVDD,0,0.634934
+DeepSVDD,0,0.228874
+DeepSVDD,0,0.39613
+DeepSVDD,0,0.201904
+DeepSVDD,0,0.437988
+DeepSVDD,0,0.265899
+DeepSVDD,0,0.614718
+DeepSVDD,0,0.612782
+DeepSVDD,0,0.755388
+DeepSVDD,0,0.565635
+DeepSVDD,0,0.325642
+DeepSVDD,0,0.199867
+DeepSVDD,0,0.749399
+DeepSVDD,0,0.396163
+DeepSVDD,0,0.753327
+DeepSVDD,0,0.285961
+DeepSVDD,0,0.515047
+DeepSVDD,0,0.780574
+DeepSVDD,0,0.246565
+DeepSVDD,1,0.7159
+DeepSVDD,0,0.284773
+DeepSVDD,0,0.660602
+DeepSVDD,0,0.507606
+DeepSVDD,0,0.311436
+DeepSVDD,0,0.137281
+DeepSVDD,0,0.289312
+DeepSVDD,0,0.101633
+DeepSVDD,0,0.385873
+DeepSVDD,0,0.103764
+DeepSVDD,0,0.503049
+DeepSVDD,0,0.179007
+DeepSVDD,0,0.542049
+DeepSVDD,0,0.414281
+DeepSVDD,0,0.286238
+DeepSVDD,1,0.719854
+DeepSVDD,0,0.495787
+DeepSVDD,0,0.425969
+DeepSVDD,0,0.873957
+DeepSVDD,0,0.362826
+DeepSVDD,0,0.71415
+DeepSVDD,0,0.247201
+DeepSVDD,0,0.432576
+DeepSVDD,0,0.74247
+DeepSVDD,0,0.288431
+DeepSVDD,0,0.757641
+DeepSVDD,0,0.387882
+DeepSVDD,0,0.57339
+DeepSVDD,0,0.11233
+DeepSVDD,1,0.894493
+DeepSVDD,0,0.092682
+DeepSVDD,0,0.569818
+DeepSVDD,0,0.395371
+DeepSVDD,1,0.691594
+DeepSVDD,0,0.337361
+DeepSVDD,0,0.582662
+DeepSVDD,0,0.698865
+DeepSVDD,0,0.925327
+DeepSVDD,0,0.300395
+DeepSVDD,1,0.585371
+DeepSVDD,1,0.834272
+DeepSVDD,0,0.60848
+DeepSVDD,0,0.731963
+DeepSVDD,0,0.725674
+DeepSVDD,0,0.389899
+DeepSVDD,0,0.4562
+DeepSVDD,0,0.421794
+DeepSVDD,0,0.393848
+DeepSVDD,0,0.582132
+DeepSVDD,0,0.478708
+DeepSVDD,0,0.659942
+DeepSVDD,0,0.400888
+DeepSVDD,0,0.669601
+DeepSVDD,0,0.526301
+DeepSVDD,0,0.271508
+DeepSVDD,0,0.596887
+DeepSVDD,0,0.592515
+DeepSVDD,0,0.567306
+DeepSVDD,0,0.662806
+DeepSVDD,0,0.579553
+DeepSVDD,1,0.867244
+DeepSVDD,0,0.734549
+DeepSVDD,0,0.29607
+DeepSVDD,0,0.634742
+DeepSVDD,0,0.493235
+DeepSVDD,0,0.255167
+DeepSVDD,1,0.765973
+DeepSVDD,0,0.538398
+DeepSVDD,0,0.646712
+DeepSVDD,0,0.650711
+DeepSVDD,0,0.488099
+DeepSVDD,0,0.304903
+DeepSVDD,0,0.244359
+DeepSVDD,1,0.563021
+DeepSVDD,0,0.461828
+DeepSVDD,0,0.474725
+DeepSVDD,0,0.415899
+DeepSVDD,0,0.816908
+DeepSVDD,1,0.894269
+DeepSVDD,0,0.284857
+DeepSVDD,0,0.173784
+DeepSVDD,0,0.563342
+DeepSVDD,1,0.532596
+DeepSVDD,0,0.363988
+DeepSVDD,0,0.318906
+DeepSVDD,0,0.213414
+DeepSVDD,0,0.450294
+DeepSVDD,0,0.137674
+DeepSVDD,0,0.392987
+DeepSVDD,0,0.327028
+DeepSVDD,0,0.671963
+DeepSVDD,0,0.47596
+DeepSVDD,0,0.260048
+DeepSVDD,0,0.585993
+DeepSVDD,0,0.30307
+DeepSVDD,0,0.729355
+DeepSVDD,0,0.251026
+DeepSVDD,1,0.566625
+DeepSVDD,0,0.327453
+DeepSVDD,0,0.418539
+DeepSVDD,0,0.711194
+DeepSVDD,0,0.479516
+DeepSVDD,0,0.523716
+DeepSVDD,0,0.561738
+DeepSVDD,0,0.253688
+DeepSVDD,1,0.707831
+DeepSVDD,0,0.585215
+DeepSVDD,0,0.796402
+DeepSVDD,0,0.488182
+DeepSVDD,0,0.374678
+DeepSVDD,0,0.549645
+DeepSVDD,1,0.853005
+DeepSVDD,0,0.626648
+DeepSVDD,0,0.226355
+DeepSVDD,1,0.893983
+DeepSVDD,0,0.366446
+DeepSVDD,0,0.784023
+DeepSVDD,0,0.526269
+DeepSVDD,1,0.888546
+DeepSVDD,0,0.499793
+DeepSVDD,0,0.642234
+DeepSVDD,0,0.330168
+DeepSVDD,0,0.881652
+DeepSVDD,0,0.370845
+DeepSVDD,0,0.225442
+DeepSVDD,1,0.767143
+DeepSVDD,0,0.449429
+DeepSVDD,0,0.275985
+DeepSVDD,0,0.448804
+DeepSVDD,0,0.467204
+DeepSVDD,0,0.330304
+DeepSVDD,0,0.729488
+DeepSVDD,0,0.247184
+DeepSVDD,0,0.373845
+DeepSVDD,0,0.48795
+DeepSVDD,0,0.608935
+DeepSVDD,0,0.818862
+DeepSVDD,0,0.778016
+DeepSVDD,0,0.281908
+DeepSVDD,0,0.484812
+DeepSVDD,0,0.351676
+DeepSVDD,0,0.116667
+DeepSVDD,0,0.849649
+DeepSVDD,0,0.09015
+DeepSVDD,0,0.530913
+DeepSVDD,0,0.385662
+DeepSVDD,0,0.529982
+DeepSVDD,0,0.488917
+DeepSVDD,0,0.337165
+DeepSVDD,0,0.357978
+DeepSVDD,0,0.564442
+DeepSVDD,0,0.428843
+DeepSVDD,0,0.574257
+DeepSVDD,0,0.925674
+DeepSVDD,0,0.304195
+DeepSVDD,0,0.504539
+DeepSVDD,0,0.380093
+DeepSVDD,0,0.904288
+DeepSVDD,0,0.637569
+DeepSVDD,0,0.695376
+DeepSVDD,0,0.242526
+DeepSVDD,0,0.258079
+DeepSVDD,0,0.645368
+DeepSVDD,0,0.329402
+DeepSVDD,0,0.359286
+DeepSVDD,1,0.536356
+DeepSVDD,0,0.584349
+DeepSVDD,0,0.328442
+DeepSVDD,0,0.54064
+DeepSVDD,0,0.393679
+DeepSVDD,0,0.573688
+DeepSVDD,1,0.916442
+DeepSVDD,0,0.592159
+DeepSVDD,1,0.894
+DeepSVDD,0,0.584248
+DeepSVDD,0,0.605209
+DeepSVDD,0,0.817187
+DeepSVDD,0,0.659643
+DeepSVDD,0,0.552338
+DeepSVDD,1,0.838129
+DeepSVDD,0,0.109293
+DeepSVDD,0,0.284315
+DeepSVDD,0,0.443338
+DeepSVDD,0,0.589019
+DeepSVDD,0,0.498015
+DeepSVDD,0,0.447326
+DeepSVDD,0,0.341583
+DeepSVDD,0,0.717524
+DeepSVDD,0,0.480501
+DeepSVDD,0,0.605133
+DeepSVDD,0,0.535222
+DeepSVDD,0,0.662503
+DeepSVDD,0,0.824199
+DeepSVDD,0,0.686822
+DeepSVDD,0,0.661581
+DeepSVDD,0,0.25231
+DeepSVDD,0,0.492271
+DeepSVDD,0,0.651226
+DeepSVDD,0,0.401183
+DeepSVDD,0,0.163686
+DeepSVDD,1,0.885866
+DeepSVDD,0,0.51214
+DeepSVDD,0,0.148837
+DeepSVDD,0,0.61743
+DeepSVDD,0,0.729263
+DeepSVDD,0,0.381094
+DeepSVDD,0,0.232437
+DeepSVDD,0,0.555915
+DeepSVDD,0,0.422491
+DeepSVDD,0,0.253468
+DeepSVDD,0,0.323645
+DeepSVDD,0,0.165566
+DeepSVDD,0,0.548335
+DeepSVDD,1,0.840403
+DeepSVDD,0,0.527143
+DeepSVDD,0,0.546618
+DeepSVDD,0,0.234382
+DeepSVDD,0,0.719989
+DeepSVDD,0,0.15645
+DeepSVDD,0,0.13254
+DeepSVDD,1,0.795119
+DeepSVDD,0,0.766691
+DeepSVDD,0,0.435331
+DeepSVDD,0,0.206755
+DeepSVDD,0,0.635707
+DeepSVDD,0,0.575356
+DeepSVDD,0,0.652974
+DeepSVDD,0,0.11305
+DeepSVDD,0,0.403591
+DeepSVDD,0,0.218347
+DeepSVDD,0,0.607947
+DeepSVDD,1,0.843236
+DeepSVDD,0,0.587372
+DeepSVDD,0,0.550733
+DeepSVDD,0,0.430905
+DeepSVDD,0,0.410422
+DeepSVDD,0,0.563231
+DeepSVDD,0,0.594878
+DeepSVDD,0,0.338701
+DeepSVDD,0,0.767395
+DeepSVDD,0,0.667879
+DeepSVDD,0,0.683873
+DeepSVDD,0,0.342686
+DeepSVDD,0,0.688258
+DeepSVDD,0,0.390149
+DeepSVDD,0,0.388991
+DeepSVDD,0,0.627972
+DeepSVDD,0,0.87644
+DeepSVDD,0,0.24299
+DeepSVDD,0,0.643557
+DeepSVDD,0,0.485809
+DeepSVDD,0,0.334675
+DeepSVDD,0,0.367379
+DeepSVDD,0,0.53924
+DeepSVDD,0,0.369317
+DeepSVDD,0,0.610439
+DeepSVDD,0,0.738691
+DeepSVDD,0,0.529969
+DeepSVDD,0,0.311285
+DeepSVDD,0,0.760606
+DeepSVDD,0,0.467154
+DeepSVDD,0,0.192507
+DeepSVDD,0,0.221251
+DeepSVDD,0,0.331887
+DeepSVDD,0,0.370852
+DeepSVDD,0,0.313269
+DeepSVDD,0,0.225989
+DeepSVDD,0,0.392496
+DeepSVDD,0,0.450566
+DeepSVDD,0,0.266432
+DeepSVDD,0,0.6722
+DeepSVDD,0,0.542248
+DeepSVDD,0,0.444457
+DeepSVDD,0,0.464234
+DeepSVDD,0,0.56228
+DeepSVDD,0,0.502563
+DeepSVDD,0,0.537858
+DeepSVDD,0,0.547072
+DeepSVDD,0,0.28986
+DeepSVDD,0,0.948682
+DeepSVDD,0,0.335233
+DeepSVDD,1,0.859771
+DeepSVDD,0,0.292484
+DeepSVDD,0,0.412319
+DeepSVDD,0,0.879648
+DeepSVDD,0,0.697179
+DeepSVDD,0,0.07318
+DeepSVDD,0,0.678401
+DeepSVDD,0,0.249001
+DeepSVDD,0,0.491313
+DeepSVDD,0,0.856153
+DeepSVDD,0,0.225378
+DeepSVDD,0,0.485792
+DeepSVDD,0,0.658173
+DeepSVDD,0,0.478117
+DeepSVDD,0,0.498398
+DeepSVDD,0,0.474144
+DeepSVDD,0,0.28634
+DeepSVDD,0,0.800115
+DeepSVDD,0,0.679407
+DeepSVDD,0,0.35045
+DeepSVDD,0,0.351253
+DeepSVDD,1,0.910732
+DeepSVDD,1,0.95105
+DeepSVDD,0,0.548117
+DeepSVDD,0,0.243995
+DeepSVDD,0,0.514821
+DeepSVDD,0,0.458369
+DeepSVDD,0,0.46774
+DeepSVDD,0,0.310632
+DeepSVDD,0,0.178912
+DeepSVDD,0,0.387144
+DeepSVDD,0,0.763508
+DeepSVDD,0,0.20305
+DeepSVDD,1,0.700291
+DeepSVDD,1,0.544221
+DeepSVDD,0,0.40586
+DeepSVDD,0,0.514382
+DeepSVDD,0,0.191169
+DeepSVDD,0,0.182641
+DeepSVDD,0,0.881879
+DeepSVDD,0,0.48415
+DeepSVDD,0,0.130668
+DeepSVDD,1,0.91059
+DeepSVDD,1,0.641653
+DeepSVDD,0,0.152557
+DeepSVDD,0,0.499483
+DeepSVDD,0,0.359258
+DeepSVDD,0,0.555169
+DeepSVDD,0,0.485183
+DeepSVDD,0,0.622725
+DeepSVDD,0,0.374859
+DeepSVDD,0,0.370888
+DeepSVDD,0,0.65179
+DeepSVDD,0,0.650135
+DeepSVDD,0,0.624524
+DeepSVDD,0,0.385786
+DeepSVDD,0,0.140929
+DeepSVDD,0,0.231585
+DeepSVDD,0,0.292831
+DeepSVDD,0,0.369747
+DeepSVDD,0,0.905473
+DeepSVDD,0,0.333167
+DeepSVDD,0,0.64574
+DeepSVDD,0,0.567341
+DeepSVDD,0,0.521198
+DeepSVDD,0,0.169622
+DeepSVDD,0,0.561849
+DeepSVDD,0,0.47232
+DeepSVDD,0,0.622603
+DeepSVDD,0,0.413164
+DeepSVDD,0,0.783353
+DeepSVDD,0,0.631269
+DeepSVDD,0,0.176278
+DeepSVDD,0,0.687444
+DeepSVDD,0,0.551186
+DeepSVDD,0,0.207785
+DeepSVDD,0,0.421752
+DeepSVDD,0,0.254879
+DeepSVDD,0,0.212469
+DeepSVDD,0,0.341309
+DeepSVDD,0,0.805709
+DeepSVDD,1,0.798594
+DeepSVDD,0,0.84311
+DeepSVDD,0,0.230754
+DeepSVDD,0,0.909228
+DeepSVDD,0,0.13025
+DeepSVDD,0,0.325271
+DeepSVDD,0,0.281518
+DeepSVDD,0,0.488307
+DeepSVDD,1,0.956742
+DeepSVDD,0,0.463241
+DeepSVDD,0,0.180529
+DeepSVDD,0,0.456025
+DeepSVDD,0,0.557514
+DeepSVDD,0,0.24621
+DeepSVDD,0,0.133289
+DeepSVDD,0,0.506678
+DeepSVDD,0,0.725537
+DeepSVDD,1,0.777758
+DeepSVDD,0,0.118432
+DeepSVDD,0,0.673873
+DeepSVDD,0,0.646616
+DeepSVDD,0,0.140346
+DeepSVDD,0,0.504988
+DeepSVDD,0,0.420527
+DeepSVDD,0,0.395822
+DeepSVDD,0,0.67693
+DeepSVDD,0,0.240187
+DeepSVDD,0,0.451485
+DeepSVDD,0,0.440347
+DeepSVDD,1,0.942106
+DeepSVDD,1,0.478238
+DeepSVDD,0,0.411363
+DeepSVDD,0,0.288965
+DeepSVDD,0,0.129281
+DeepSVDD,0,0.551666
+DeepSVDD,0,0.817039
+DeepSVDD,0,0.884939
+DeepSVDD,0,0.436949
+DeepSVDD,0,0.521428
+DeepSVDD,0,0.493612
+DeepSVDD,0,0.784897
+DeepSVDD,0,0.777416
+DeepSVDD,0,0.080591
+DeepSVDD,0,0.279605
+DeepSVDD,0,0.440977
+DeepSVDD,0,0.276472
+DeepSVDD,0,0.596014
+DeepSVDD,0,0.315284
+DeepSVDD,0,0.507881
+DeepSVDD,1,0.556146
+DeepSVDD,0,0.257419
+DeepSVDD,0,0.661987
+DeepSVDD,0,0.358316
+DeepSVDD,0,0.234453
+DeepSVDD,0,0.218711
+DeepSVDD,0,0.410189
+DeepSVDD,0,0.61941
+DeepSVDD,0,0.348886
+DeepSVDD,0,0.559865
+DeepSVDD,0,0.809115
+DeepSVDD,0,0.5187
+DeepSVDD,0,0.173621
+DeepSVDD,1,0.721806
+DeepSVDD,0,0.69875
+DeepSVDD,0,0.203847
+DeepSVDD,0,0.620896
+DeepSVDD,1,0.747709
+DeepSVDD,0,0.45641
+DeepSVDD,0,0.809405
+DeepSVDD,1,0.637128
+DeepSVDD,0,0.83005
+DeepSVDD,0,0.612878
+DeepSVDD,0,0.769429
+DeepSVDD,1,0.763465
+DeepSVDD,0,0.509075
+DeepSVDD,0,0.691001
+DeepSVDD,0,0.162347
+DeepSVDD,0,0.463375
+DeepSVDD,0,0.433309
+DeepSVDD,1,0.833584
+DeepSVDD,0,0.642584
+DeepSVDD,1,0.485912
+DeepSVDD,0,0.575335
+DeepSVDD,0,0.636848
+DeepSVDD,1,0.566479
+DeepSVDD,0,0.602727
+DeepSVDD,0,0.240648
+DeepSVDD,0,0.783958
+DeepSVDD,0,0.292197
+DeepSVDD,0,0.352616
+DeepSVDD,0,0.553319
+DeepSVDD,0,0.59672
+DeepSVDD,0,0.313063
+DeepSVDD,0,0.753643
+DeepSVDD,0,0.855788
+DeepSVDD,0,0.548003
+DeepSVDD,0,0.37668
+DeepSVDD,0,0.220331
+DeepSVDD,0,0.349297
+DeepSVDD,0,0.431066
+DeepSVDD,0,0.446748
+DeepSVDD,0,0.38563
+DeepSVDD,0,0.798775
+DeepSVDD,0,0.351002
+DeepSVDD,0,0.83393
+DeepSVDD,0,0.488371
+DeepSVDD,0,0.194297
+DeepSVDD,0,0.506647
+DeepSVDD,0,0.27138
+DeepSVDD,0,0.422933
+DeepSVDD,0,0.808235
+DeepSVDD,0,0.749793
+DeepSVDD,0,0.301281
+DeepSVDD,0,0.490971
+DeepSVDD,0,0.069475
+DeepSVDD,0,0.420835
+DeepSVDD,0,0.395697
+DeepSVDD,0,0.476938
+DeepSVDD,0,0.267719
+DeepSVDD,0,0.714835
+DeepSVDD,0,0.538309
+DeepSVDD,0,0.442603
+DeepSVDD,0,0.893669
+DeepSVDD,0,0.306817
+DeepSVDD,0,0.552712
+DeepSVDD,0,0.742777
+DeepSVDD,0,0.252173
+DeepSVDD,1,0.814457
+DeepSVDD,0,0.164945
+DeepSVDD,0,0.562256
+DeepSVDD,0,0.459857
+DeepSVDD,0,0.273488
+DeepSVDD,0,0.142052
+DeepSVDD,0,0.160226
+DeepSVDD,1,0.903054
+DeepSVDD,0,0.768446
+DeepSVDD,0,0.396786
+DeepSVDD,1,0.553557
+DeepSVDD,0,0.276126
+DeepSVDD,0,0.372019
+DeepSVDD,0,0.572508
+DeepSVDD,0,0.601305
+DeepSVDD,0,0.881182
+DeepSVDD,0,0.832571
+DeepSVDD,0,0.599678
+DeepSVDD,0,0.430751
+DeepSVDD,1,0.84291
+DeepSVDD,0,0.554225
+DeepSVDD,0,0.536289
+DeepSVDD,0,0.476056
+DeepSVDD,1,0.912831
+DeepSVDD,0,0.229224
+DeepSVDD,0,0.60785
+DeepSVDD,0,0.733271
+DeepSVDD,0,0.886441
+DeepSVDD,0,0.444288
+DeepSVDD,0,0.635952
+DeepSVDD,0,0.553911
+DeepSVDD,0,0.731439
+DeepSVDD,0,0.459439
+DeepSVDD,0,0.221305
+DeepSVDD,0,0.634555
+DeepSVDD,0,0.658084
+DeepSVDD,0,0.320709
+DeepSVDD,0,0.143828
+DeepSVDD,0,0.281336
+DeepSVDD,0,0.79951
+DeepSVDD,0,0.471115
+DeepSVDD,0,0.345086
+DeepSVDD,0,0.34837
+DeepSVDD,0,0.424919
+DeepSVDD,0,0.568089
+DeepSVDD,0,0.582422
+DeepSVDD,0,0.616208
+DeepSVDD,0,0.32957
+DeepSVDD,0,0.749008
+DeepSVDD,0,0.526493
+DeepSVDD,0,0.36172
+DeepSVDD,0,0.533847
+DeepSVDD,0,0.762138
+DeepSVDD,0,0.83249
+DeepSVDD,0,0.316898
+DeepSVDD,0,0.630585
+DeepSVDD,1,0.643195
+DeepSVDD,0,0.709203
+DeepSVDD,0,0.368748
+DeepSVDD,0,0.396591
+DeepSVDD,0,0.604538
+DeepSVDD,0,0.718685
+DeepSVDD,0,0.798618
+DeepSVDD,0,0.685206
+DeepSVDD,0,0.088471
+DeepSVDD,0,0.794134
+DeepSVDD,1,0.558952
+DeepSVDD,0,0.560603
+DeepSVDD,0,0.350727
+DeepSVDD,0,0.847997
+DeepSVDD,0,0.440349
+DeepSVDD,1,0.92388
+DeepSVDD,0,0.506135
+DeepSVDD,0,0.732693
+DeepSVDD,0,0.638496
+DeepSVDD,0,0.340304
+DeepSVDD,0,0.182945
+DeepSVDD,0,0.321607
+DeepSVDD,0,0.271537
+DeepSVDD,0,0.490471
+DeepSVDD,0,0.388858
+DeepSVDD,0,0.657409
+DeepSVDD,0,0.567333
+DeepSVDD,1,0.846552
+DeepSVDD,0,0.287964
+DeepSVDD,0,0.612807
+DeepSVDD,0,0.361455
+DeepSVDD,0,0.565851
+DeepSVDD,0,0.575758
+DeepSVDD,0,0.290715
+DeepSVDD,0,0.397452
+DeepSVDD,0,0.061623
+DeepSVDD,1,0.655721
+DeepSVDD,0,0.819452
+DeepSVDD,0,0.753856
+DeepSVDD,0,0.739529
+DeepSVDD,0,0.51917
+DeepSVDD,0,0.596805
+DeepSVDD,1,0.854402
+DeepSVDD,0,0.765151
+DeepSVDD,0,0.364079
+DeepSVDD,0,0.268203
+DeepSVDD,0,0.794437
+DeepSVDD,0,0.30482
+DeepSVDD,1,0.635134
+DeepSVDD,0,0.647969
+DeepSVDD,0,0.360421
+DeepSVDD,0,0.585176
+DeepSVDD,0,0.722759
+DeepSVDD,0,0.165313
+DeepSVDD,0,0.520896
+DeepSVDD,0,0.252086
+DeepSVDD,0,0.367717
+DeepSVDD,0,0.238503
+DeepSVDD,0,0.556049
+DeepSVDD,0,0.343082
+DeepSVDD,0,0.349379
+DeepSVDD,0,0.236823
+DeepSVDD,1,0.650574
+DeepSVDD,0,0.259002
+DeepSVDD,0,0.589325
+DeepSVDD,0,0.549727
+DeepSVDD,0,0.519649
+DeepSVDD,1,0.806407
+DeepSVDD,0,0.492919
+DeepSVDD,0,0.534326
+DeepSVDD,0,0.443768
+DeepSVDD,0,0.568637
+DeepSVDD,0,0.250857
+DeepSVDD,0,0.637948
+DeepSVDD,0,0.483357
+DeepSVDD,0,0.71844
+DeepSVDD,0,0.568558
+DeepSVDD,1,0.659535
+DeepSVDD,0,0.685842
+DeepSVDD,0,0.261992
+DeepSVDD,0,0.899732
+DeepSVDD,0,0.259448
+DeepSVDD,0,0.554259
+DeepSVDD,0,0.638399
+DeepSVDD,0,0.362332
+DeepSVDD,0,0.614237
+DeepSVDD,0,0.564008
+DeepSVDD,0,0.618122
+DeepSVDD,0,0.756669
+DeepSVDD,0,0.850812
+DeepSVDD,0,0.633525
+DeepSVDD,0,0.543739
+DeepSVDD,0,0.420301
+DeepSVDD,0,0.589592
+DeepSVDD,0,0.306813
+DeepSVDD,0,0.610531
+DeepSVDD,0,0.693755
+DeepSVDD,0,0.301934
+DeepSVDD,0,0.637754
+DeepSVDD,0,0.412991
+DeepSVDD,0,0.478289
+DeepSVDD,0,0.641769
+DeepSVDD,0,0.808302
+DeepSVDD,0,0.381134
+DeepSVDD,1,0.805718
+DeepSVDD,0,0.628591
+DeepSVDD,0,0.145609
+DeepSVDD,1,0.852009
+DeepSVDD,0,0.52684
+DeepSVDD,0,0.496674
+DeepSVDD,0,0.330144
+DeepSVDD,0,0.613356
+DeepSVDD,0,0.796658
+DeepSVDD,0,0.284784
+DeepSVDD,0,0.424461
+DeepSVDD,0,0.429979
+DeepSVDD,0,0.343504
+DeepSVDD,0,0.64678
+DeepSVDD,0,0.324786
+DeepSVDD,0,0.624661
+DeepSVDD,0,0.486283
+DeepSVDD,0,0.50982
+DeepSVDD,0,0.271074
+DeepSVDD,0,0.716641
+DeepSVDD,0,0.257634
+DeepSVDD,0,0.192416
+DeepSVDD,0,0.166804
+DeepSVDD,0,0.35516
+DeepSVDD,0,0.302604
+DeepSVDD,0,0.659835
+DeepSVDD,0,0.785523
+DeepSVDD,0,0.392552
+DeepSVDD,1,0.837986
+DeepSVDD,0,0.21738
+DeepSVDD,0,0.703239
+DeepSVDD,0,0.495406
+DeepSVDD,0,0.379912
+DeepSVDD,0,0.626949
+DeepSVDD,0,0.317729
+DeepSVDD,0,0.572774
+DeepSVDD,0,0.632145
+DeepSVDD,0,0.354508
+DeepSVDD,0,0.595369
+DeepSVDD,0,0.296116
+DeepSVDD,0,0.579643
+DeepSVDD,0,0.171915
+DeepSVDD,0,0.293426
+DeepSVDD,0,0.302055
+DeepSVDD,0,0.430756
+DeepSVDD,0,0.510774
+DeepSVDD,0,0.401196
+DeepSVDD,1,0.707553
+DeepSVDD,0,0.106065
+DeepSVDD,1,0.93842
+DeepSVDD,0,0.485263
+DeepSVDD,0,0.080451
+DeepSVDD,0,0.362407
+DeepSVDD,0,0.455308
+DeepSVDD,0,0.20857
+DeepSVDD,0,0.402592
+DeepSVDD,0,0.288935
+DeepSVDD,0,0.569948
+DeepSVDD,0,0.205126
+DeepSVDD,0,0.150548
+DeepSVDD,0,0.725836
+DeepSVDD,0,0.590777
+DeepSVDD,0,0.705989
+DeepSVDD,0,0.722391
+DeepSVDD,0,0.600147
+DeepSVDD,0,0.343797
+DeepSVDD,0,0.592188
+DeepSVDD,0,0.549547
+DeepSVDD,0,0.686198
+DeepSVDD,0,0.315355
+DeepSVDD,0,0.256516
+DeepSVDD,0,0.332339
+DeepSVDD,0,0.45303
+DeepSVDD,0,0.667461
+DeepSVDD,0,0.908026
+DeepSVDD,0,0.378575
+DeepSVDD,0,0.506192
+DeepSVDD,0,0.411003
+DeepSVDD,0,0.715083
+DeepSVDD,0,0.342573
+DeepSVDD,0,0.182291
+DeepSVDD,0,0.490892
+DeepSVDD,1,0.911007
+DeepSVDD,0,0.263187
+DeepSVDD,0,0.660073
+DeepSVDD,0,0.588111
+DeepSVDD,0,0.519622
+DeepSVDD,0,0.182033
+DeepSVDD,0,0.660274
+DeepSVDD,0,0.27223
+DeepSVDD,0,0.427179
+DeepSVDD,0,0.307402
+DeepSVDD,0,0.431229
+DeepSVDD,0,0.668127
+DeepSVDD,0,0.144227
+DeepSVDD,0,0.22953
+DeepSVDD,0,0.571137
+DeepSVDD,0,0.390528
+DeepSVDD,0,0.579539
+DeepSVDD,0,0.395766
+DeepSVDD,0,0.488418
+DeepSVDD,0,0.716438
+DeepSVDD,0,0.468014
+DeepSVDD,0,0.184768
+DeepSVDD,0,0.593744
+DeepSVDD,0,0.487472
+DeepSVDD,0,0.61067
+DeepSVDD,0,0.622687
+DeepSVDD,0,0.372655
+DeepSVDD,0,0.610934
+DeepSVDD,1,0.59763
+DeepSVDD,0,0.173276
+DeepSVDD,0,0.535644
+DeepSVDD,0,0.318339
+DeepSVDD,0,0.384616
+DeepSVDD,0,0.433466
+DeepSVDD,0,0.579631
+DeepSVDD,1,0.90416
+DeepSVDD,0,0.117836
+DeepSVDD,0,0.729229
+DeepSVDD,0,0.21376
+DeepSVDD,0,0.328524
+DeepSVDD,0,0.479216
+DeepSVDD,0,0.06259
+DeepSVDD,0,0.512781
+DeepSVDD,0,0.601478
+DeepSVDD,0,0.660047
+DeepSVDD,0,0.421007
+DeepSVDD,0,0.326926
+DeepSVDD,0,0.368989
+DeepSVDD,0,0.708698
+DeepSVDD,0,0.445247
+DeepSVDD,0,0.727699
+DeepSVDD,0,0.453705
+DeepSVDD,0,0.26459
+DeepSVDD,0,0.681222
+DeepSVDD,0,0.260436
+DeepSVDD,0,0.600455
+DeepSVDD,0,0.104754
+DeepSVDD,0,0.705617
+DeepSVDD,0,0.287909
+DeepSVDD,0,0.869748
+DeepSVDD,0,0.762744
+DeepSVDD,0,0.511875
+DeepSVDD,0,0.604485
+DeepSVDD,0,0.336829
+DeepSVDD,0,0.597439
+DeepSVDD,0,0.541971
+DeepSVDD,0,0.801588
+DeepSVDD,0,0.323109
+DeepSVDD,0,0.739803
+DeepSVDD,0,0.38437
+DeepSVDD,1,0.728542
+DeepSVDD,0,0.405917
+DeepSVDD,0,0.415426
+DeepSVDD,0,0.310803
+DeepSVDD,0,0.408459
+DeepSVDD,1,0.49928
+DeepSVDD,0,0.560122
+DeepSVDD,0,0.461184
+DeepSVDD,0,0.360174
+DeepSVDD,0,0.630209
+DeepSVDD,0,0.57997
+DeepSVDD,0,0.480633
+DeepSVDD,0,0.08431
+DeepSVDD,0,0.485701
+DeepSVDD,0,0.728884
+DeepSVDD,0,0.155442
+DeepSVDD,0,0.618243
+DeepSVDD,0,0.195495
+DeepSVDD,0,0.505787
+DeepSVDD,0,0.300571
+DeepSVDD,0,0.429729
+DeepSVDD,0,0.449215
+DeepSVDD,0,0.766136
+DeepSVDD,0,0.6571
+DeepSVDD,0,0.49402
+DeepSVDD,0,0.337365
+DeepSVDD,0,0.200494
+DeepSVDD,0,0.182525
+DeepSVDD,0,0.316358
+DeepSVDD,0,0.528486
+DeepSVDD,0,0.352698
+DeepSVDD,0,0.652142
+DeepSVDD,1,0.623361
+DeepSVDD,0,0.780008
+DeepSVDD,0,0.446927
+DeepSVDD,0,0.359472
+DeepSVDD,0,0.574373
+DeepSVDD,0,0.438736
+DeepSVDD,0,0.086898
+DeepSVDD,0,0.473969
+DeepSVDD,1,0.971299
+DeepSVDD,0,0.468698
+DeepSVDD,0,0.572292
+DeepSVDD,0,0.69287
+DeepSVDD,0,0.332445
+DeepSVDD,0,0.621152
+DeepSVDD,0,0.478727
+DeepSVDD,0,0.745823
+DeepSVDD,0,0.496722
+DeepSVDD,0,0.38513
+DeepSVDD,0,0.578133
+DeepSVDD,0,0.287385
+DeepSVDD,0,0.388866
+DeepSVDD,0,0.388757
+DeepSVDD,0,0.446915
+DeepSVDD,1,0.476508
+DeepSVDD,0,0.347069
+DeepSVDD,0,0.251734
+DeepSVDD,0,0.723527
+DeepSVDD,0,0.780737
+DeepSVDD,0,0.271578
+DeepSVDD,0,0.697615
+DeepSVDD,0,0.564413
+DeepSVDD,0,0.329192
+DeepSVDD,0,0.47823
+DeepSVDD,0,0.41454
+DeepSVDD,0,0.191057
+DeepSVDD,0,0.213509
+DeepSVDD,0,0.519915
+DeepSVDD,0,0.193799
+DeepSVDD,0,0.435156
+DeepSVDD,0,0.241285
+DeepSVDD,0,0.734555
+DeepSVDD,0,0.534115
+DeepSVDD,0,0.254515
+DeepSVDD,0,0.342436
+DeepSVDD,0,0.727281
+DeepSVDD,0,0.413917
+DeepSVDD,0,0.185224
+DeepSVDD,0,0.516024
+DeepSVDD,0,0.397457
+DeepSVDD,0,0.777819
+DeepSVDD,0,0.832168
+DeepSVDD,0,0.621417
+DeepSVDD,0,0.389064
+DeepSVDD,1,0.794014
+DeepSVDD,0,0.563914
+DeepSVDD,0,0.548561
+DeepSVDD,0,0.593861
+DeepSVDD,0,0.371339
+DeepSVDD,1,0.771982
+DeepSVDD,0,0.26271
+DeepSVDD,0,0.179565
+DeepSVDD,0,0.360586
+DeepSVDD,0,0.643881
+DeepSVDD,0,0.24915
+DeepSVDD,0,0.613756
+DeepSVDD,0,0.457268
+DeepSVDD,0,0.433673
+DeepSVDD,0,0.248884
+DeepSVDD,1,0.440515
+DeepSVDD,1,0.81847
+DeepSVDD,0,0.731861
+DeepSVDD,1,0.764398
+DeepSVDD,0,0.478377
+DeepSVDD,0,0.614692
+DeepSVDD,1,0.814978
+DeepSVDD,0,0.770563
+DeepSVDD,0,0.084471
+DeepSVDD,0,0.394467
+DeepSVDD,0,0.406959
+DeepSVDD,0,0.284197
+DeepSVDD,0,0.45992
+DeepSVDD,0,0.376751
+DeepSVDD,0,0.238245
+DeepSVDD,0,0.321653
+DeepSVDD,0,0.258093
+DeepSVDD,0,0.472335
+DeepSVDD,0,0.411238
+DeepSVDD,0,0.392464
+DeepSVDD,0,0.104623
+DeepSVDD,0,0.302966
+DeepSVDD,1,0.922276
+DeepSVDD,0,0.407332
+DeepSVDD,0,0.296821
+DeepSVDD,0,0.433774
+DeepSVDD,0,0.222123
+DeepSVDD,0,0.628583
+DeepSVDD,0,0.409713
+DeepSVDD,0,0.698837
+DeepSVDD,0,0.818932
+DeepSVDD,0,0.509637
+DeepSVDD,0,0.641758
+DeepSVDD,0,0.233403
+DeepSVDD,0,0.558809
+DeepSVDD,0,0.361741
+DeepSVDD,1,0.762028
+DeepSVDD,0,0.56469
+DeepSVDD,0,0.803716
+DeepSVDD,0,0.501118
+DeepSVDD,0,0.81059
+DeepSVDD,0,0.564251
+DeepSVDD,1,0.701219
+DeepSVDD,0,0.554129
+DeepSVDD,0,0.339832
+DeepSVDD,0,0.548508
+DeepSVDD,0,0.274033
+DeepSVDD,1,0.959991
+DeepSVDD,0,0.728923
+DeepSVDD,0,0.686753
+DeepSVDD,0,0.336287
+DeepSVDD,0,0.627678
+DeepSVDD,0,0.806786
+DeepSVDD,0,0.476132
+DeepSVDD,1,0.731683
+DeepSVDD,0,0.738362
+DeepSVDD,0,0.731612
+DeepSVDD,0,0.495657
+DeepSVDD,0,0.449896
+DeepSVDD,0,0.364937
+DeepSVDD,0,0.942199
+DeepSVDD,0,0.491114
+DeepSVDD,0,0.501717
+DeepSVDD,0,0.497614
+DeepSVDD,0,0.518018
+DeepSVDD,0,0.317361
+DeepSVDD,0,0.563671
+DeepSVDD,0,0.90738
+DeepSVDD,0,0.433651
+DeepSVDD,0,0.318633
+DeepSVDD,0,0.238071
+DeepSVDD,0,0.459971
+DeepSVDD,0,0.604444
+DeepSVDD,0,0.32444
+DeepSVDD,0,0.415866
+DeepSVDD,1,0.923441
+DeepSVDD,0,0.721645
+DeepSVDD,0,0.263417
+DeepSVDD,0,0.191094
+DeepSVDD,1,0.855799
+DeepSVDD,0,0.699151
+DeepSVDD,0,0.276268
+DeepSVDD,0,0.740084
+DeepSVDD,1,0.40575
+DeepSVDD,0,0.119268
+DeepSVDD,0,0.551924
+DeepSVDD,0,0.366618
+DeepSVDD,0,0.724564
+DeepSVDD,0,0.511994
+DeepSVDD,0,0.18025
+DeepSVDD,0,0.634923
+DeepSVDD,0,0.608738
+DeepSVDD,0,0.271607
+DeepSVDD,0,0.298593
+DeepSVDD,0,0.404085
+DeepSVDD,0,0.341353
+DeepSVDD,0,0.458055
+DeepSVDD,0,0.310321
+DeepSVDD,0,0.195582
+DeepSVDD,0,0.558979
+DeepSVDD,0,0.535125
+DeepSVDD,0,0.522152
+DeepSVDD,1,0.904321
+DeepSVDD,0,0.858617
+DeepSVDD,0,0.220096
+DeepSVDD,0,0.396702
+DeepSVDD,0,0.553643
+DeepSVDD,0,0.499351
+DeepSVDD,1,0.919382
+DeepSVDD,0,0.323692
+DeepSVDD,0,0.46646
+DeepSVDD,0,0.270837
+DeepSVDD,0,0.351049
+DeepSVDD,0,0.625177
+DeepSVDD,0,0.589799
+DeepSVDD,0,0.270112
+DeepSVDD,0,0.546018
+DeepSVDD,0,0.453021
+DeepSVDD,0,0.508276
+DeepSVDD,1,0.614186
+DeepSVDD,0,0.70284
+DeepSVDD,1,0.621223
+DeepSVDD,0,0.518656
+DeepSVDD,0,0.686188
+DeepSVDD,0,0.084351
+DeepSVDD,0,0.410704
+DeepSVDD,1,0.746108
+DeepSVDD,0,0.632886
+DeepSVDD,0,0.50241
+DeepSVDD,0,0.264278
+DeepSVDD,0,0.235864
+DeepSVDD,0,0.451427
+DeepSVDD,0,0.20617
+DeepSVDD,0,0.211492
+DeepSVDD,0,0.117212
+DeepSVDD,0,0.243666
+DeepSVDD,1,0.906699
+DeepSVDD,0,0.313225
+DeepSVDD,0,0.600164
+DeepSVDD,0,0.358091
+DeepSVDD,0,0.208648
+DeepSVDD,0,0.533377
+DeepSVDD,0,0.209428
+DeepSVDD,0,0.307725
+DeepSVDD,0,0.723083
+DeepSVDD,0,0.7711
+DeepSVDD,0,0.477591
+DeepSVDD,0,0.380533
+DeepSVDD,0,0.373664
+DeepSVDD,0,0.229704
+DeepSVDD,0,0.274934
+DeepSVDD,0,0.156942
+DeepSVDD,0,0.548753
+DeepSVDD,0,0.397908
+DeepSVDD,0,0.319652
+DeepSVDD,0,0.250602
+DeepSVDD,1,0.926835
+DeepSVDD,0,0.524338
+DeepSVDD,0,0.277268
+DeepSVDD,0,0.818306
+DeepSVDD,0,0.369577
+DeepSVDD,0,0.846483
+DeepSVDD,0,0.696129
+DeepSVDD,0,0.426862
+DeepSVDD,1,0.96051
+DeepSVDD,0,0.059856
+DeepSVDD,1,0.920871
+DeepSVDD,0,0.605755
+DeepSVDD,0,0.512344
+DeepSVDD,0,0.38336
+DeepSVDD,0,0.908792
+DeepSVDD,0,0.697382
+DeepSVDD,1,0.712176
+DeepSVDD,0,0.468876
+DeepSVDD,0,0.787316
+DeepSVDD,0,0.456191
+DeepSVDD,0,0.270834
+DeepSVDD,0,0.735371
+DeepSVDD,0,0.362445
+DeepSVDD,0,0.476555
+DeepSVDD,0,0.62871
+DeepSVDD,0,0.255925
+DeepSVDD,0,0.552326
+DeepSVDD,0,0.438351
+DeepSVDD,0,0.261871
+DeepSVDD,0,0.397398
+DeepSVDD,0,0.33406
+DeepSVDD,0,0.639482
+DeepSVDD,0,0.189975
+DeepSVDD,0,0.460018
+DeepSVDD,0,0.443946
+DeepSVDD,0,0.560225
+DeepSVDD,0,0.283502
+DeepSVDD,0,0.444508
+DeepSVDD,1,0.876594
+DeepSVDD,0,0.887371
+DeepSVDD,0,0.261337
+DeepSVDD,1,0.828215
+DeepSVDD,0,0.32707
+DeepSVDD,0,0.302002
+DeepSVDD,0,0.447969
+DeepSVDD,0,0.336308
+DeepSVDD,0,0.259612
+DeepSVDD,0,0.289864
+DeepSVDD,0,0.555651
+DeepSVDD,0,0.691956
+DeepSVDD,0,0.245966
+DeepSVDD,0,0.061763
+DeepSVDD,0,0.128416
+DeepSVDD,0,0.485489
+DeepSVDD,0,0.528337
+DeepSVDD,1,0.812978
+DeepSVDD,0,0.233769
+DeepSVDD,0,0.53748
+DeepSVDD,0,0.712671
+DeepSVDD,0,0.75476
+DeepSVDD,0,0.183971
+DeepSVDD,0,0.441236
+DeepSVDD,0,0.605913
+DeepSVDD,0,0.870147
+DeepSVDD,0,0.731091
+DeepSVDD,0,0.29082
+DeepSVDD,0,0.499459
+DeepSVDD,0,0.207725
+DeepSVDD,0,0.626775
+DeepSVDD,0,0.909419
+DeepSVDD,0,0.293381
+DeepSVDD,0,0.759527
+DeepSVDD,0,0.597407
+DeepSVDD,0,0.462615
+DeepSVDD,0,0.703216
+DeepSVDD,0,0.834309
+DeepSVDD,0,0.728565
+DeepSVDD,0,0.740287
+DeepSVDD,0,0.261548
+DeepSVDD,0,0.569307
+DeepSVDD,0,0.176633
+DeepSVDD,0,0.310343
+DeepSVDD,0,0.77832
+DeepSVDD,0,0.819364
+DeepSVDD,0,0.631962
+DeepSVDD,0,0.172946
+DeepSVDD,0,0.520985
+DeepSVDD,0,0.667216
+DeepSVDD,0,0.513567
+DeepSVDD,0,0.87142
+DeepSVDD,0,0.516633
+DeepSVDD,0,0.162702
+DeepSVDD,0,0.104894
+DeepSVDD,0,0.340293
+DeepSVDD,0,0.410232
+DeepSVDD,0,0.501505
+DeepSVDD,0,0.525112
+DeepSVDD,1,0.709417
+DeepSVDD,0,0.232691
+DeepSVDD,0,0.242876
+DeepSVDD,0,0.364343
+DeepSVDD,0,0.290437
+DeepSVDD,1,0.897382
+DeepSVDD,0,0.412639
+DeepSVDD,1,0.89472
+DeepSVDD,0,0.355516
+DeepSVDD,0,0.531634
+DeepSVDD,0,0.639615
+DeepSVDD,0,0.369795
+DeepSVDD,0,0.745321
+DeepSVDD,0,0.465151
+DeepSVDD,0,0.71064
+DeepSVDD,1,0.803495
+DeepSVDD,0,0.555391
+DeepSVDD,0,0.446636
+DeepSVDD,1,0.477569
+DeepSVDD,0,0.830079
+DeepSVDD,0,0.432204
+DeepSVDD,0,0.589796
+DeepSVDD,0,0.401899
+DeepSVDD,0,0.481813
+DeepSVDD,0,0.528206
+DeepSVDD,0,0.297923
+DeepSVDD,0,0.763788
+DeepSVDD,0,0.299407
+DeepSVDD,0,0.179445
+DeepSVDD,0,0.609618
+DeepSVDD,0,0.48705
+DeepSVDD,0,0.648009
+DeepSVDD,0,0.72853
+DeepSVDD,0,0.573961
+DeepSVDD,0,0.5673
+DeepSVDD,1,0.851117
+DeepSVDD,0,0.462792
+DeepSVDD,0,0.431499
+DeepSVDD,0,0.254508
+DeepSVDD,0,0.425252
+DeepSVDD,0,0.597034
+DeepSVDD,0,0.55448
+DeepSVDD,1,0.67875
+DeepSVDD,0,0.294491
+DeepSVDD,0,0.460731
+DeepSVDD,0,0.379185
+DeepSVDD,1,0.87801
+DeepSVDD,0,0.569165
+DeepSVDD,0,0.537623
+DeepSVDD,0,0.184806
+DeepSVDD,0,0.410189
+DeepSVDD,0,0.466299
+DeepSVDD,0,0.41692
+DeepSVDD,0,0.697219
+DeepSVDD,0,0.953673
+DeepSVDD,1,0.836338
+DeepSVDD,0,0.423937
+DeepSVDD,0,0.591964
+DeepSVDD,1,0.771414
+DeepSVDD,0,0.257523
+DeepSVDD,0,0.580484
+DeepSVDD,0,0.683455
+DeepSVDD,0,0.679063
+DeepSVDD,0,0.667918
+DeepSVDD,0,0.518965
+DeepSVDD,0,0.16374
+DeepSVDD,0,0.208798
+DeepSVDD,0,0.683733
+DeepSVDD,0,0.432843
+DeepSVDD,0,0.65741
+DeepSVDD,0,0.327422
+DeepSVDD,0,0.846279
+DeepSVDD,0,0.275441
+DeepSVDD,0,0.658024
+DeepSVDD,0,0.636249
+DeepSVDD,0,0.45801
+DeepSVDD,0,0.750694
+DeepSVDD,0,0.362301
+DeepSVDD,0,0.288635
+DeepSVDD,0,0.915505
+DeepSVDD,0,0.383518
+DeepSVDD,0,0.475138
+DeepSVDD,0,0.598931
+DeepSVDD,0,0.344461
+DeepSVDD,1,0.890427
+DeepSVDD,0,0.294604
+DeepSVDD,0,0.307912
+DeepSVDD,0,0.162328
+DeepSVDD,0,0.511054
+DeepSVDD,1,0.657285
+DeepSVDD,0,0.503986
+DeepSVDD,0,0.594856
+DeepSVDD,0,0.437035
+DeepSVDD,0,0.5916
+DeepSVDD,0,0.169882
+DeepSVDD,1,0.55504
+DeepSVDD,0,0.552248
+DeepSVDD,1,0.74842
+DeepSVDD,0,0.352109
+DeepSVDD,0,0.233847
+DeepSVDD,0,0.65434
+DeepSVDD,0,0.323506
+DeepSVDD,0,0.57197
+DeepSVDD,0,0.421861
+DeepSVDD,0,0.551846
+DeepSVDD,0,0.617343
+DeepSVDD,1,0.722372
+DeepSVDD,0,0.410298
+DeepSVDD,1,0.606805
+DeepSVDD,0,0.265527
+DeepSVDD,0,0.324242
+DeepSVDD,0,0.239877
+DeepSVDD,1,0.735704
+DeepSVDD,0,0.255164
+DeepSVDD,0,0.560581
+DeepSVDD,0,0.850882
+DeepSVDD,0,0.339774
+DeepSVDD,0,0.365111
+DeepSVDD,0,0.604699
+DeepSVDD,0,0.745698
+DeepSVDD,0,0.61476
+DeepSVDD,0,0.737702
+DeepSVDD,0,0.402046
+DeepSVDD,0,0.371281
+DeepSVDD,0,0.662677
+DeepSVDD,0,0.438102
+DeepSVDD,0,0.26811
+DeepSVDD,0,0.491305
+DeepSVDD,0,0.363938
+DeepSVDD,0,0.66739
+DeepSVDD,0,0.665212
+DeepSVDD,0,0.496043
+DeepSVDD,1,0.868483
+DeepSVDD,0,0.592113
+DeepSVDD,0,0.494648
+DeepSVDD,0,0.519826
+DeepSVDD,0,0.678233
+DeepSVDD,0,0.214088
+DeepSVDD,0,0.391888
+DeepSVDD,0,0.656487
+DeepSVDD,0,0.335056
+DeepSVDD,0,0.505623
+DeepSVDD,0,0.761267
+DeepSVDD,0,0.746252
+DeepSVDD,0,0.309954
+DeepSVDD,0,0.635753
+DeepSVDD,0,0.543268
+DeepSVDD,0,0.531069
+DeepSVDD,0,0.103723
+DeepSVDD,0,0.634926
+DeepSVDD,0,0.738656
+DeepSVDD,1,0.627242
+DeepSVDD,0,0.612814
+DeepSVDD,0,0.454482
+DeepSVDD,0,0.321484
+DeepSVDD,0,0.441241
+DeepSVDD,0,0.247311
+DeepSVDD,0,0.437044
+DeepSVDD,0,0.565011
+DeepSVDD,0,0.332583
+DeepSVDD,0,0.22404
+DeepSVDD,0,0.432098
+DeepSVDD,0,0.282609
+DeepSVDD,0,0.169326
+DeepSVDD,0,0.68361
+DeepSVDD,0,0.601524
+DeepSVDD,1,0.731778
+DeepSVDD,0,0.737018
+DeepSVDD,0,0.187966
+DeepSVDD,0,0.746255
+DeepSVDD,0,0.303002
+DeepSVDD,1,0.380265
+DeepSVDD,0,0.363819
+DeepSVDD,0,0.697906
+DeepSVDD,0,0.326911
+DeepSVDD,0,0.24324
+DeepSVDD,0,0.723365
+DeepSVDD,1,0.618168
+DeepSVDD,0,0.774179
+DeepSVDD,0,0.465071
+DeepSVDD,0,0.77035
+DeepSVDD,0,0.40858
+DeepSVDD,0,0.790986
+DeepSVDD,0,0.396005
+DeepSVDD,0,0.554146
+DeepSVDD,0,0.575673
+DeepSVDD,0,0.54204
+DeepSVDD,0,0.556577
+DeepSVDD,0,0.720224
+DeepSVDD,0,0.422058
+DeepSVDD,1,0.822535
+DeepSVDD,0,0.371003
+DeepSVDD,0,0.223691
+DeepSVDD,0,0.875491
+DeepSVDD,0,0.220511
+DeepSVDD,0,0.41208
+DeepSVDD,0,0.256465
+DeepSVDD,0,0.404138
+DeepSVDD,0,0.423577
+DeepSVDD,0,0.253938
+DeepSVDD,0,0.525263
+DeepSVDD,0,0.8806
+DeepSVDD,0,0.287203
+DeepSVDD,1,0.927257
+DeepSVDD,0,0.633844
+DeepSVDD,0,0.806932
+DeepSVDD,0,0.553465
+DeepSVDD,1,0.720418
+DeepSVDD,0,0.091853
+DeepSVDD,0,0.277149
+DeepSVDD,0,0.594525
+DeepSVDD,0,0.355114
+DeepSVDD,0,0.544532
+DeepSVDD,0,0.544247
+DeepSVDD,0,0.652849
+DeepSVDD,0,0.77029
+DeepSVDD,0,0.126501
+DeepSVDD,0,0.751025
+DeepSVDD,0,0.674023
+DeepSVDD,0,0.27449
+DeepSVDD,0,0.514924
+DeepSVDD,0,0.370245
+DeepSVDD,0,0.148222
+DeepSVDD,0,0.464553
+DeepSVDD,1,0.940303
+DeepSVDD,0,0.335764
+DeepSVDD,0,0.374059
+DeepSVDD,0,0.721771
+DeepSVDD,0,0.808362
+DeepSVDD,0,0.074016
+DeepSVDD,0,0.272202
+DeepSVDD,0,0.456629
+DeepSVDD,0,0.432691
+DeepSVDD,0,0.49058
+DeepSVDD,0,0.38487
+DeepSVDD,0,0.464259
+DeepSVDD,0,0.183096
+DeepSVDD,0,0.447815
+DeepSVDD,0,0.292372
+DeepSVDD,0,0.104908
+DeepSVDD,0,0.37358
+DeepSVDD,0,0.550902
+DeepSVDD,0,0.571573
+DeepSVDD,0,0.273143
+DeepSVDD,0,0.657507
+DeepSVDD,0,0.459996
+DeepSVDD,0,0.593469
+DeepSVDD,0,0.416234
+DeepSVDD,0,0.299946
+DeepSVDD,0,0.45206
+DeepSVDD,0,0.491282
+DeepSVDD,0,0.831459
+DeepSVDD,0,0.318441
+DeepSVDD,0,0.567591
+DeepSVDD,0,0.501745
+DeepSVDD,0,0.50592
+DeepSVDD,0,0.440341
+DeepSVDD,0,0.393788
+DeepSVDD,0,0.149401
+DeepSVDD,0,0.713883
+DeepSVDD,0,0.162267
+DeepSVDD,0,0.588143
+DeepSVDD,0,0.737002
+DeepSVDD,0,0.775085
+DeepSVDD,0,0.51033
+DeepSVDD,0,0.604964
+DeepSVDD,0,0.55122
+DeepSVDD,0,0.762134
+DeepSVDD,0,0.474814
+DeepSVDD,0,0.390643
+DeepSVDD,0,0.717162
+DeepSVDD,1,0.889206
+DeepSVDD,0,0.257861
+DeepSVDD,1,0.710551
+DeepSVDD,0,0.551689
+DeepSVDD,0,0.555549
+DeepSVDD,0,0.684399
+DeepSVDD,0,0.427648
+DeepSVDD,0,0.63583
+DeepSVDD,0,0.369729
+DeepSVDD,0,0.699618
+DeepSVDD,0,0.154656
+DeepSVDD,0,0.358336
+DeepSVDD,0,0.463175
+DeepSVDD,0,0.457414
+DeepSVDD,0,0.677664
+DeepSVDD,0,0.510445
+DeepSVDD,0,0.669238
+DeepSVDD,0,0.711217
+DeepSVDD,0,0.469149
+DeepSVDD,0,0.369474
+DeepSVDD,0,0.78085
+DeepSVDD,0,0.622303
+DeepSVDD,0,0.216446
+DeepSVDD,0,0.387376
+DeepSVDD,0,0.555499
+DeepSVDD,0,0.602603
+DeepSVDD,0,0.624139
+DeepSVDD,0,0.431227
+DeepSVDD,0,0.597272
+DeepSVDD,1,0.77875
+DeepSVDD,0,0.431212
+DeepSVDD,0,0.594523
+DeepSVDD,0,0.768376
+DeepSVDD,0,0.746412
+DeepSVDD,0,0.528872
+DeepSVDD,0,0.37558
+DeepSVDD,0,0.174725
+DeepSVDD,1,0.801742
+DeepSVDD,0,0.673024
+DeepSVDD,0,0.175106
+DeepSVDD,1,0.809409
+DeepSVDD,0,0.791598
+DeepSVDD,0,0.529017
+DeepSVDD,1,0.748324
+DeepSVDD,0,0.319199
+DeepSVDD,0,0.395287
+DeepSVDD,0,0.676737
+DeepSVDD,0,0.739929
+DeepSVDD,0,0.672907
+DeepSVDD,1,0.922956
+DeepSVDD,1,0.902554
+DeepSVDD,0,0.365384
+DeepSVDD,0,0.751943
+DeepSVDD,0,0.617788
+DeepSVDD,0,0.502524
+DeepSVDD,0,0.527242
+DeepSVDD,0,0.381171
+DeepSVDD,0,0.838279
+DeepSVDD,0,0.151457
+DeepSVDD,0,0.766413
+DeepSVDD,0,0.301829
+DeepSVDD,0,0.142718
+DeepSVDD,0,0.385498
+DeepSVDD,0,0.844413
+DeepSVDD,0,0.627661
+DeepSVDD,0,0.686735
+DeepSVDD,0,0.695687
+DeepSVDD,0,0.489126
+DeepSVDD,0,0.252947
+DeepSVDD,0,0.534724
+DeepSVDD,0,0.588006
+DeepSVDD,1,0.79741
+DeepSVDD,0,0.628534
+DeepSVDD,0,0.408262
+DeepSVDD,0,0.525227
+DeepSVDD,0,0.325588
+DeepSVDD,0,0.626159
+DeepSVDD,0,0.366573
+DeepSVDD,0,0.728395
+DeepSVDD,1,0.653806
+DeepSVDD,0,0.413647
+DeepSVDD,0,0.776919
+DeepSVDD,0,0.573814
+DeepSVDD,0,0.577477
+DeepSVDD,0,0.742787
+DeepSVDD,0,0.312793
+DeepSVDD,0,0.699283
+DeepSVDD,1,0.68072
+DeepSVDD,0,0.401527
+DeepSVDD,0,0.602823
+DeepSVDD,0,0.626493
+DeepSVDD,0,0.748941
+DeepSVDD,0,0.642628
+DeepSVDD,0,0.316168
+DeepSVDD,0,0.632234
+DeepSVDD,0,0.465949
+DeepSVDD,0,0.536225
+DeepSVDD,0,0.23645
+DeepSVDD,0,0.746006
+DeepSVDD,0,0.162413
+DeepSVDD,0,0.290084
+DeepSVDD,1,0.914543
+DeepSVDD,0,0.205978
+DeepSVDD,0,0.670739
+DeepSVDD,0,0.228202
+DeepSVDD,0,0.417311
+DeepSVDD,0,0.791478
+DeepSVDD,0,0.67527
+DeepSVDD,0,0.572289
+DeepSVDD,0,0.550275
+DeepSVDD,0,0.248783
+DeepSVDD,0,0.403447
+DeepSVDD,0,0.364324
+DeepSVDD,0,0.273214
+DeepSVDD,0,0.632147
+DeepSVDD,0,0.35489
+DeepSVDD,0,0.238037
+DeepSVDD,0,0.389461
+DeepSVDD,0,0.160417
+DeepSVDD,0,0.611798
+DeepSVDD,0,0.683312
+DeepSVDD,0,0.265951
+DeepSVDD,0,0.842443
+DeepSVDD,0,0.198104
+DeepSVDD,0,0.556494
+DeepSVDD,0,0.303912
+DeepSVDD,0,0.288541
+DeepSVDD,0,0.523863
+DeepSVDD,0,0.27826
+DeepSVDD,0,0.654989
+DeepSVDD,0,0.349813
+DeepSVDD,0,0.328036
+DeepSVDD,0,0.746166
+DeepSVDD,0,0.689118
+DeepSVDD,0,0.726711
+DeepSVDD,0,0.794934
+DeepSVDD,0,0.645865
+DeepSVDD,0,0.246599
+DeepSVDD,0,0.368935
+DeepSVDD,0,0.685922
+DeepSVDD,0,0.659396
+DeepSVDD,0,0.665094
+DeepSVDD,0,0.084493
+DeepSVDD,0,0.707376
+DeepSVDD,1,0.611141
+DeepSVDD,0,0.168556
+DeepSVDD,0,0.900585
+DeepSVDD,0,0.720135
+DeepSVDD,0,0.426581
+DeepSVDD,0,0.470486
+DeepSVDD,0,0.185913
+DeepSVDD,0,0.721164
+DeepSVDD,0,0.573595
+DeepSVDD,0,0.238375
+DeepSVDD,0,0.822189
+DeepSVDD,0,0.415557
+DeepSVDD,0,0.336365
+DeepSVDD,0,0.607556
+DeepSVDD,0,0.630677
+DeepSVDD,0,0.366763
+DeepSVDD,0,0.484208
+DeepSVDD,0,0.550352
+DeepSVDD,1,0.760796
+DeepSVDD,0,0.664
+DeepSVDD,0,0.739107
+DeepSVDD,0,0.505573
+DeepSVDD,0,0.610337
+DeepSVDD,0,0.616585
+DeepSVDD,0,0.079834
+DeepSVDD,0,0.467476
+DeepSVDD,0,0.19552
+DeepSVDD,0,0.226486
+DeepSVDD,0,0.650818
+DeepSVDD,0,0.495096
+DeepSVDD,0,0.493912
+DeepSVDD,0,0.37586
+DeepSVDD,0,0.360639
+DeepSVDD,0,0.378135
+DeepSVDD,1,0.686447
+DeepSVDD,0,0.666411
+DeepSVDD,0,0.343386
+DeepSVDD,0,0.551186
+DeepSVDD,0,0.504125
+DeepSVDD,0,0.5762
+DeepSVDD,0,0.550498
+DeepSVDD,0,0.428032
+DeepSVDD,0,0.46954
+DeepSVDD,0,0.584188
+DeepSVDD,0,0.150058
+DeepSVDD,0,0.77334
+DeepSVDD,0,0.597688
+DeepSVDD,0,0.202265
+DeepSVDD,0,0.676766
+DeepSVDD,0,0.279681
+DeepSVDD,0,0.843664
+DeepSVDD,0,0.700092
+DeepSVDD,0,0.389247
+DeepSVDD,1,0.854985
+DeepSVDD,1,0.83468
+DeepSVDD,0,0.407387
+DeepSVDD,0,0.837261
+DeepSVDD,0,0.528596
+DeepSVDD,0,0.891888
+DeepSVDD,0,0.520066
+DeepSVDD,0,0.146118
+DeepSVDD,0,0.179836
+DeepSVDD,0,0.763821
+DeepSVDD,0,0.442639
+DeepSVDD,0,0.742027
+DeepSVDD,0,0.436513
+DeepSVDD,0,0.143742
+DeepSVDD,0,0.267235
+DeepSVDD,0,0.531248
+DeepSVDD,0,0.3568
+DeepSVDD,0,0.263295
+DeepSVDD,0,0.322516
+DeepSVDD,1,0.691657
+DeepSVDD,0,0.630986
+DeepSVDD,0,0.546474
+DeepSVDD,0,0.398501
+DeepSVDD,0,0.299447
+DeepSVDD,1,0.668784
+DeepSVDD,0,0.646434
+DeepSVDD,0,0.759763
+DeepSVDD,0,0.448893
+DeepSVDD,0,0.419624
+DeepSVDD,0,0.675452
+DeepSVDD,0,0.456652
+DeepSVDD,0,0.345033
+DeepSVDD,0,0.31311
+DeepSVDD,0,0.391461
+DeepSVDD,0,0.669772
+DeepSVDD,0,0.696128
+DeepSVDD,0,0.232467
+DeepSVDD,0,0.833695
+DeepSVDD,0,0.178136
+DeepSVDD,0,0.789654
+DeepSVDD,0,0.472782
+DeepSVDD,1,0.726997
+DeepSVDD,0,0.558071
+DeepSVDD,0,0.197029
+DeepSVDD,0,0.291244
+DeepSVDD,0,0.259767
+DeepSVDD,0,0.581699
+DeepSVDD,0,0.49094
+DeepSVDD,0,0.401799
+DeepSVDD,0,0.353141
+DeepSVDD,0,0.568237
+DeepSVDD,0,0.632093
+DeepSVDD,0,0.567751
+DeepSVDD,0,0.449673
+DeepSVDD,0,0.495499
+DeepSVDD,0,0.489512
+DeepSVDD,0,0.437794
+DeepSVDD,0,0.605406
+DeepSVDD,1,0.752334
+DeepSVDD,1,0.88546
+DeepSVDD,0,0.586038
+DeepSVDD,0,0.225155
+DeepSVDD,0,0.674118
+DeepSVDD,0,0.753316
+DeepSVDD,0,0.759256
+DeepSVDD,0,0.34792
+DeepSVDD,0,0.59674
+DeepSVDD,0,0.35873
+DeepSVDD,0,0.548359
+DeepSVDD,0,0.706725
+DeepSVDD,0,0.6802
+DeepSVDD,0,0.370403
+DeepSVDD,0,0.508481
+DeepSVDD,0,0.515324
+DeepSVDD,0,0.594777
+DeepSVDD,0,0.447282
+DeepSVDD,0,0.348346
+DeepSVDD,0,0.45974
+DeepSVDD,0,0.786774
+DeepSVDD,0,0.251447
+DeepSVDD,0,0.247532
+DeepSVDD,0,0.300562
+DeepSVDD,1,0.876086
+DeepSVDD,0,0.538732
+DeepSVDD,1,0.857447
+DeepSVDD,0,0.169129
+DeepSVDD,0,0.587285
+DeepSVDD,0,0.912228
+DeepSVDD,0,0.733735
+DeepSVDD,0,0.551304
+DeepSVDD,0,0.294101
+DeepSVDD,0,0.459072
+DeepSVDD,0,0.432723
+DeepSVDD,0,0.550065
+DeepSVDD,0,0.196878
+DeepSVDD,0,0.449934
+DeepSVDD,0,0.310447
+DeepSVDD,1,0.794044
+DeepSVDD,0,0.613054
+DeepSVDD,0,0.55508
+DeepSVDD,0,0.596971
+DeepSVDD,0,0.433525
+DeepSVDD,1,0.804432
+DeepSVDD,0,0.254129
+DeepSVDD,0,0.477273
+DeepSVDD,1,0.605549
+DeepSVDD,0,0.350652
+DeepSVDD,0,0.278798
+DeepSVDD,0,0.654342
+DeepSVDD,1,0.937787
+DeepSVDD,0,0.452553
+DeepSVDD,0,0.175473
+DeepSVDD,0,0.316773
+DeepSVDD,0,0.246487
+DeepSVDD,0,0.345497
+DeepSVDD,0,0.553147
+DeepSVDD,0,0.389286
+DeepSVDD,0,0.804729
+DeepSVDD,0,0.89058
+DeepSVDD,0,0.785764
+DeepSVDD,1,0.649139
+DeepSVDD,0,0.694757
+DeepSVDD,0,0.41763
+DeepSVDD,0,0.250898
+DeepSVDD,0,0.354123
+DeepSVDD,0,0.622874
+DeepSVDD,0,0.341859
+DeepSVDD,0,0.685453
+DeepSVDD,0,0.582288
+DeepSVDD,0,0.298765
+DeepSVDD,0,0.570617
+DeepSVDD,1,0.583037
+DeepSVDD,0,0.288851
+DeepSVDD,0,0.279592
+DeepSVDD,1,0.756494
+DeepSVDD,0,0.815458
+DeepSVDD,0,0.730897
+DeepSVDD,0,0.45165
+DeepSVDD,1,0.818621
+DeepSVDD,0,0.052315
+DeepSVDD,0,0.27934
+DeepSVDD,0,0.488539
+DeepSVDD,0,0.220131
+DeepSVDD,0,0.655739
+DeepSVDD,1,0.642338
+DeepSVDD,0,0.187294
+DeepSVDD,0,0.438068
+DeepSVDD,0,0.903305
+DeepSVDD,0,0.431318
+DeepSVDD,0,0.700837
+DeepSVDD,0,0.507463
+DeepSVDD,0,0.384252
+DeepSVDD,0,0.877693
+DeepSVDD,1,0.88231
+DeepSVDD,0,0.328433
+DeepSVDD,0,0.668167
+DeepSVDD,0,0.895347
+DeepSVDD,0,0.309765
+DeepSVDD,1,0.928378
+DeepSVDD,0,0.3152
+DeepSVDD,0,0.526971
+DeepSVDD,0,0.650975
+DeepSVDD,0,0.210742
+DeepSVDD,0,0.588208
+DeepSVDD,0,0.720369
+DeepSVDD,0,0.528405
+DeepSVDD,0,0.069262
+DeepSVDD,0,0.650882
+DeepSVDD,0,0.260034
+DeepSVDD,0,0.31219
+DeepSVDD,0,0.568313
+DeepSVDD,0,0.198863
+DeepSVDD,1,0.733142
+DeepSVDD,1,0.701208
+DeepSVDD,1,0.830731
+DeepSVDD,0,0.588286
+DeepSVDD,0,0.304097
+DeepSVDD,0,0.620568
+DeepSVDD,0,0.264518
+DeepSVDD,0,0.526051
+DeepSVDD,1,0.782346
+DeepSVDD,0,0.494821
+DeepSVDD,0,0.344989
+DeepSVDD,0,0.152299
+DeepSVDD,0,0.256752
+DeepSVDD,0,0.540761
+DeepSVDD,0,0.34905
+DeepSVDD,0,0.146324
+DeepSVDD,0,0.491125
+DeepSVDD,0,0.398858
+DeepSVDD,0,0.343142
+DeepSVDD,0,0.318421
+DeepSVDD,0,0.738137
+DeepSVDD,0,0.650799
+DeepSVDD,0,0.123586
+DeepSVDD,1,0.613023
+DeepSVDD,0,0.671345
+DeepSVDD,0,0.675922
+DeepSVDD,0,0.546541
+DeepSVDD,0,0.529723
+DeepSVDD,0,0.49676
+DeepSVDD,0,0.819236
+DeepSVDD,0,0.358824
+DeepSVDD,1,0.721672
+DeepSVDD,0,0.242984
+DeepSVDD,1,0.727317
+DeepSVDD,0,0.836071
+DeepSVDD,0,0.570633
+DeepSVDD,0,0.456206
+DeepSVDD,0,0.167395
+DeepSVDD,0,0.346852
+DeepSVDD,0,0.48143
+DeepSVDD,1,0.770826
+DeepSVDD,0,0.380055
+DeepSVDD,0,0.647717
+DeepSVDD,0,0.416273
+DeepSVDD,1,0.843386
+DeepSVDD,0,0.339658
+DeepSVDD,0,0.236382
+DeepSVDD,0,0.244614
+DeepSVDD,1,0.763023
+DeepSVDD,0,0.440696
+DeepSVDD,0,0.56366
+DeepSVDD,0,0.507271
+DeepSVDD,0,0.725639
+DeepSVDD,0,0.213763
+DeepSVDD,0,0.703557
+DeepSVDD,0,0.347079
+DeepSVDD,0,0.570167
+DeepSVDD,0,0.507162
+DeepSVDD,0,0.60658
+DeepSVDD,0,0.41168
+DeepSVDD,0,0.345277
+DeepSVDD,0,0.761057
+DeepSVDD,0,0.241779
+DeepSVDD,0,0.188304
+DeepSVDD,0,0.64015
+DeepSVDD,0,0.19358
+DeepSVDD,0,0.228954
+DeepSVDD,0,0.476463
+DeepSVDD,0,0.712945
+DeepSVDD,0,0.482113
+DeepSVDD,0,0.736182
+DeepSVDD,0,0.273062
+DeepSVDD,0,0.657454
+DeepSVDD,0,0.28227
+DeepSVDD,0,0.293962
+DeepSVDD,0,0.719948
+DeepSVDD,0,0.268501
+DeepSVDD,0,0.393835
+DeepSVDD,0,0.34793
+DeepSVDD,0,0.316683
+DeepSVDD,0,0.092251
+DeepSVDD,0,0.487204
+DeepSVDD,0,0.391271
+DeepSVDD,0,0.44533
+DeepSVDD,0,0.557135
+DeepSVDD,0,0.475671
+DeepSVDD,0,0.370489
+DeepSVDD,0,0.572995
+DeepSVDD,0,0.506844
+DeepSVDD,0,0.852987
+DeepSVDD,0,0.333969
+DeepSVDD,0,0.662072
+DeepSVDD,0,0.517212
+DeepSVDD,0,0.402443
+DeepSVDD,0,0.451068
+DeepSVDD,1,0.596564
+DeepSVDD,0,0.661372
+DeepSVDD,0,0.289887
+DeepSVDD,0,0.840841
+DeepSVDD,0,0.194792
+DeepSVDD,0,0.829764
+DeepSVDD,0,0.73875
+DeepSVDD,0,0.517194
+DeepSVDD,0,0.263026
+DeepSVDD,0,0.290313
+DeepSVDD,0,0.335585
+DeepSVDD,1,0.889385
+DeepSVDD,0,0.23366
+DeepSVDD,0,0.281834
+DeepSVDD,0,0.362877
+DeepSVDD,0,0.220007
+DeepSVDD,0,0.486783
+DeepSVDD,0,0.393937
+DeepSVDD,0,0.703922
+DeepSVDD,0,0.441691
+DeepSVDD,0,0.543832
+DeepSVDD,1,0.867762
+DeepSVDD,0,0.480033
+DeepSVDD,0,0.832958
+DeepSVDD,0,0.885273
+DeepSVDD,0,0.209354
+DeepSVDD,0,0.200348
+DeepSVDD,0,0.368161
+DeepSVDD,1,0.581397
+DeepSVDD,0,0.273416
+DeepSVDD,0,0.393614
+DeepSVDD,0,0.520558
+DeepSVDD,0,0.774925
+DeepSVDD,1,0.616523
+DeepSVDD,0,0.603079
+DeepSVDD,0,0.623927
+DeepSVDD,1,0.852273
+DeepSVDD,0,0.232244
+DeepSVDD,0,0.438105
+DeepSVDD,0,0.853466
+DeepSVDD,0,0.291389
+DeepSVDD,0,0.273753
+DeepSVDD,0,0.51389
+DeepSVDD,1,0.722462
+DeepSVDD,0,0.724733
+DeepSVDD,1,0.861782
+DeepSVDD,1,0.807695
+DeepSVDD,0,0.734843
+DeepSVDD,1,0.797559
+DeepSVDD,0,0.345408
+DeepSVDD,0,0.696592
+DeepSVDD,0,0.592617
+DeepSVDD,0,0.350067
+DeepSVDD,1,0.829693
+DeepSVDD,0,0.495726
+DeepSVDD,0,0.502966
+DeepSVDD,0,0.569206
+DeepSVDD,0,0.333048
+DeepSVDD,0,0.813263
+DeepSVDD,0,0.397259
+DeepSVDD,0,0.258103
+DeepSVDD,0,0.514875
+DeepSVDD,1,0.708894
+DeepSVDD,0,0.23592
+DeepSVDD,0,0.56198
+DeepSVDD,1,0.899433
+DeepSVDD,1,0.670103
+DeepSVDD,0,0.08815
+DeepSVDD,0,0.437898
+DeepSVDD,0,0.272807
+DeepSVDD,0,0.226383
+DeepSVDD,0,0.39891
+DeepSVDD,0,0.882356
+DeepSVDD,0,0.883581
+DeepSVDD,0,0.414416
+DeepSVDD,0,0.158639
+DeepSVDD,0,0.2429
+DeepSVDD,0,0.602877
+DeepSVDD,0,0.360679
+DeepSVDD,0,0.227777
+DeepSVDD,0,0.45478
+DeepSVDD,0,0.125523
+DeepSVDD,1,0.663869
+DeepSVDD,0,0.353817
+DeepSVDD,0,0.747619
+DeepSVDD,0,0.474257
+DeepSVDD,0,0.494114
+DeepSVDD,0,0.105181
+DeepSVDD,0,0.47541
+DeepSVDD,0,0.566111
+DeepSVDD,0,0.737449
+DeepSVDD,0,0.612328
+DeepSVDD,0,0.260402
+DeepSVDD,0,0.489781
+DeepSVDD,0,0.246065
+DeepSVDD,0,0.670046
+DeepSVDD,0,0.397884
+DeepSVDD,0,0.191983
+DeepSVDD,0,0.508256
+DeepSVDD,0,0.385604
+DeepSVDD,0,0.58054
+DeepSVDD,0,0.756022
+DeepSVDD,0,0.52655
+DeepSVDD,0,0.524247

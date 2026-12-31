@@ -1,0 +1,540 @@
+# Master Template Registry for SciFig Classic v3.0.0 (48 Runnable Templates)
+version: "3.0.0"
+templates:
+  # === Basic (1-7) ===
+  - id: "01_single_line"
+    title: "单变量折线图"
+    title_en: "Single-Variable Line Plot"
+    category: "basic"
+    domain: "general"
+    path: "templates/basic/01_single_line"
+    script: "templates/basic/01_single_line/template.py"
+    data: "templates/basic/01_single_line/sample_data.csv"
+    description: "带关键节点标注、趋势参考线与清洁网格的单变量序列折线图。"
+    tags: ["line", "trend", "time-series", "basic"]
+
+  - id: "02_multi_algorithm_line"
+    title: "多算法折线图"
+    title_en: "Multi-Algorithm Line Comparison"
+    category: "basic"
+    domain: "machine_learning"
+    path: "templates/basic/02_multi_algorithm_line"
+    script: "templates/basic/02_multi_algorithm_line/template.py"
+    data: "templates/basic/02_multi_algorithm_line/sample_data.csv"
+    description: "颜色+线型+标记三通道编码的多方法性能曲线对比图（含末端直接标注）。"
+    tags: ["line", "comparison", "line-patterns", "basic"]
+
+  - id: "03_line_error_band"
+    title: "带误差带的折线图"
+    title_en: "Line Plot with Error Band"
+    category: "basic"
+    domain: "machine_learning"
+    path: "templates/basic/03_line_error_band"
+    script: "templates/basic/03_line_error_band/template.py"
+    data: "templates/basic/03_line_error_band/sample_data.csv"
+    description: "展示均值曲线与 95% CI 或 ±1 SD 半透明误差带的实验曲线模板。"
+    tags: ["line", "error-band", "ci", "uncertainty"]
+
+  - id: "04_scatter_regression"
+    title: "散点回归图"
+    title_en: "Scatter Plot with Regression Fit"
+    category: "basic"
+    domain: "statistics"
+    path: "templates/basic/04_scatter_regression"
+    script: "templates/basic/04_scatter_regression/template.py"
+    data: "templates/basic/04_scatter_regression/sample_data.csv"
+    description: "分组散点图叠加线性拟合线、置信区间带与 R²/r 统计摘要。"
+    tags: ["scatter", "regression", "correlation"]
+
+  - id: "05_grouped_bar"
+    title: "分组柱状图"
+    title_en: "Grouped Bar Chart with Error Bars"
+    category: "basic"
+    domain: "general"
+    path: "templates/basic/05_grouped_bar"
+    script: "templates/basic/05_grouped_bar/template.py"
+    data: "templates/basic/05_grouped_bar/sample_data.csv"
+    description: "零基线分组柱状图，附带误差棒、清晰数值标签与灰度友好编码。"
+    tags: ["bar", "grouped", "comparison", "error-bar"]
+
+  - id: "06_horizontal_dot"
+    title: "横向点图（克利夫兰点图）"
+    title_en: "Horizontal Cleveland Dot Plot"
+    category: "basic"
+    domain: "general"
+    path: "templates/basic/06_horizontal_dot"
+    script: "templates/basic/06_horizontal_dot/template.py"
+    data: "templates/basic/06_horizontal_dot/sample_data.csv"
+    description: "适合长方法名的横向排序点图/哑铃图，彻底避免斜排 X 轴标签。"
+    tags: ["dot-plot", "ranking", "horizontal", "cleveland"]
+
+  - id: "07_multi_panel"
+    title: "多面板组合图"
+    title_en: "Multi-Panel Composite Figure"
+    category: "basic"
+    domain: "general"
+    path: "templates/basic/07_multi_panel"
+    script: "templates/basic/07_multi_panel/template.py"
+    data: "templates/basic/07_multi_panel/sample_data.csv"
+    description: "基于 GridSpec 的不对称多面板排版，统一小写粗体 a/b/c 面板标签。"
+    tags: ["multi-panel", "gridspec", "layout", "composite"]
+
+  # === Statistics (8-15) ===
+  - id: "08_boxplot"
+    title: "箱线图（叠原始散点）"
+    title_en: "Boxplot with Jittered Raw Data"
+    category: "statistics"
+    domain: "statistics"
+    path: "templates/statistics/08_boxplot"
+    script: "templates/statistics/08_boxplot/template.py"
+    data: "templates/statistics/08_boxplot/sample_data.csv"
+    description: "四分位箱线图叠加半透明原始样本点与样本量 n 标注。"
+    tags: ["boxplot", "distribution", "raw-data"]
+
+  - id: "09_violin"
+    title: "小提琴图"
+    title_en: "Violin Distribution Plot"
+    category: "statistics"
+    domain: "statistics"
+    path: "templates/statistics/09_violin"
+    script: "templates/statistics/09_violin/template.py"
+    data: "templates/statistics/09_violin/sample_data.csv"
+    description: "核密度小提琴图内置四分位箱和中位数标记，揭示多峰分布。"
+    tags: ["violin", "density", "distribution"]
+
+  - id: "10_raincloud_summary"
+    title: "原始散点与统计摘要组合图"
+    title_en: "Raincloud / Raw Scatter + Summary Plot"
+    category: "statistics"
+    domain: "statistics"
+    path: "templates/statistics/10_raincloud_summary"
+    script: "templates/statistics/10_raincloud_summary/template.py"
+    data: "templates/statistics/10_raincloud_summary/sample_data.csv"
+    description: "半核密度曲线 + 原始散点 + 均值与 95% Bootstrap CI 三合一云雨图。"
+    tags: ["raincloud", "bootstrap", "distribution", "plos"]
+
+  - id: "11_forest_plot"
+    title: "森林图（效应量与置信区间）"
+    title_en: "Forest Plot of Effect Sizes & 95% CI"
+    category: "statistics"
+    domain: "statistics"
+    path: "templates/statistics/11_forest_plot"
+    script: "templates/statistics/11_forest_plot/template.py"
+    data: "templates/statistics/11_forest_plot/sample_data.csv"
+    description: "双指标/多对比组的配对效应量森林图，带零线、右对齐精确数值与 95% CI。"
+    tags: ["forest-plot", "ci", "meta-analysis", "paired"]
+
+  - id: "12_paired_diff"
+    title: "配对差值图"
+    title_en: "Paired Difference Estimation Plot"
+    category: "statistics"
+    domain: "statistics"
+    path: "templates/statistics/12_paired_diff"
+    script: "templates/statistics/12_paired_diff/template.py"
+    data: "templates/statistics/12_paired_diff/sample_data.csv"
+    description: "左侧展示配对个体连线，右侧展示 Bootstrap 配对均值差分布与 95% CI。"
+    tags: ["paired", "gardner-altman", "estimation", "bootstrap"]
+
+  - id: "13_ecdf"
+    title: "经验累积分布图 (ECDF)"
+    title_en: "Empirical Cumulative Distribution Function"
+    category: "statistics"
+    domain: "time_series"
+    path: "templates/statistics/13_ecdf"
+    script: "templates/statistics/13_ecdf/template.py"
+    data: "templates/statistics/13_ecdf/sample_data.csv"
+    description: "无分箱偏差的 ECDF 阶梯曲线，叠加分位阈值（P50/P95）参考线。"
+    tags: ["ecdf", "cdf", "quantile", "anomaly"]
+
+  - id: "14_histogram_kde"
+    title: "直方图与核密度分布图"
+    title_en: "Histogram with KDE Overlay"
+    category: "statistics"
+    domain: "statistics"
+    path: "templates/statistics/14_histogram_kde"
+    script: "templates/statistics/14_histogram_kde/template.py"
+    data: "templates/statistics/14_histogram_kde/sample_data.csv"
+    description: "双组透明直方图叠加平滑核密度曲线与均值竖线标注。"
+    tags: ["histogram", "kde", "distribution"]
+
+  - id: "15_correlation_heatmap"
+    title: "相关性热力图"
+    title_en: "Correlation Matrix Heatmap"
+    category: "statistics"
+    domain: "statistics"
+    path: "templates/statistics/15_correlation_heatmap"
+    script: "templates/statistics/15_correlation_heatmap/template.py"
+    data: "templates/statistics/15_correlation_heatmap/sample_data.csv"
+    description: "以零为中心的对称发散色带（cmc.vik / RdBu_r）下三角相关性热力图与自适应黑白数值。"
+    tags: ["heatmap", "correlation", "diverging", "matrix"]
+
+  # === Machine Learning (16-24) ===
+  - id: "16_train_val_loss"
+    title: "Train/Validation Loss 曲线"
+    title_en: "Training & Validation Loss Curves"
+    category: "machine_learning"
+    domain: "deep_learning"
+    path: "templates/machine_learning/16_train_val_loss"
+    script: "templates/machine_learning/16_train_val_loss/template.py"
+    data: "templates/machine_learning/16_train_val_loss/sample_data.csv"
+    description: "同色系实/虚线区分 Train 与 Val，标注早停/最佳验证 epoch 与多随机种子波动。"
+    tags: ["loss", "training", "deep-learning", "convergence"]
+
+  - id: "17_accuracy_curve"
+    title: "Accuracy 收敛曲线"
+    title_en: "Multi-Model Accuracy Convergence Curve"
+    category: "machine_learning"
+    domain: "machine_learning"
+    path: "templates/machine_learning/17_accuracy_curve"
+    script: "templates/machine_learning/17_accuracy_curve/template.py"
+    data: "templates/machine_learning/17_accuracy_curve/sample_data.csv"
+    description: "多模型验证准确率随 Epoch 演化图，包含局部放大插图展示后期收敛差异。"
+    tags: ["accuracy", "inset", "convergence", "ml"]
+
+  - id: "18_roc_curve"
+    title: "ROC 曲线对比"
+    title_en: "ROC Curves with AUC & Diagonal Reference"
+    category: "machine_learning"
+    domain: "machine_learning"
+    path: "templates/machine_learning/18_roc_curve"
+    script: "templates/machine_learning/18_roc_curve/template.py"
+    data: "templates/machine_learning/18_roc_curve/sample_data.csv"
+    description: "正方形 1:1 比例多模型 ROC 曲线，含随机猜测对角线与图例 AUC 数值。"
+    tags: ["roc", "auc", "classification", "anomaly"]
+
+  - id: "19_pr_curve"
+    title: "PR 曲线对比"
+    title_en: "Precision-Recall Curves with Iso-F1 Contours"
+    category: "machine_learning"
+    domain: "machine_learning"
+    path: "templates/machine_learning/19_pr_curve"
+    script: "templates/machine_learning/19_pr_curve/template.py"
+    data: "templates/machine_learning/19_pr_curve/sample_data.csv"
+    description: "适用于类别不平衡与异常检测的 PR 曲线，叠加浅灰等 F1 等值线与 AP 指标。"
+    tags: ["pr-curve", "ap", "f1", "imbalanced", "anomaly"]
+
+  - id: "20_confusion_matrix"
+    title: "混淆矩阵"
+    title_en: "Normalized & Raw Count Confusion Matrix"
+    category: "machine_learning"
+    domain: "machine_learning"
+    path: "templates/machine_learning/20_confusion_matrix"
+    script: "templates/machine_learning/20_confusion_matrix/template.py"
+    data: "templates/machine_learning/20_confusion_matrix/sample_data.csv"
+    description: "单格同时呈现行归一化百分比与原始样本计数，感知均匀单色色带与自适应反白文字。"
+    tags: ["confusion-matrix", "classification", "heatmap"]
+
+  - id: "21_ablation_study"
+    title: "消融实验对比图"
+    title_en: "Ablation Study Horizontal Comparison"
+    category: "machine_learning"
+    domain: "deep_learning"
+    path: "templates/machine_learning/21_ablation_study"
+    script: "templates/machine_learning/21_ablation_study/template.py"
+    data: "templates/machine_learning/21_ablation_study/sample_data.csv"
+    description: "高亮完整模型基线并清晰展示移除各模块后的性能变化 Δ 与 95% CI。"
+    tags: ["ablation", "delta", "deep-learning"]
+
+  - id: "22_hyperparam_sensitivity"
+    title: "超参数敏感性分析"
+    title_en: "Hyperparameter Sensitivity (1D + 2D)"
+    category: "machine_learning"
+    domain: "machine_learning"
+    path: "templates/machine_learning/22_hyperparam_sensitivity"
+    script: "templates/machine_learning/22_hyperparam_sensitivity/template.py"
+    data: "templates/machine_learning/22_hyperparam_sensitivity/sample_data.csv"
+    description: "双面板展示对数刻度 1D 参数敏感曲线与 2D 参数网格热力图（标出最优点）。"
+    tags: ["hyperparameter", "sensitivity", "grid-search", "heatmap"]
+
+  - id: "23_perf_vs_compute"
+    title: "性能与计算成本对比"
+    title_en: "Performance vs Compute Cost Pareto Frontier"
+    category: "machine_learning"
+    domain: "deep_learning"
+    path: "templates/machine_learning/23_perf_vs_compute"
+    script: "templates/machine_learning/23_perf_vs_compute/template.py"
+    data: "templates/machine_learning/23_perf_vs_compute/sample_data.csv"
+    description: "气泡大小编码参数量、横轴 FLOPs/延迟、纵轴精度，叠加帕累托前沿与防重叠标注。"
+    tags: ["pareto", "efficiency", "flops", "bubble"]
+
+  - id: "24_multi_seed_rliable"
+    title: "多随机种子可靠评估图 (rliable 风格)"
+    title_en: "Multi-Seed Stratified Bootstrap CI & Performance Profile"
+    category: "machine_learning"
+    domain: "machine_learning"
+    path: "templates/machine_learning/24_multi_seed_rliable"
+    script: "templates/machine_learning/24_multi_seed_rliable/template.py"
+    data: "templates/machine_learning/24_multi_seed_rliable/sample_data.csv"
+    description: "借鉴 Agarwal et al. (NeurIPS 2021) rliable 范式：左面板汇总区间估计，右面板 Performance Profile 曲线。"
+    tags: ["rliable", "bootstrap", "multi-seed", "performance-profile"]
+
+  # === Kalman Filter & Simulation (25-31) ===
+  - id: "25_state_trajectory"
+    title: "状态估计轨迹对比"
+    title_en: "2D State Estimation Trajectory (Truth vs KF/EKF/UKF/adaptive_filter)"
+    category: "kalman_filter"
+    domain: "kalman_filter"
+    path: "templates/kalman_filter/25_state_trajectory"
+    script: "templates/kalman_filter/25_state_trajectory/template.py"
+    data: "templates/kalman_filter/25_state_trajectory/sample_data.csv"
+    description: "保持 1:1 几何纵横比的二维轨迹图，含真值、含噪观测、KF/EKF/UKF/adaptive_filter 估计及拐弯局部放大框。"
+    tags: ["kalman", "trajectory", "ekf", "ukf", "adaptive_filter", "robotics"]
+
+  - id: "26_estimation_error"
+    title: "状态估计误差与 ±3σ 包络"
+    title_en: "State Estimation Error with ±3σ Bounds"
+    category: "kalman_filter"
+    domain: "kalman_filter"
+    path: "templates/kalman_filter/26_estimation_error"
+    script: "templates/kalman_filter/26_estimation_error/template.py"
+    data: "templates/kalman_filter/26_estimation_error/sample_data.csv"
+    description: "时间轴状态估计误差曲线叠加模型协方差 ±3σ 边界与非平稳噪声突变事件区。"
+    tags: ["kalman", "error", "sigma-bound", "consistency"]
+
+  - id: "27_multidim_states"
+    title: "多维状态估计组合图"
+    title_en: "Multi-Dimensional State Time Series"
+    category: "kalman_filter"
+    domain: "kalman_filter"
+    path: "templates/kalman_filter/27_multidim_states"
+    script: "templates/kalman_filter/27_multidim_states/template.py"
+    data: "templates/kalman_filter/27_multidim_states/sample_data.csv"
+    description: "共享时间轴的 3×1 多维状态面板（位置 x、速度 v、航向角 θ），统一语义配色与顶置共享图例。"
+    tags: ["kalman", "multi-state", "time-series", "shared-x"]
+
+  - id: "28_covariance_gain"
+    title: "协方差演化与卡尔曼增益"
+    title_en: "Covariance √P & Kalman Gain Evolution"
+    category: "kalman_filter"
+    domain: "kalman_filter"
+    path: "templates/kalman_filter/28_covariance_gain"
+    script: "templates/kalman_filter/28_covariance_gain/template.py"
+    data: "templates/kalman_filter/28_covariance_gain/sample_data.csv"
+    description: "双面板展示状态估计标准差 √P_kk 与自适应卡尔曼增益 K_k 在量测异常期的动态响应。"
+    tags: ["kalman", "covariance", "gain", "adaptive_filter", "uncertainty"]
+
+  - id: "29_lorenz_3d"
+    title: "Lorenz 三维相图与平面投影"
+    title_en: "3D Lorenz Attractor with Fixed Projection & Time Slice"
+    category: "kalman_filter"
+    domain: "simulation"
+    path: "templates/kalman_filter/29_lorenz_3d"
+    script: "templates/kalman_filter/29_lorenz_3d/template.py"
+    data: "templates/kalman_filter/29_lorenz_3d/sample_data.csv"
+    description: "固定相机视角 Lorenz 3D 吸引子 + (x,z) 二维投影与 z(t) 时间切片组合图，避免纯 3D 深度歧义。"
+    tags: ["lorenz", "3d", "chaos", "nonlinear-filter", "simulation"]
+
+  - id: "30_rmse_comparison"
+    title: "多算法 RMSE 与噪声敏感性对比"
+    title_en: "Multi-Filter RMSE & Noise Sensitivity Comparison"
+    category: "kalman_filter"
+    domain: "kalman_filter"
+    path: "templates/kalman_filter/30_rmse_comparison"
+    script: "templates/kalman_filter/30_rmse_comparison/template.py"
+    data: "templates/kalman_filter/30_rmse_comparison/sample_data.csv"
+    description: "左图展示 KF/EKF/UKF/PF/adaptive_filter 蒙特卡洛 RMSE 箱线+散点，右图展示量测噪声倍增下的鲁棒曲线。"
+    tags: ["kalman", "rmse", "monte-carlo", "noise-sensitivity"]
+
+  - id: "31_heatmap_contour"
+    title: "数值仿真场热力图与等高线"
+    title_en: "2D Field Heatmap with Labeled Contours"
+    category: "simulation"
+    domain: "simulation"
+    path: "templates/simulation/31_heatmap_contour"
+    script: "templates/simulation/31_heatmap_contour/template.py"
+    data: "templates/simulation/31_heatmap_contour/sample_data.csv"
+    description: "采用感知均匀科学色带（cmc.batlow / viridis）绘制二维势场/误差场热力图并叠加清晰等值线标注。"
+    tags: ["contour", "heatmap", "simulation", "cmcrameri"]
+
+  # === Federated Learning (32-35) ===
+  - id: "32_fl_rounds_accuracy"
+    title: "联邦学习通信轮次与精度/Loss"
+    title_en: "FL Communication Rounds vs Accuracy & Loss"
+    category: "federated_learning"
+    domain: "federated_learning"
+    path: "templates/federated_learning/32_fl_rounds_accuracy"
+    script: "templates/federated_learning/32_fl_rounds_accuracy/template.py"
+    data: "templates/federated_learning/32_fl_rounds_accuracy/sample_data.csv"
+    description: "FedAvg/FedProx/SCAFFOLD/MOON 多随机种子收敛曲线（双面板：测试精度 + 全局 Loss）。"
+    tags: ["federated-learning", "rounds", "convergence", "accuracy"]
+
+  - id: "33_fl_client_heterogeneity"
+    title: "客户端数据异质性与公平性"
+    title_en: "FL Client Accuracy Distribution & Participation Rate"
+    category: "federated_learning"
+    domain: "federated_learning"
+    path: "templates/federated_learning/33_fl_client_heterogeneity"
+    script: "templates/federated_learning/33_fl_client_heterogeneity/template.py"
+    data: "templates/federated_learning/33_fl_client_heterogeneity/sample_data.csv"
+    description: "左图展示各客户端精度分布（揭示最差 10% 公平性），右图展示客户端参与率 C 对收敛的影响。"
+    tags: ["federated-learning", "heterogeneity", "fairness", "participation"]
+
+  - id: "34_fl_non_iid_heatmap"
+    title: "Non-IID 数据分布热力图"
+    title_en: "Dirichlet Non-IID Client-Class Distribution"
+    category: "federated_learning"
+    domain: "federated_learning"
+    path: "templates/federated_learning/34_fl_non_iid_heatmap"
+    script: "templates/federated_learning/34_fl_non_iid_heatmap/template.py"
+    data: "templates/federated_learning/34_fl_non_iid_heatmap/sample_data.csv"
+    description: "对比 Dirichlet α=0.1（强 Non-IID）与 α=1.0 下的客户端×类别样本数热力图/气泡矩阵。"
+    tags: ["federated-learning", "non-iid", "dirichlet", "heatmap"]
+
+  - id: "35_fl_comm_cost_perf"
+    title: "通信成本与模型性能权衡"
+    title_en: "FL Cumulative Communication Cost vs Test Accuracy"
+    category: "federated_learning"
+    domain: "federated_learning"
+    path: "templates/federated_learning/35_fl_comm_cost_perf"
+    script: "templates/federated_learning/35_fl_comm_cost_perf/template.py"
+    data: "templates/federated_learning/35_fl_comm_cost_perf/sample_data.csv"
+    description: "以累计上行通信量（MB）为横轴对比各 FL 算法达到目标精度（如 80%）所需通信开销。"
+    tags: ["federated-learning", "communication", "efficiency", "cost"]
+
+  # === Editable Vector Architecture & Schematics (36-40) ===
+  - id: "36_algorithm_flowchart"
+    title: "算法流程图（可编辑矢量）"
+    title_en: "Algorithm Flowchart (Editable Vector)"
+    category: "architecture"
+    domain: "general"
+    path: "templates/architecture/36_algorithm_flowchart"
+    script: "templates/architecture/36_algorithm_flowchart/template.py"
+    data: "templates/architecture/36_algorithm_flowchart/diagram.drawio"
+    description: "含 .drawio 和 Graphviz .dot 示例的算法流程图。"
+    tags: ["flowchart", "architecture", "graphviz", "drawio", "vector"]
+
+  - id: "37_neural_network_arch"
+    title: "神经网络与 Transformer 结构图"
+    title_en: "Neural Network / Transformer Architecture Schematic"
+    category: "architecture"
+    domain: "deep_learning"
+    path: "templates/architecture/37_neural_network_arch"
+    script: "templates/architecture/37_neural_network_arch/template.py"
+    data: "templates/architecture/37_neural_network_arch/diagram.drawio"
+    description: "参考 Transformer/ResNet 论文范式：主干流、残差跳连节点、重复模块 N× 标注与张量维度（含可编辑 .drawio 与 SVG）。"
+    tags: ["neural-network", "transformer", "architecture", "drawio", "vector"]
+
+  - id: "38_fl_system_arch"
+    title: "联邦学习系统架构图"
+    title_en: "Federated Learning System Architecture"
+    category: "architecture"
+    domain: "federated_learning"
+    path: "templates/architecture/38_fl_system_arch"
+    script: "templates/architecture/38_fl_system_arch/template.py"
+    data: "templates/architecture/38_fl_system_arch/diagram.drawio"
+    description: "全局服务器与异构客户端四步闭环（下发、本地更新、加密/压缩上传、安全聚合），输出 .drawio + SVG/PDF。"
+    tags: ["federated-learning", "architecture", "system", "drawio", "vector"]
+
+  - id: "39_kalman_predict_update"
+    title: "卡尔曼滤波预测-更新闭环流程图"
+    title_en: "Kalman Filter Predict-Update Loop Schematic"
+    category: "architecture"
+    domain: "kalman_filter"
+    path: "templates/architecture/39_kalman_predict_update"
+    script: "templates/architecture/39_kalman_predict_update/template.py"
+    data: "templates/architecture/39_kalman_predict_update/diagram.drawio"
+    description: "清晰呈现时间更新（先验预测）、量测更新（新息/卡尔曼增益/后验校正）与 adaptive_filter 自适应噪声反馈支路。"
+    tags: ["kalman", "adaptive_filter", "flowchart", "architecture", "vector"]
+
+  - id: "40_data_train_infer_pipeline"
+    title: "数据处理与训练推理全流程图"
+    title_en: "Data Processing, Training & Inference Pipeline"
+    category: "architecture"
+    domain: "deep_learning"
+    path: "templates/architecture/40_data_train_infer_pipeline"
+    script: "templates/architecture/40_data_train_infer_pipeline/template.py"
+    data: "templates/architecture/40_data_train_infer_pipeline/diagram.drawio"
+    description: "区分离线训练支路（实线）与在线推理部署支路（虚线），标明冻结权重与数据切分防泄漏边界。"
+    tags: ["pipeline", "training", "inference", "architecture", "vector"]
+
+  # === SciFig v3.0 Domain Extensions: Kalman Consistency & Ellipses (41-42) ===
+  - id: "41_nees_nis_consistency"
+    title: "NEES/NIS 滤波器一致性与协方差对比"
+    title_en: "Kalman NEES/NIS Chi-Square Consistency & Covariance Spread"
+    category: "kalman_filter"
+    domain: "kalman_filter"
+    path: "templates/kalman_filter/41_nees_nis_consistency"
+    script: "templates/kalman_filter/41_nees_nis_consistency/template.py"
+    data: "templates/kalman_filter/41_nees_nis_consistency/sample_data.csv"
+    description: "四面板一致性诊断：平均 NEES/NIS 精确双侧 95% χ² 边界（含自由度 df 与 MC 次数 M）、新息白噪声 ACF、以及模型协方差 ±2√P 与 MC 经验离散度严格区分。"
+    tags: ["kalman", "nees", "nis", "chi2", "consistency", "acf", "v3"]
+
+  - id: "42_error_ellipse_ellipsoid"
+    title: "2D 误差椭圆与 3D 误差椭球轨迹"
+    title_en: "2D Covariance Error Ellipses & 3D Error Ellipsoids"
+    category: "kalman_filter"
+    domain: "kalman_filter"
+    path: "templates/kalman_filter/42_error_ellipse_ellipsoid"
+    script: "templates/kalman_filter/42_error_ellipse_ellipsoid/template.py"
+    data: "templates/kalman_filter/42_error_ellipse_ellipsoid/sample_data.csv"
+    description: "双面板空间协方差可视化：左侧等比例 2D 轨迹与 χ²(0.95, df=2) 误差椭圆，右侧固定视角 3D 轨迹、χ²(0.95, df=3) 误差椭球及地面投影。"
+    tags: ["kalman", "ellipse", "ellipsoid", "covariance", "3d", "v3"]
+
+  # === SciFig v3.0 Domain Extensions: Time-Series Anomaly Detection (43) ===
+  - id: "43_anomaly_event_timeline"
+    title: "多通道时序异常检测时间轴"
+    title_en: "Multi-Track Causal Time-Series Anomaly Timeline"
+    category: "time_series"
+    domain: "time_series"
+    path: "templates/time_series/43_anomaly_event_timeline"
+    script: "templates/time_series/43_anomaly_event_timeline/template.py"
+    data: "templates/time_series/43_anomaly_event_timeline/sample_data.csv"
+    description: "共享时间轴多通道传感信号、真实异常区间、因果异常评分与阈值、离线/在线数据可见性边界、因果滑动窗宽及事件对齐响应剖面。"
+    tags: ["time-series", "anomaly-detection", "multitrack", "causal", "timeline", "v3"]
+
+  # === SciFig v3.0 Domain Extensions: Control Theory (44-45) ===
+  - id: "44_bode_nyquist_control"
+    title: "Bode 与 Nyquist 频域稳定性分析"
+    title_en: "Bode Magnitude/Phase & Nyquist Stability Margins"
+    category: "control"
+    domain: "control"
+    path: "templates/control/44_bode_nyquist_control"
+    script: "templates/control/44_bode_nyquist_control/template.py"
+    data: "templates/control/44_bode_nyquist_control/sample_data.csv"
+    description: "基于 python-control 与 SciFig 设计令牌的共享对数频轴 Bode 幅相图（含 GM/PM 裕度标注）与 Nyquist 单位圆及 (-1, 0) 临界点图。"
+    tags: ["control", "bode", "nyquist", "stability", "margins", "v3"]
+
+  - id: "45_state_space_phase"
+    title: "控制状态空间相图与阶跃响应对比"
+    title_en: "State-Space Phase Portrait & Multi-Controller Step Response"
+    category: "control"
+    domain: "control"
+    path: "templates/control/45_state_space_phase"
+    script: "templates/control/45_state_space_phase/template.py"
+    data: "templates/control/45_state_space_phase/sample_data.csv"
+    description: "非线性状态空间矢量流线/相图（含稳定平衡点、鞍点与分界线）与 LQR/PID/Lead-Lag 多控制器闭环阶跃响应对比。"
+    tags: ["control", "phase-portrait", "state-space", "step-response", "lqr", "pid", "v3"]
+
+  # === SciFig v3.0 Domain Extensions: Robotics & Embodied AI 3D (46-48) ===
+  - id: "46_se3_pose_trajectory"
+    title: "3D SE(3) 机器人位姿轨迹与误差分析"
+    title_en: "3D SE(3) Robot Pose Frames, Top-Down Map & ATE/Attitude Errors"
+    category: "robotics"
+    domain: "robotics"
+    path: "templates/robotics/46_se3_pose_trajectory"
+    script: "templates/robotics/46_se3_pose_trajectory/template.py"
+    data: "templates/robotics/46_se3_pose_trajectory/sample_data.csv"
+    description: "纯原生 Matplotlib 3D SE(3) 位姿轨迹（RGB 机体三轴 + 地面投影）、俯视 2D 平面映射及同步位置 ATE / 姿态跟踪误差曲线。"
+    tags: ["robotics", "se3", "pose", "slam", "vio", "3d", "v3"]
+
+  - id: "47_pointcloud_path_planning"
+    title: "3D 点云障碍物与路径规划对比"
+    title_en: "3D LiDAR Point-Cloud Obstacle Map & RRT*/MPC Path Planning"
+    category: "robotics"
+    domain: "robotics"
+    path: "templates/robotics/47_pointcloud_path_planning"
+    script: "templates/robotics/47_pointcloud_path_planning/template.py"
+    data: "templates/robotics/47_pointcloud_path_planning/sample_data.csv"
+    description: "轻量级原生 3D 高程着色点云与障碍物多面体、RRT* 规划路径 vs MPC 执行轨迹对比、俯视投影及沿程安全间隙剖面。"
+    tags: ["robotics", "point-cloud", "lidar", "path-planning", "rrt", "3d", "v3"]
+
+  - id: "48_action_filmstrip_sequence"
+    title: "具身操作动作帧序列与同步遥测曲线"
+    title_en: "Embodied Manipulation Action Filmstrip & Synchronized Telemetry"
+    category: "robotics"
+    domain: "robotics"
+    path: "templates/robotics/48_action_filmstrip_sequence"
+    script: "templates/robotics/48_action_filmstrip_sequence/template.py"
+    data: "templates/robotics/48_action_filmstrip_sequence/sample_data.csv"
+    description: "5 帧矢量具身抓取操作序列（Reach-Grasp-Lift-Move-Place）与下方同步对齐的关节力矩、末端高度和夹爪开度遥测曲线。"
+    tags: ["robotics", "embodied-ai", "manipulation", "filmstrip", "telemetry", "v3"]

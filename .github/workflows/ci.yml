@@ -1,0 +1,43 @@
+name: figures
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  wheel:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: windows-latest
+            python: "3.12"
+          - os: ubuntu-latest
+            python: "3.13"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      MPLBACKEND: Agg
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install build pytest markdown-it-py
+      - run: python -m build
+      - run: python -c "from pathlib import Path; import subprocess,sys; subprocess.check_call([sys.executable,'-m','pip','install',str(next(Path('dist').glob('*.whl')))])"
+      - run: python -m pip check
+      - run: python -I -m pytest -q
+      - run: python tools/catalog.py --check
+      - run: python skills/verify.py
+      - run: scifig-workflow gallery --case heatmaps --out figures
+      - run: scifig-workflow check figures/heatmaps/figure.pdf --width-mm 182
+
+      - name: Check optional Classic wheel resources
+        if: matrix.python == '3.11'
+        run: |
+          python -m build --wheel classic
+          python -c "from pathlib import Path; from zipfile import ZipFile; files = ZipFile(next(Path('classic/dist').glob('*.whl'))).namelist(); assert sum(f.endswith('/template.py') for f in files) == 48 and sum(f.endswith('.mplstyle') for f in files) == 11"
