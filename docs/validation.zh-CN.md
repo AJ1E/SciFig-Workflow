@@ -1,4 +1,4 @@
-# 两版在相同任务上表现如何？
+# 各版本在相同任务上表现如何？
 
 [首页](../README.zh-CN.md) · [数据与方法](research.zh-CN.md) · [上游工具](upstream.zh-CN.md) · [English](validation.md)
 

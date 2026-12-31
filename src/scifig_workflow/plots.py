@@ -1206,12 +1206,13 @@ def _draw_tradeoff(ax, rows, *, x, y, group, higher_is_better, log_y, theme):
             ax.annotate(
                 label,
                 (xv, yv),
-                xytext=(0, 8) if is_f else (0, -13),
+                xytext=(0, 10) if is_f else (0, -13),
                 textcoords="offset points",
                 ha="center",
                 va="bottom" if is_f else "top",
                 fontsize=8.5,
                 color="#1b354e",
+                bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.82),
             )
     ax.margins(x=0.12, y=0.16)
     ax.grid(axis="both", color="#dce5ea", linewidth=0.6)

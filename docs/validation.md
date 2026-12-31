@@ -1,4 +1,4 @@
-# What changed between the two releases?
+# What changed across releases?
 
 [Home](../README.md) · [Data and methods](research.md) · [Upstream tools](upstream.md) · [简体中文](validation.zh-CN.md)
 

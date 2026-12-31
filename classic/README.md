@@ -62,4 +62,4 @@ python -m pytest -q -m "not render"
 python -m pytest -q -m render
 ~~~
 
-The first group checks installed resources, all 11 styles, tokens, project creation, gallery indexing and custom input. The second renders every template to PNG, SVG and PDF at 100 DPI and verifies the output hashes and file formats. The wheel was exercised outside the source tree on Windows with CPython 3.12.10. Other platforms, external renderers, document integrations and visual quality across every style/template combination remain unverified.
+The first group checks installed resources, all 11 styles, tokens, project creation, gallery indexing and custom input. The second renders every template to PNG, SVG and PDF at 100 DPI and verifies the output hashes and file formats. The wheel was exercised outside the source tree on Windows with CPython 3.12.10 (with Word 2024 COM and TeX Live 2026 verified locally). Other platforms, external renderers and visual quality across every style/template combination remain unverified.

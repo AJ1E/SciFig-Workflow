@@ -52,4 +52,4 @@ jobs:
           scifig-classic info
           scifig-classic doctor --json
           scifig-classic template list --json
-          python -m pytest -q classic/tests/test_classic.py classic/tests/test_core.py -m "not render"
+          python -m pytest -q classic/tests/test_classic.py classic/tests/test_core.py classic/tests/test_doc_pipeline.py -m "not render"

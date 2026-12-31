@@ -20,7 +20,7 @@ All notable changes to `AJ1E/SciFig-Workflow` are documented here.
 ### Classic & Academic Document Engine (`scifig-workflow-classic 3.2.0`)
 - Enabled `scifig.documents` CLI groups (`document`, `template`, `latex`, `equation`, `table`, `citation`, `pdf`) by default with lazy loading.
 - Bundled 9 generic public profiles, `config/ai_policies.yaml`, 32 pure-SVG vector primitives, offline Typst/CeTZ helpers, and 11 LaTeX smoke sources; restored full open-science categorical palettes alongside Classic `semantic_defaults`; fixed `bibtexparser>=2.0` dependency constraint.
-- Migrated full Classic & document test suites (332 non-render tests + 48 template render tests).
+- Migrated full Classic & document test suites (332 passed + 1 opt-in live Word COM test collected as 333 non-render tests, plus 48 template render tests).
 
 ## [v0.2.0] — 2026-12-31
 - Added CSV diagnostics (`diagnose`), 5 publication venue profiles, live & exported figure checks, manifest verification (`verify`), 21 curated gallery cases, 4 controlled before/after redraws, LF SVG normalization, and Classic `3.1.0.post2`.

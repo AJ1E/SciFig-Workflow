@@ -565,7 +565,7 @@ def recommend(path, *, x=None, y=None, group=None, unit=None):
                  if info["orders_of_magnitude"] is not None and info["orders_of_magnitude"] >= 2.0]
     if wide_cols:
         ambiguities.append(
-            f"Positive numeric column(s) ({', '.join(wide_cols)}) span >= 2 orders of magnitude: confirm whether a linear or logarithmic (--log-y) scale is appropriate."
+            f"Positive numeric column(s) ({', '.join(wide_cols)}) span >= 2 orders of magnitude: confirm whether a linear or logarithmic (--log-x / --log-y) scale is appropriate."
         )
     dirty_cols = [c for c, info in columns.items()
                   if info["surrounding_spaces"] > 0 or info["kind"] == "mixed"]
