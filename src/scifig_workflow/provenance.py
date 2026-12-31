@@ -6,9 +6,22 @@ from importlib.metadata import version
 from importlib.resources import files
 from pathlib import Path
 
-SOURCES = ("workflow.py", "cases.py", "themes.json", "info.py", "audit.py", "provenance.py")
+SOURCES = (
+    "workflow.py",
+    "plots.py",
+    "recommend.py",
+    "maintenance.py",
+    "cases.py",
+    "themes.json",
+    "info.py",
+    "audit.py",
+    "provenance.py",
+)
 PACKAGES = ("scifig-workflow", "matplotlib", "numpy", "Pillow", "pypdf")
 OUTPUTS = {"figure.png", "figure.pdf", "figure.svg", "outlined.svg", "thumb.png"}
+
+_SOURCE_HASH_CACHE = {}
+_VERSIONS_CACHE = None
 
 
 def digest(blob):
@@ -16,11 +29,30 @@ def digest(blob):
 
 
 def source_hashes():
-    return {k: digest(files(__package__).joinpath(k).read_bytes()) for k in SOURCES}
+    pkg = files(__package__)
+    result = {}
+    for k in SOURCES:
+        ref = pkg.joinpath(k)
+        try:
+            path = Path(str(ref))
+            st = path.stat()
+            cached = _SOURCE_HASH_CACHE.get(k)
+            if cached and cached[0] == st.st_mtime_ns and cached[1] == st.st_size:
+                result[k] = cached[2]
+            else:
+                h = digest(path.read_bytes())
+                _SOURCE_HASH_CACHE[k] = (st.st_mtime_ns, st.st_size, h)
+                result[k] = h
+        except OSError:
+            result[k] = digest(ref.read_bytes())
+    return result
 
 
 def versions():
-    return {k: version(k) for k in PACKAGES}
+    global _VERSIONS_CACHE
+    if _VERSIONS_CACHE is None:
+        _VERSIONS_CACHE = {k: version(k) for k in PACKAGES}
+    return dict(_VERSIONS_CACHE)
 
 
 def verify(path, *, input=None):

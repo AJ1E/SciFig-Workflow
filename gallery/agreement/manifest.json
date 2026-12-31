@@ -13,15 +13,18 @@
   "python": "3.12.10",
   "schema": 2,
   "sources": {
-    "workflow.py": "e2b3da66fe69e65d3aa17b19de878343f73965c3abcef2e0716c2b023eeb7d01",
+    "workflow.py": "0401c4669ffbf835b5b5f0db91508ce63a7eafb126d70ae1606a7cfbc0c3ef12",
+    "plots.py": "8945b39b42581b19b99c613d5aae7cf2a48ff07979f2f4a1fa962e5f2a93450f",
+    "recommend.py": "5ae748c38eb173b05dde873bf0c39291c5b8e8fa5717ebd6ff0b50a4f839eea0",
+    "maintenance.py": "f947668cb53e1037f60dc9c8ee99a4fd6b524f2226ab078fe005957bfc1ac74f",
     "cases.py": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
     "themes.json": "4bc750cea9929d44bc39db1e476157044f1704fc19a98ef1390e5d3e06839681",
     "info.py": "0db621ba973923f730a7bb275578f487af4b41befd3b6691389a48a613395e9a",
-    "audit.py": "e5c97c506f4ecfb207937cb30f9cb5db4049e588feb6aac67b1f333caa9cabe4",
-    "provenance.py": "c6aa86e3f7f4ddd3468547a57a5e0386fc9bd3e573212d5ac287a000d511a61f"
+    "audit.py": "075d4e9f94c1639f543c18ede56ed393f828dcedad4b20b02d57e71dd8e0701c",
+    "provenance.py": "db6fa5dbb3955554d2e9ca01e4b02ab5b8958e2ba12cf147b4e519e49e869a81"
   },
   "versions": {
-    "scifig-workflow": "0.2.0",
+    "scifig-workflow": "0.3.0",
     "matplotlib": "3.11.2",
     "numpy": "2.6.0",
     "Pillow": "13.0.0",
@@ -35,10 +38,10 @@
   "issues": [],
   "files": {
     "data.csv": "f4d5eafc3fffca2f949d2a18014be91b2e9eadce9f6adfee2d6c00e34ed9220f",
-    "figure.pdf": "be61c1de2e7442402b1106743bf5828dbf1d20696a9c929b354ece86904c44ed",
-    "figure.png": "df6779617a2387f13c400c0bba9806e6aeebe2f6a5348a6b9ecfbcbd0e8a8a84",
-    "figure.svg": "e5978f0b59f0285a76f2b478da80d4be898b9d6491657555930379e3067ec928",
-    "outlined.svg": "5656a989bedb49168875d04d56afee000055233c1d9b747f2ccc7b1603b7b594",
-    "thumb.png": "98f3b842ec747f6b68819414b151370115d69b9da59aedcdac1731b5d6cf30d0"
+    "figure.pdf": "ea9e665953e7e24266aacfaa1ca70dc5dec084c204bef654742bb75a1fc55d61",
+    "figure.png": "187e7219de710c34961279e78d30d17f0bfb84f097ad1c2b96c9694b590fe7ba",
+    "figure.svg": "94585a09f8f099dc632394fc1654e6a7c180f81ff94d0d29cee354aabbcbaf9d",
+    "outlined.svg": "a14a4bcb076d28bc4c55fb8ae13c72ebd5b5e44262e87604fc46157e90383ada",
+    "thumb.png": "b8152ab873f043847f471347381d50034a2aceb0873a0d5275afb93d141248d8"
   }
 }

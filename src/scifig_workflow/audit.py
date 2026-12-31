@@ -14,7 +14,9 @@ import numpy as np
 from matplotlib.backends.backend_agg import RendererAgg
 from matplotlib.collections import PathCollection, QuadMesh
 from matplotlib.colors import Normalize, to_rgba
+from matplotlib.container import BarContainer
 from matplotlib.legend import Legend
+from matplotlib.patches import Rectangle
 from matplotlib.path import Path as MplPath
 from matplotlib.text import Annotation, Text
 from matplotlib.transforms import Affine2D, Bbox
@@ -171,6 +173,9 @@ def _scale_issues(ax, name, buffer, bars):
         pixels = _pixels(buffer, ax.bbox)
         h, w = pixels.shape[:2]
         interior = pixels[h // 8:h - h // 8, w // 8:w - w // 8]
+        if interior.size > 40000:
+            step = max(1, min(interior.shape[0], interior.shape[1]) // 64)
+            interior = interior[::step, ::step]
         solids = getattr(bar, "solids", None)
         hidden = solids is not None and (
             solids not in ax.collections or not solids.get_visible() or
@@ -194,8 +199,12 @@ def _scale_issues(ax, name, buffer, bars):
             yield _issue("flat_scale", "warning", obj, "Both color limits are equal.")
         if layer in ax.images or isinstance(layer, QuadMesh):
             if not any(_matches(b, layer) for b in bars):
-                yield _issue("missing_colorbar", "manual", obj,
-                             "Confirm that a shared key or caption explains the scalar colors.")
+                if not bars:
+                    yield _issue("missing_colorbar", "warning", obj,
+                                 "Scalar image or mesh has no visible colorbar in the figure.")
+                else:
+                    yield _issue("missing_colorbar", "manual", obj,
+                                 "Confirm that a shared key or caption explains the scalar colors.")
     for i, line in enumerate(ax.lines):
         if not line.get_visible() or line.get_transform() != ax.transData:
             continue
@@ -208,8 +217,25 @@ def _scale_issues(ax, name, buffer, bars):
                                  f"{invalid.sum()} nonpositive values on a log axis.")
 
 
+def _point_to_oriented_rect_dist(px, py, cx, cy, width, height, angle_deg):
+    """Exact Euclidean distance in pixels from points (px, py) to an oriented rectangle."""
+    if angle_deg:
+        rad = np.deg2rad(-angle_deg)
+        cos_a, sin_a = np.cos(rad), np.sin(rad)
+        dx = px - cx
+        dy = py - cy
+        lx = cos_a * dx - sin_a * dy
+        ly = sin_a * dx + cos_a * dy
+    else:
+        lx = px - cx
+        ly = py - cy
+    rx = np.maximum(np.abs(lx) - width * 0.5, 0.0)
+    ry = np.maximum(np.abs(ly) - height * 0.5, 0.0)
+    return np.hypot(rx, ry)
+
+
 def _mark_issues(ax, name, renderer, figure_legends):
-    """Check observed centres on rectangular axes, leaving edge grazing to review."""
+    """Check observed centres and rendered marker rims on rectangular axes."""
     if ax.name != "rectilinear" or getattr(ax, "_colorbar", None) is not None:
         return
     covers = []
@@ -221,29 +247,70 @@ def _mark_issues(ax, name, renderer, figure_legends):
             bounds = item.get_window_extent(renderer)
             shape = MplPath.unit_rectangle().transformed(
                 Affine2D().scale(bounds.width, bounds.height).translate(bounds.x0, bounds.y0))
+            rect = ((bounds.x0 + bounds.x1) * 0.5, (bounds.y0 + bounds.y1) * 0.5,
+                    bounds.width, bounds.height, 0.0)
             covers.append((key, shape, item.get_zorder(),
-                           item.get_frame_on() and item.get_frame().get_facecolor()[3] > 0))
+                           item.get_frame_on() and item.get_frame().get_facecolor()[3] > 0, rect))
         elif item.get_text().strip():
             if isinstance(item, Annotation) and not item._check_xy(renderer):
                 continue
             box = Text.get_window_extent(item, renderer)
+            angle = item.get_rotation()
+            bp = item.get_bbox_patch()
+            has_visible_box = (
+                bp is not None and bp.get_visible()
+                and (bp.get_facecolor()[3] > 0 or bp.get_edgecolor()[3] > 0)
+            )
+            if has_visible_box and not angle:
+                pb = bp.get_window_extent(renderer)
+                rect = (
+                    float((pb.x0 + pb.x1) * 0.5),
+                    float((pb.y0 + pb.y1) * 0.5),
+                    float(pb.width),
+                    float(pb.height),
+                    0.0,
+                )
+            else:
+                size = box.size
+                if angle:
+                    plain = copy(item)
+                    plain.set_rotation(0)
+                    size = Text.get_window_extent(plain, renderer).size
+                w, h = np.maximum(size - renderer.points_to_pixels(1.2), 0.1)
+                cx, cy = box.get_points().mean(axis=0)
+                rect = (float(cx), float(cy), float(w), float(h), float(angle))
             covers.append((key, _footprint(item, box, renderer),
-                           item.get_zorder(), item.get_bbox_patch() is not None
-                           and item.get_bbox_patch().get_facecolor()[3] > 0))
-    series = [(f"lines[{i}]", line, line.get_xydata()) for i, line in enumerate(ax.lines)
-              if line.get_transform() == ax.transData and line.get_marker() not in (None, "", " ", "None")
-              and (line.get_markevery() is None or
-                   (isinstance(line.get_markevery(), int) and line.get_markevery() == 1))
-              and line.get_markersize() > 0]
-    series.extend((f"collections[{i}]", points, points.get_offsets())
-                  for i, points in enumerate(ax.collections) if isinstance(points, PathCollection)
-                  and points.get_offset_transform() == ax.transData)
-    for key, artist, xy in series:
+                           item.get_zorder(), bp is not None
+                           and bp.get_facecolor()[3] > 0, rect))
+    series = []
+    for i, line in enumerate(ax.lines):
+        if (line.get_transform() == ax.transData and line.get_marker() not in (None, "", " ", "None")
+                and (line.get_markevery() is None or
+                     (isinstance(line.get_markevery(), int) and line.get_markevery() == 1))
+                and line.get_markersize() > 0):
+            r_px = float(renderer.points_to_pixels(line.get_markersize() / 2.0))
+            series.append((f"lines[{i}]", line, line.get_xydata(), r_px))
+    for i, points in enumerate(ax.collections):
+        if isinstance(points, PathCollection) and points.get_offset_transform() == ax.transData:
+            sizes = np.asarray(points.get_sizes(), dtype=float)
+            if sizes.size:
+                r_px = renderer.points_to_pixels(np.sqrt(np.maximum(sizes, 0.0) / np.pi))
+            else:
+                r_px = 0.0
+            series.append((f"collections[{i}]", points, points.get_offsets(), r_px))
+
+    for key, artist, xy, r_px in series:
         if not artist.get_visible() or not len(xy):
             continue
         points = np.ma.asarray(xy, dtype=float).filled(np.nan)
         px, py = ax.transData.transform(points).T
         finite = np.isfinite(points).all(axis=1)
+        r_arr = np.asarray(r_px, dtype=float)
+        if r_arr.ndim == 0:
+            r_arr = np.full(px.shape, float(r_arr))
+        elif len(r_arr) != len(px):
+            r_arr = np.resize(r_arr, len(px))
+
         def inside(box, pad=0):
             return ((px >= box.x0 - pad) & (px <= box.x1 + pad)
                     & (py >= box.y0 - pad) & (py <= box.y1 + pad))
@@ -254,13 +321,30 @@ def _mark_issues(ax, name, renderer, figure_legends):
         if outside.any():
             yield _issue("mark_outside", "warning", f"{name}.{key}",
                          f"{outside.sum()} marker centres outside axes. Check limits and intended zoom.")
-        for obj, shape, level, _ in covers:
+        if artist.get_clip_on() and np.any(r_arr > 0):
+            rim_margin = np.minimum.reduce([
+                px - r_arr - ax.bbox.x0,
+                ax.bbox.x1 - (px + r_arr),
+                py - r_arr - ax.bbox.y0,
+                ax.bbox.y1 - (py + r_arr),
+            ])
+            clipped_rim = visible & finite & (rim_margin < -0.5)
+            if clipped_rim.any():
+                yield _issue("rim_clip", "warning", f"{name}.{key}",
+                             f"{int(clipped_rim.sum())} marker rim(s) extend past the axes edge. Adjust limits or marker size.")
+        for obj, shape, level, _, rect in covers:
             if level < artist.get_zorder():
                 continue
             hits = visible & finite & shape.contains_points(np.column_stack((px, py)))
             if hits.any():
                 yield _issue("mark_overlap", "warning", f"{name}.{key} / {obj}",
                              f"{hits.sum()} marker centres under label bounds. Move the label or key.")
+            elif np.any(r_arr > 0):
+                dist = _point_to_oriented_rect_dist(px, py, *rect)
+                rim_hits = visible & finite & (dist < r_arr - 0.5)
+                if rim_hits.any():
+                    yield _issue("mark_rim", "warning", f"{name}.{key} / {obj}",
+                                 f"{int(rim_hits.sum())} marker rim(s) intersect label bounds. Increase spacing.")
 
     # A solid line can pass behind a filled label even without a marker.
     # Do not treat gaps in a dashed line or a frameless key as solid ink.
@@ -269,13 +353,83 @@ def _mark_issues(ax, name, renderer, figure_legends):
                 or line.get_linestyle() != "-" or line.get_transform() != ax.transData
                 or line.get_marker() not in (None, "", " ", "None")):
             continue
-        for obj, shape, level, filled in covers:
+        for obj, shape, level, filled, _ in covers:
             if not filled or level < line.get_zorder() or not ax.bbox.overlaps(shape.get_extents()):
                 continue
             path = line.get_transform().transform_path(line.get_path())
             if path.intersects_path(shape):
                 yield _issue("line_overlap", "warning", f"{name}.lines[{i}] / {obj}",
                              "A solid line intersects label bounds. Check the visible segment.")
+
+
+def _axes_overlap_issues(fig):
+    """Detect overlapping sibling visible top-level axes, excluding insets, colorbars and twins."""
+    siblings = [
+        (f"axes[{i}]", ax)
+        for i, ax in enumerate(fig.axes)
+        if ax.get_visible() and getattr(ax, "_colorbar", None) is None and ax.get_label() != "<colorbar>"
+    ]
+    for idx, (name_a, ax_a) in enumerate(siblings):
+        box_a = ax_a.bbox
+        for name_b, ax_b in siblings[idx + 1:]:
+            box_b = ax_b.bbox
+            inter = Bbox.intersection(box_a, box_b)
+            if inter is None or inter.width <= 2.0 or inter.height <= 2.0:
+                continue
+            # Twin axes share an axis and intentionally occupy the exact same frame.
+            if np.allclose(box_a.extents, box_b.extents, atol=1.5):
+                shared_x = ax_a.get_shared_x_axes().joined(ax_a, ax_b)
+                shared_y = ax_a.get_shared_y_axes().joined(ax_a, ax_b)
+                if shared_x or shared_y:
+                    continue
+            yield _issue(
+                "axes_overlap",
+                "warning",
+                f"{name_a} / {name_b}",
+                f"Sibling axes frames overlap ({inter.width:.0f}x{inter.height:.0f} px). Adjust subplot layout.",
+            )
+
+
+def _bar_baseline_issues(ax, name):
+    """Detect linear-scale bar charts whose value axis excludes 0."""
+    if ax.name != "rectilinear" or getattr(ax, "_colorbar", None) is not None:
+        return
+    for container in ax.containers:
+        if not isinstance(container, BarContainer):
+            continue
+        rects = [
+            patch for patch in container.patches
+            if isinstance(patch, Rectangle) and patch.get_visible() and patch.get_alpha() != 0
+        ]
+        if not rects:
+            continue
+        orientation = getattr(container, "orientation", "vertical")
+        if orientation == "horizontal":
+            if ax.get_xscale() != "linear":
+                continue
+            lo, hi = sorted(ax.get_xlim())
+            bases = [p.get_x() for p in rects]
+            spans = [p.get_width() for p in rects]
+        else:
+            if ax.get_yscale() != "linear":
+                continue
+            lo, hi = sorted(ax.get_ylim())
+            bases = [p.get_y() for p in rects]
+            spans = [p.get_height() for p in rects]
+        if not any(abs(s) > 0 for s in spans):
+            continue
+        # Range/Gantt bars have varying bases across items; do not flag them.
+        if np.ptp(bases) > 1e-6 * max(abs(hi - lo), 1.0):
+            continue
+        eps = 1e-9 * max(abs(lo), abs(hi), 1.0)
+        if lo > eps or hi < -eps:
+            yield _issue(
+                "bar_nonzero_baseline",
+                "warning",
+                f"{name}.BarContainer",
+                f"Linear bar value axis [{lo:.4g}, {hi:.4g}] excludes 0. Start bar charts at zero.",
+            )
+            return
 
 
 
@@ -294,20 +448,25 @@ def _figure_legends(fig, prefix="figure"):
             yield from _figure_legends(child, f"{prefix}.subfigure[{i}]")
 
 
-def audit_figure(fig):
-    """Draw *fig* with Agg and return localized findings at its current size."""
-    renderer = RendererAgg(*fig.bbox.size, fig.dpi)
-    fig.draw(renderer)
-    buffer = np.asarray(renderer.buffer_rgba())
+def audit_figure(fig, *, _renderer=None, _buffer=None):
+    """Draw *fig* with Agg (unless pre-rendered) and return localized findings at its current size."""
+    if _renderer is not None and _buffer is not None:
+        renderer = _renderer
+        buffer = _buffer
+    else:
+        renderer = RendererAgg(*fig.bbox.size, fig.dpi)
+        fig.draw(renderer)
+        buffer = np.asarray(renderer.buffer_rgba())
     labels = list(_labels(fig, "figure"))
     legends = list(_figure_legends(fig))
     axes = list(_visible_axes(fig.axes))
     bars = [ax._colorbar for _, ax in axes if getattr(ax, "_colorbar", None) is not None]
-    issues = []
+    issues = list(_axes_overlap_issues(fig))
     for name, ax in axes:
         labels.extend(_axes_labels(ax, name))
         issues.extend(_mark_issues(ax, name, renderer, legends))
         issues.extend(_scale_issues(ax, name, buffer, bars))
+        issues.extend(_bar_baseline_issues(ax, name))
     issues.extend(_text_issues(labels, renderer, buffer, fig.bbox))
     return issues
 
@@ -333,6 +492,19 @@ def _image(report, obj, pixels=None, inches=None):
     elif ppi < 299.5:  # leave room for integer pixel and PNG resolution rounding
         report["issues"].append(_issue("low_ppi", "warning", obj,
                                       f"Effective resolution is {ppi:.1f} ppi. Check fine detail."))
+        if report.get("format") == "pdf":
+            if 92.0 <= ppi <= 100.0:
+                report["issues"].append(_issue(
+                    "word_svg_rasterized", "warning", obj,
+                    f"Embedded raster at {ppi:.1f} ppi matches Word 2024 semi-transparent SVG rasterization (~96 ppi). "
+                    "Re-export as opaque outlined SVG (framealpha=1.0) or EMF.",
+                ))
+            elif 190.0 <= ppi <= 210.0:
+                report["issues"].append(_issue(
+                    "word_png_downsampled", "warning", obj,
+                    f"Embedded raster at {ppi:.1f} ppi matches Word 2024 PNG downsampling (~200 ppi). "
+                    "Re-export as opaque outlined SVG or EMF, or disable Word image compression.",
+                ))
     report["images"].append(dict(object=obj, pixels=pixels, effective_ppi=ppi, axes_ppi=axes_ppi))
 
 

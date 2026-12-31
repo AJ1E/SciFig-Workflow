@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scifig-workflow"
-version = "0.2.0"
-description = "Make, inspect and reproduce scientific figures from tables"
+version = "0.3.0"
+description = "Make, recommend, inspect and reproduce scientific figures from tables"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
@@ -20,6 +20,7 @@ test = ["pytest>=8", "markdown-it-py>=3"]
 
 [project.scripts]
 scifig-workflow = "scifig_workflow.cli:main"
+scifig-sync = "scifig_workflow.maintenance:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -30,3 +31,6 @@ scifig_workflow = ["*.json", "*.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
