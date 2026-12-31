@@ -1,0 +1,23 @@
+% Engine: xelatex. Multi-page starter with automatic contents and links.
+\documentclass[11pt]{article}
+\usepackage{fontspec,amsmath,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}\usepackage{cleveref}
+\begin{document}
+\title{Contents and Cross-reference Verification}\author{SciFig}\date{}\maketitle
+\tableofcontents\clearpage
+\section{System Model}\label{sec:model}
+\subsection{Transition}\label{sub:transition}
+\begin{equation}\label{eq:transition}x_{k+1}=Fx_k+w_k.\end{equation}
+\Cref{sec:validation} verifies the links back to this model.
+\clearpage
+\section{Validation}\label{sec:validation}
+The transition in \cref{eq:transition} is defined in \cref{sub:transition}.
+Its assumptions are listed in \cref{tab:assumptions}.
+\begin{table}[ht]\centering\caption{Model assumptions}\label{tab:assumptions}
+\begin{tabular}{ll}\toprule Item&Assumption\\\midrule
+Process noise&Zero mean\\Observation noise&Finite covariance\\\bottomrule
+\end{tabular}\end{table}
+\section{Conclusion}\label{sec:conclusion}
+See Section~\ref{sec:model}, Equation~\eqref{eq:transition}, and \cref{tab:assumptions}.
+\end{document}

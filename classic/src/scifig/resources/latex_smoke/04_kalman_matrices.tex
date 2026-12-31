@@ -1,0 +1,33 @@
+% Engine: lualatex. Analytical equations only; no invented measurements.
+\documentclass[11pt]{article}
+\usepackage{fontspec,amsmath,amssymb,mathtools}
+\setmainfont{Latin Modern Roman}
+\usepackage[margin=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}\usepackage{cleveref}
+\begin{document}
+\section{KF, EKF and UKF Matrix Equations}
+\begin{equation}\label{eq:ss}
+\begin{bmatrix}p_{k+1}\\v_{k+1}\end{bmatrix}
+=\underbrace{\begin{bmatrix}1&\Delta t\\0&1\end{bmatrix}}_{F}
+\begin{bmatrix}p_k\\v_k\end{bmatrix}+w_k,\qquad
+z_k=\begin{bmatrix}1&0\end{bmatrix}x_k+v_k^{\mathrm{obs}}.
+\end{equation}
+\begin{align}
+P_k^-&=FP_{k-1}^+F^{\mathsf T}+Q, & S_k&=HP_k^-H^{\mathsf T}+R,\\
+K_k&=P_k^-H^{\mathsf T}S_k^{-1}, &
+P_k^+&=(I-K_kH)P_k^-(I-K_kH)^{\mathsf T}+K_kRK_k^{\mathsf T}.
+\end{align}
+For the EKF replace $F,H$ with the Jacobians of $f,h$ evaluated at the estimate.
+For the UKF, propagate sigma points through the nonlinear transition:
+\begin{align}
+\mathcal X_k^{(i)-}&=f(\mathcal X_{k-1}^{(i)+}), &
+\hat x_k^-&=\sum_i W_i^{(m)}\mathcal X_k^{(i)-},\\
+P_k^-&=\sum_i W_i^{(c)}\delta\mathcal X_k^{(i)}
+ (\delta\mathcal X_k^{(i)})^{\mathsf T}+Q.
+\end{align}
+The normalized estimation error squared is
+\begin{equation}\label{eq:nees}
+\epsilon_k=(x_k-\hat x_k)^{\mathsf T}P_k^{-1}(x_k-\hat x_k).
+\end{equation}
+\Cref{eq:ss,eq:nees} define the model and a consistency diagnostic.
+\end{document}

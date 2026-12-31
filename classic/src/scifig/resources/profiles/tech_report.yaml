@@ -1,0 +1,238 @@
+profile_id: tech_report
+name: 科研项目技术报告
+official_status: general_reference
+category: tech_report
+source_url: null
+source_year: null
+institution: null
+language: zh
+version: '3.1'
+description: >-
+  科研项目技术报告的通用排版参考：强调编号体系、图表与附录，正文小四 1.25—1.5 倍行距。
+reference_notes:
+  - 技术报告常要求版本号、密级、编制单位与日期出现在封面与页眉。
+  - 通用参考 profile；项目合同或验收要求优先。
+page:
+  paper_size: A4
+  width_mm: 210.0
+  height_mm: 297.0
+  orientation: portrait
+  margins_mm:
+    top: 25.4
+    bottom: 25.4
+    left: 25.4
+    right: 25.4
+  gutter_mm: 0.0
+  header_distance_mm: 15.0
+  footer_distance_mm: 17.5
+  columns: 1
+  column_spacing_mm: null
+  doc_grid:
+    type: lines
+    lines_per_page: 44
+    line_pitch_pt: 15.6
+    char_space: null
+typography:
+  body:
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 12.0
+    bold: false
+    alignment: justify
+    line_spacing_multiple: 1.25
+    line_spacing_rule: auto
+    first_line_indent_chars: 2.0
+    space_before_pt: 0.0
+    space_after_pt: 0.0
+  headings:
+    h1:
+      font_zh: 黑体
+      font_en: Times New Roman
+      size_pt: 16.0
+      bold: true
+      alignment: center
+      space_before_pt: 12.0
+      space_after_pt: 12.0
+      keep_with_next: true
+      page_break_before: true
+      numbering_pattern: '^第\s*[0-9一二三四五六七八九十百]+\s*[章部分篇]'
+      outline_level: 0
+    h2:
+      font_zh: 黑体
+      font_en: Times New Roman
+      size_pt: 14.0
+      bold: true
+      alignment: left
+      space_before_pt: 6.0
+      space_after_pt: 6.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^\d{1,2}\.\d{1,2}[\s、．.]?\s*\S'
+      outline_level: 1
+    h3:
+      font_zh: 黑体
+      font_en: Times New Roman
+      size_pt: 13.0
+      bold: true
+      alignment: left
+      space_before_pt: 6.0
+      space_after_pt: 3.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^\d{1,2}\.\d{1,2}\.\d{1,2}[\s、．.]?\s*\S'
+      outline_level: 2
+    h4:
+      font_zh: 宋体
+      font_en: Times New Roman
+      size_pt: 12.0
+      bold: true
+      alignment: left
+      space_before_pt: 3.0
+      space_after_pt: 3.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^\d{1,2}\.\d{1,2}\.\d{1,2}\.\d{1,2}[\s、．.]?\s*\S'
+      outline_level: 3
+sections:
+  cover:
+    required: true
+    page_numbering: none
+    title_page: true
+    odd_even_headers: false
+    header:
+      enabled: false
+    footer:
+      enabled: false
+      show_page_number: false
+  abstract_zh:
+    required: true
+    page_numbering: roman_upper
+    header:
+      enabled: false
+    footer:
+      enabled: true
+      show_page_number: true
+  abstract_en:
+    required: false
+    page_numbering: roman_upper
+    header:
+      enabled: false
+    footer:
+      enabled: true
+      show_page_number: true
+  toc:
+    required: true
+    page_numbering: roman_upper
+    page_break_before: true
+    header:
+      enabled: false
+    footer:
+      enabled: true
+      show_page_number: true
+  body:
+    required: true
+    page_numbering: arabic
+    page_number_restart: 1
+    header:
+      enabled: true
+      text: 技术报告编号与名称
+      alignment: center
+      font_zh: 宋体
+      font_en: Times New Roman
+      size_pt: 10.5
+      bottom_border: true
+    footer:
+      enabled: true
+      alignment: center
+      font_zh: 宋体
+      font_en: Times New Roman
+      size_pt: 10.5
+      show_page_number: true
+  references:
+    required: true
+    page_numbering: arabic
+    header:
+      enabled: true
+    footer:
+      enabled: true
+      show_page_number: true
+  appendix:
+    required: true
+    page_numbering: arabic
+    page_break_before: true
+    header:
+      enabled: true
+    footer:
+      enabled: true
+      show_page_number: true
+elements:
+  figure_caption:
+    position: below
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 10.5
+    alignment: center
+    bold: false
+    numbering_pattern: '^图\s*\d+(\.\d+)*'
+    bilingual: false
+    keep_with_next: false
+    figure_keep_with_next: true
+  table_caption:
+    position: above
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 10.5
+    alignment: center
+    bold: false
+    numbering_pattern: '^表\s*\d+(\.\d+)*'
+    bilingual: false
+    keep_with_next: true
+  table_style:
+    type: three_line
+    three_line: true
+    top_border: true
+    bottom_border: true
+    header_bottom_border: true
+    vertical_borders: false
+    inside_horizontal_borders: false
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 10.5
+    alignment: center
+    max_width: printable_width
+  equation_numbering:
+    enabled: true
+    pattern: （章-序）
+    alignment: right
+    number_font_en: Times New Roman
+    number_size_pt: 12.0
+    chapter_based: true
+  citation_style: gbt7714
+  references:
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 10.5
+    line_spacing_multiple: 1.0
+    hanging_indent: false
+    numbering: sequential
+    min_count: 5
+tolerances:
+  margin_mm: 1.0
+  page_size_mm: 1.0
+  font_size_pt: 0.26
+  line_spacing: 0.06
+  indent_chars: 0.3
+  table_width_mm: 1.0
+extraction_metadata:
+  source: manual
+  source_files: []
+  extracted_at: null
+  tool_version: '3.1'
+  confidence: medium
+  field_sources: {}
+  uncertainties:
+    - path: sections.body.header.text
+      note: 页眉通常需包含项目编号/密级/版本号，按项目要求填写。
+      severity: warning
+  notes:
+    - 通用参考 profile；项目合同或验收要求优先。

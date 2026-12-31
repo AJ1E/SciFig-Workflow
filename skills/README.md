@@ -43,13 +43,26 @@ The full folder name is also the invocation name. The `scifig-` prefix distingui
 | [scifig-figure-blind-review](scifig-figure-blind-review/SKILL.md) | Conduct a masked A/B figure comparison, swap presentation order and disclose AI involvement and limitations. |
 | [scifig-visualization-maintenance](scifig-visualization-maintenance/SKILL.md) | Reproduce an export, isolate regressions and document a plotting or dependency change safely. |
 
+### Academic document skills (optional Classic + document engine)
+
+| Skill | Use it to |
+| --- | --- |
+| [scifig-academic-document](scifig-academic-document/SKILL.md) | Route course papers, lab reports, theses and venue manuscripts across Word Native COM, TeX Live LaTeX and Typst. |
+| [scifig-academic-typesetting](scifig-academic-typesetting/SKILL.md) | Manage 13 isolated academic profile categories, four-tier precedence merging and null-safe provenance rules. |
+| [scifig-template-extractor](scifig-template-extractor/SKILL.md) | Extract Word OOXML styles, themes, numbering and sections, or estimate PDF layout geometry with uncertainty tags. |
+| [scifig-word-formatting](scifig-word-formatting/SKILL.md) | Format DOCX working copies safely via isolated Word Native COM, multi-section page numbers and lossless vector figures. |
+| [scifig-latex-typesetting](scifig-latex-typesetting/SKILL.md) | Compile and diagnose LaTeX documents with TeX Live (`shell_escape=False`), structured log parsing and safe aux cleanup. |
+| [scifig-equation-table-citation](scifig-equation-table-citation/SKILL.md) | Build and verify editable Word OMML equations, zero-mutation three-line tables and GB/T 7714/IEEE/ACM/APA citations. |
+| [scifig-pdf-layout-review](scifig-pdf-layout-review/SKILL.md) | Render PDFs page by page, run layout/font/PPI audits and enforce visual inspection before sign-off. |
+| [scifig-document-compliance-diff](scifig-document-compliance-diff/SKILL.md) | Generate five-state compliance ledgers, run bounded copy-only autofix and verify zero content mutation via full diff. |
+
 ## Check the collection
 
-From the repository root, run [verify.py](verify.py) with Python. The first command checks the index links, names, descriptions and example structure with the standard library. The second also runs the examples in temporary directories with the installed base package. Visual judgments and human review remain separate.
+From the repository root, run [verify.py](verify.py) with Python. The first command checks all 23 skill index links, names, descriptions and example structures with the standard library. The second also runs the base `scifig-workflow` examples in temporary directories. Visual judgments and human review remain separate.
 
 ```sh
 python skills/verify.py
 python skills/verify.py --examples
 ```
 
-All examples use `scifig-workflow`. If you also use the optional Classic package, keep it in a separate virtual environment. Its Python import is `scifig` and its CLI is `scifig-classic`.
+The 15 visualization skills use `scifig-workflow`. The 8 academic document skills use the optional Classic extension (`scifig` / `scifig-classic`), which can be installed in the same unified local environment or in a separate virtual environment.

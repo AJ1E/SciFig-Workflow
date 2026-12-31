@@ -8,6 +8,7 @@ the *exported PDF* establishes clarity; source image DPI is not evidence.
 from __future__ import annotations
 
 from pathlib import Path
+import re
 import tempfile
 import uuid
 import warnings
@@ -48,7 +49,7 @@ def _check_svg(image):
 
 
 def insert_figure_docx(doc_or_path, image_path, width_mm=140.0, caption="",
-        figure_label="图", bookmark_name=None, lock_aspect=True,
+        figure_label=None, bookmark_name=None, lock_aspect=True,
         keep_with_caption=True, use_com_for_vector=True):
     """Append an inline image and auto-numbered caption, preserving their order.
 
@@ -107,7 +108,13 @@ def insert_figure_docx(doc_or_path, image_path, width_mm=140.0, caption="",
                 locks = OxmlElement("a:graphicFrameLocks")
                 nv.append(locks)
             locks.set("noChangeAspect", "1")
-    cp = add_caption(doc, label=figure_label, seq_name="Figure", text=caption,
+    cap_text = str(caption or "").strip()
+    if figure_label is None:
+        has_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in cap_text)
+        figure_label = "图" if has_cjk else "Figure"
+    # Avoid redundant prefixing like "Figure 1 Figure 1: ..."
+    cap_clean = re.sub(r"^(?:Figure|Fig\.?|图)\s*\d+\s*[:：.\-]?\s*", "", cap_text, flags=re.IGNORECASE)
+    cp = add_caption(doc, label=figure_label, seq_name="Figure", text=cap_clean,
                      bookmark_name=bookmark_name)
     cp.paragraph_format.keep_together = bool(keep_with_caption)
     cp.paragraph_format.first_line_indent = Mm(0)

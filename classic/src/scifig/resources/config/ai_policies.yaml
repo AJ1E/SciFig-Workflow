@@ -1,0 +1,189 @@
+# =============================================================================
+# SciFig v3.0 — Publisher AI Image & Figure Integrity Policies (Verified 2026)
+# =============================================================================
+# Purpose:
+#   Machine-readable compliance guardrails for scientific figures, schematics,
+#   and graphical abstracts across major academic publishers & ML venues.
+#   SciFig enforces deterministic code/vector generation for all data figures
+#   and information-bearing schematics; generative AI bitmaps are strictly
+#   forbidden for empirical data and technical diagrams.
+# =============================================================================
+version: "3.0.0"
+verified_date: "2026-12-29"
+
+global_scifig_policy:
+  empirical_data_figures: "deterministic_code_only"
+  information_bearing_schematics: "deterministic_vector_only"
+  decorative_conceptual_art: "check_publisher_policy_before_use"
+  ai_assisted_plotting_code: "permitted_with_full_script_reproducibility_and_data_audit"
+  mandatory_provenance:
+    - "SHA256 hash of raw data inputs in meta.json"
+    - "Reproducible plotting script archived alongside exported figure"
+    - "Explicit disclosure whenever any generative tool touches figure artwork"
+
+publishers:
+  nature_portfolio:
+    name: "Nature Portfolio (Springer Nature)"
+    verified_date: "2026-12-29"
+    official_url: "https://www.nature.com/nature-portfolio/editorial-policies/ai"
+    secondary_url: "https://www.nature.com/nature-portfolio/editorial-policies/image-integrity"
+    policies:
+      ai_generated_data_images: "prohibited"
+      ai_generated_schematics_illustrations: "prohibited"
+      ai_image_upscaling_or_editing: "prohibited_unless_documented_scientific_method"
+      ai_assisted_plotting_code: "permitted_with_disclosure_if_substantive"
+    disclosure_required: true
+    disclosure_location: "Methods section and/or Figure legend"
+    disclosure_template: >-
+      Plotting scripts were authored with code-assistance tools; all plotted
+      values were rendered deterministically from unmodified experimental data
+      without generative image synthesis or alteration.
+    key_rules:
+      - "Nature Portfolio does not permit publication of generative AI images or videos in manuscripts, except in limited agency-contracted editorial art or when AI imagery is the explicit subject of the research."
+      - "Images depicting experimental results, specimens, microscopy, or scientific data must never be generated, inpainted, or altered by generative AI."
+      - "AI tools used as part of a formal scientific analysis pipeline must be documented in the Methods with model version and parameters."
+
+  science_aaas:
+    name: "Science Family of Journals (AAAS)"
+    verified_date: "2026-12-29"
+    official_url: "https://www.science.org/content/page/science-journals-editorial-policies"
+    policies:
+      ai_generated_data_images: "prohibited"
+      ai_generated_schematics_illustrations: "prohibited_without_explicit_editor_permission"
+      ai_image_upscaling_or_editing: "prohibited"
+      ai_assisted_plotting_code: "permitted_with_disclosure"
+    disclosure_required: true
+    disclosure_location: "Cover letter, Acknowledgments, and Methods section"
+    disclosure_template: >-
+      All scientific figures were generated programmatically from raw numerical
+      records. No generative AI software was used to synthesize, alter, or
+      enhance figure imagery.
+    key_rules:
+      - "AI-generated text, figures, images, or graphics may not be used in Science family papers without explicit permission from the editors."
+      - "Violation of AI image rules constitutes scientific misconduct under AAAS editorial standards."
+      - "Authors bear full responsibility for accuracy, originality, and data fidelity of every published graphic."
+
+  elsevier:
+    name: "Elsevier"
+    verified_date: "2026-12-29"
+    official_url: "https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals"
+    policies:
+      ai_generated_data_images: "prohibited"
+      ai_generated_schematics_illustrations: "prohibited_except_research_design_or_authorized_cover"
+      ai_image_upscaling_or_editing: "prohibited"
+      ai_assisted_plotting_code: "permitted_with_disclosure"
+    disclosure_required: true
+    disclosure_location: "Dedicated 'Declaration of generative AI and AI-assisted technologies' statement before References and Methods if analytical"
+    disclosure_template: >-
+      During the preparation of this work, figures were generated solely via
+      deterministic scientific plotting scripts from raw data; no generative AI
+      was used to create or alter images, plots, or schematics.
+    key_rules:
+      - "Elsevier does not permit the use of generative AI or AI-assisted tools to create or alter images in submitted manuscripts (including enhancing, obscuring, moving, removing, or introducing features)."
+      - "Limited exception only where AI image generation is an integral part of the research design or research methods, described reproducibly in Methods."
+      - "Artwork and graphical abstracts are subject to the same prohibition on unapproved generative AI creation."
+
+  cell_press:
+    name: "Cell Press (Elsevier)"
+    verified_date: "2026-12-29"
+    official_url: "https://www.cell.com/figureguidelines"
+    secondary_url: "https://www.cell.com/editorial-policies"
+    policies:
+      ai_generated_data_images: "prohibited"
+      ai_generated_schematics_illustrations: "prohibited_including_graphical_abstracts"
+      ai_image_upscaling_or_editing: "prohibited"
+      ai_assisted_plotting_code: "permitted_with_disclosure"
+    disclosure_required: true
+    disclosure_location: "STAR Methods (Key Resources / Method Details) and Declaration of Generative AI"
+    disclosure_template: >-
+      All quantitative plots and vector schematics were produced deterministically
+      using documented code and vector tools without generative AI image creation.
+    key_rules:
+      - "Follows Elsevier's strict prohibition on creating or altering manuscript images and graphical abstracts with generative AI."
+      - "Any computational image processing (non-generative) must apply uniformly to entire images and be disclosed in STAR Methods."
+      - "Raw underlying data and original uncropped source images must be retained for editorial audit."
+
+  wiley:
+    name: "Wiley"
+    verified_date: "2026-12-29"
+    official_url: "https://authorservices.wiley.com/ethics-guidelines/index.html"
+    secondary_url: "https://www.wiley.com/en-us/publish/article/ai-guidelines"
+    policies:
+      ai_generated_data_images: "prohibited"
+      ai_generated_schematics_illustrations: "restricted_requires_editor_approval_and_disclosure"
+      ai_image_upscaling_or_editing: "prohibited_for_empirical_data"
+      ai_assisted_plotting_code: "permitted_with_disclosure"
+    disclosure_required: true
+    disclosure_location: "Methods or Acknowledgments section (tool name, version, prompt/use scope)"
+    disclosure_template: >-
+      Quantitative visualizations and vector diagrams were programmatically
+      generated from verified data; no generative AI imagery was inserted.
+    key_rules:
+      - "Generative AI tools cannot be listed as authors and cannot fabricate or manipulate empirical research data or images."
+      - "Any use of generative AI in manuscript preparation or non-data visual assets requires transparent disclosure and must respect copyright and publisher/journal-specific rules."
+      - "Authors are fully accountable for visual accuracy, reproducibility, and intellectual property clearance."
+
+  ieee:
+    name: "IEEE (Transactions, Journals & Conferences)"
+    verified_date: "2026-12-29"
+    official_url: "https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/"
+    secondary_url: "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/"
+    policies:
+      ai_generated_data_images: "prohibited"
+      ai_generated_schematics_illustrations: "restricted_must_disclose_tool_and_verify_technical_accuracy"
+      ai_image_upscaling_or_editing: "prohibited_for_experimental_measurements"
+      ai_assisted_plotting_code: "permitted_with_disclosure"
+    disclosure_required: true
+    disclosure_location: "Acknowledgments section (and figure caption / footnote if AI-generated visual element is included)"
+    disclosure_template: >-
+      All figures and architectural diagrams were produced deterministically from
+      experimental logs and vector source definitions; no synthetic AI imagery
+      was used to represent data or hardware results.
+    key_rules:
+      - "IEEE requires clear disclosure in the Acknowledgments whenever AI-generated content (text, figures, or code) is used, identifying the AI system and specific sections/figures."
+      - "Fabricated or AI-altered experimental plots, waveforms, or micrographs violate IEEE Publication Services and Products Board (PSPB) ethics rules."
+      - "Graphics must embed TrueType/Type 1 fonts (no Type 3 bitmap fonts) and maintain verifiable fidelity to reported metrics."
+
+  acm:
+    name: "ACM (Association for Computing Machinery)"
+    verified_date: "2026-12-29"
+    official_url: "https://www.acm.org/publications/policies/new-acm-policy-on-authorship"
+    secondary_url: "https://www.acm.org/publications/taps/describing-figures/"
+    policies:
+      ai_generated_data_images: "prohibited"
+      ai_generated_schematics_illustrations: "restricted_must_disclose_and_provide_alt_text"
+      ai_image_upscaling_or_editing: "prohibited_for_empirical_results"
+      ai_assisted_plotting_code: "permitted_with_disclosure"
+    disclosure_required: true
+    disclosure_location: "Acknowledgments or dedicated disclosure section, plus mandatory figure alt-text in TAPS submission"
+    disclosure_template: >-
+      All empirical figures and vector diagrams were compiled deterministically
+      from raw data and source scripts. Accessible alt-text descriptions are
+      provided for every figure per ACM TAPS guidelines.
+    key_rules:
+      - "Generative AI tools may not be listed as authors; any substantive use of generative AI in producing text, code, or imagery must be transparently disclosed."
+      - "Authors remain fully responsible for factual accuracy, absence of plagiarism, and data integrity of all figures."
+      - "ACM TAPS strongly mandates descriptive alt-text for all figures and high-contrast, colorblind-accessible visual encoding."
+
+  ml_conferences:
+    name: "NeurIPS / ICML / ICLR (Major ML Conferences)"
+    verified_date: "2026-12-29"
+    official_url: "https://neurips.cc/public/guides/PaperChecklist"
+    secondary_urls:
+      icml: "https://icml.cc/Conferences/2026/CallForPapers"
+      iclr: "https://iclr.cc/Conferences/2026/AuthorGuide"
+    policies:
+      ai_generated_data_images: "prohibited"
+      ai_generated_schematics_illustrations: "restricted_illustrative_only_must_disclose"
+      ai_image_upscaling_or_editing: "prohibited_for_benchmark_plots"
+      ai_assisted_plotting_code: "permitted_author_accountable_for_accuracy"
+    disclosure_required: true
+    disclosure_location: "Paper Checklist / Acknowledgments / Appendix (or Methods when AI outputs are evaluated as experimental artifacts)"
+    disclosure_template: >-
+      All quantitative plots report raw multi-seed experimental measurements
+      rendered deterministically via Python scripts; error bars and confidence
+      intervals are explicitly defined in captions per the conference checklist.
+    key_rules:
+      - "Authors are fully responsible for the factual and statistical accuracy of all plots, tables, and diagrams; hallucinated or synthetic data plots are strictly prohibited."
+      - "Conference checklists explicitly require error bars/uncertainty definitions, axis labels, legible font sizes (>=8 pt), and CVD-accessible color palettes."
+      - "If generative model outputs are shown as qualitative examples (e.g., diffusion/VLM papers), they must be explicitly labeled as model outputs with exact prompts, seeds, and model versions."

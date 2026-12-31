@@ -1,53 +1,237 @@
-# Unified Scientific Color System
 palettes:
   categorical:
     scifig_v1:
-      description: "SciFig v1.0 signature low-saturation academic palette"
-      colors: ["#09699E", "#B84F0B", "#1B8A6B", "#7C4D9E", "#C48A1A", "#576373", "#B03060", "#3D7A3D"]
+      description: SciFig v1.0 signature low-saturation academic palette
+      colors:
+      - '#09699E'
+      - '#B84F0B'
+      - '#1B8A6B'
+      - '#7C4D9E'
+      - '#C48A1A'
+      - '#576373'
+      - '#B03060'
+      - '#3D7A3D'
+    okabe_ito:
+      description: Okabe & Ito (2008) universal colorblind-safe categorical palette
+      colors:
+      - '#0072B2'
+      - '#D55E00'
+      - '#009E73'
+      - '#CC79A7'
+      - '#E69F00'
+      - '#56B4E9'
+      - '#F0E442'
+      - '#000000'
+    paul_tol_bright:
+      description: Paul Tol Bright qualitative palette (colorblind-safe)
+      colors:
+      - '#4477AA'
+      - '#EE6677'
+      - '#228833'
+      - '#CCBB44'
+      - '#66CCEE'
+      - '#AA3377'
+      - '#BBBBBB'
+    paul_tol_muted:
+      description: Paul Tol Muted qualitative palette (9 distinct classes)
+      colors:
+      - '#332288'
+      - '#88CCEE'
+      - '#44AA99'
+      - '#117733'
+      - '#999933'
+      - '#DDCC77'
+      - '#CC6677'
+      - '#882255'
+      - '#AA4499'
+    colorbrewer_set2:
+      description: ColorBrewer Set2 (print-friendly muted qualitative)
+      colors:
+      - '#66C2A5'
+      - '#FC8D62'
+      - '#8DA0CB'
+      - '#E78AC3'
+      - '#A6D854'
+      - '#FFD92F'
+      - '#E5C494'
+      - '#B3B3B3'
+    colorbrewer_dark2:
+      description: ColorBrewer Dark2 (high-contrast print & screen)
+      colors:
+      - '#1B9E77'
+      - '#D95F02'
+      - '#7570B3'
+      - '#E7298A'
+      - '#66A61E'
+      - '#E6AB02'
+      - '#A6761D'
+      - '#666666'
     academic_chinese_muted:
-      description: "Low-saturation palette tailored for Chinese academic papers and theses"
-      colors: ["#1F5E8B", "#C05621", "#2A7B6F", "#6B4C9A", "#B7831B", "#52606D", "#A83256", "#3E7C4A"]
+      description: Low-saturation palette tailored for Chinese academic papers and
+        theses
+      colors:
+      - '#1F5E8B'
+      - '#C05621'
+      - '#2A7B6F'
+      - '#6B4C9A'
+      - '#B7831B'
+      - '#52606D'
+      - '#A83256'
+      - '#3E7C4A'
+    nature_inspired:
+      description: Crisp high-legibility palette inspired by Nature Portfolio figures
+      colors:
+      - '#0072B2'
+      - '#E64B35'
+      - '#00A087'
+      - '#3C5488'
+      - '#F39B7F'
+      - '#8491B4'
+      - '#91D1C2'
+      - '#7E6148'
     grayscale_print:
-      description: "Luminance-separated monochrome palette for B&W printing (must pair with linestyles/markers)"
-      colors: ["#111111", "#444444", "#737373", "#9E9E9E", "#BDBDBD"]
-
+      description: Luminance-separated monochrome palette for B&W printing (must pair
+        with linestyles/markers)
+      colors:
+      - '#111111'
+      - '#444444'
+      - '#737373'
+      - '#9E9E9E'
+      - '#BDBDBD'
   sequential:
-    viridis: "viridis"
-    cividis: "cividis"
-    batlow: "cmc.batlow"
-    davos: "cmc.davos"
-    oslo: "cmc.oslo"
-    lipari: "cmc.lipari"
-
+    viridis: viridis
+    cividis: cividis
+    batlow: cmc.batlow
+    davos: cmc.davos
+    oslo: cmc.oslo
+    lipari: cmc.lipari
   diverging:
-    vik: "cmc.vik"
-    broc: "cmc.broc"
-    rdbu: "RdBu_r"
-    coolwarm: "coolwarm"
-
+    vik: cmc.vik
+    broc: cmc.broc
+    rdbu: RdBu_r
+    coolwarm: coolwarm
   cyclic:
-    romao: "cmc.romao"
-    twilight: "twilight"
-
-# Project-wide semantic method encoding (color + linestyle + marker)
-# Projects can override any entry in .scifig/colors.yaml
+    romao: cmc.romao
+    twilight: twilight
 semantic_defaults:
-  truth:       { color: "#2B3440", linestyle: "-",  marker: "none", lw: 1.6, label: "Truth" }
-  observation: { color: "#9AA5B1", linestyle: "none", marker: ".", lw: 0.8, alpha: 0.55, label: "Observation" }
-  baseline:    { color: "#576373", linestyle: "--", marker: "s",    lw: 1.2, label: "Baseline" }
-  proposed:    { color: "#09699E", linestyle: "-",  marker: "o",    lw: 1.6, label: "Proposed" }
-  KF:          { color: "#09699E", linestyle: "-",  marker: "o",    lw: 1.3, label: "KF" }
-  EKF:         { color: "#B84F0B", linestyle: "--", marker: "s",    lw: 1.3, label: "EKF" }
-  UKF:         { color: "#1B8A6B", linestyle: "-.", marker: "^",    lw: 1.3, label: "UKF" }
-  PF:          { color: "#7C4D9E", linestyle: ":",  marker: "D",    lw: 1.3, label: "PF" }
-  adaptive_filter:         { color: "#B03060", linestyle: "-",  marker: "v",    lw: 1.5, label: "adaptive_filter" }
-  FedAvg:      { color: "#576373", linestyle: "--", marker: "o",    lw: 1.3, label: "FedAvg" }
-  FedProx:     { color: "#B84F0B", linestyle: "-.", marker: "s",    lw: 1.3, label: "FedProx" }
-  SCAFFOLD:    { color: "#1B8A6B", linestyle: ":",  marker: "^",    lw: 1.3, label: "SCAFFOLD" }
-  MOON:        { color: "#7C4D9E", linestyle: "-",  marker: "D",    lw: 1.3, label: "MOON" }
-  FedNova:     { color: "#C48A1A", linestyle: "--", marker: "P",    lw: 1.3, label: "FedNova" }
-  weekday:     { color: "#09699E", linestyle: "-",  marker: "o",    lw: 1.1, label: "周一至五" }
-  weekend:     { color: "#B84F0B", linestyle: "-",  marker: "D",    lw: 1.1, label: "周末" }
-  train:       { color: "#09699E", linestyle: "-",  marker: "none", lw: 1.4, label: "Train" }
-  val:         { color: "#B84F0B", linestyle: "--", marker: "none", lw: 1.4, label: "Validation" }
-  test:        { color: "#1B8A6B", linestyle: "-.", marker: "none", lw: 1.4, label: "Test" }
+  truth:
+    color: '#2B3440'
+    linestyle: '-'
+    marker: none
+    lw: 1.6
+    label: Truth
+  observation:
+    color: '#9AA5B1'
+    linestyle: none
+    marker: .
+    lw: 0.8
+    alpha: 0.55
+    label: Observation
+  baseline:
+    color: '#576373'
+    linestyle: --
+    marker: s
+    lw: 1.2
+    label: Baseline
+  proposed:
+    color: '#09699E'
+    linestyle: '-'
+    marker: o
+    lw: 1.6
+    label: Proposed
+  KF:
+    color: '#09699E'
+    linestyle: '-'
+    marker: o
+    lw: 1.3
+    label: KF
+  EKF:
+    color: '#B84F0B'
+    linestyle: --
+    marker: s
+    lw: 1.3
+    label: EKF
+  UKF:
+    color: '#1B8A6B'
+    linestyle: -.
+    marker: ^
+    lw: 1.3
+    label: UKF
+  PF:
+    color: '#7C4D9E'
+    linestyle: ':'
+    marker: D
+    lw: 1.3
+    label: PF
+  AKF:
+    color: '#B03060'
+    linestyle: '-'
+    marker: v
+    lw: 1.5
+    label: AKF
+  FedAvg:
+    color: '#576373'
+    linestyle: --
+    marker: o
+    lw: 1.3
+    label: FedAvg
+  FedProx:
+    color: '#B84F0B'
+    linestyle: -.
+    marker: s
+    lw: 1.3
+    label: FedProx
+  SCAFFOLD:
+    color: '#1B8A6B'
+    linestyle: ':'
+    marker: ^
+    lw: 1.3
+    label: SCAFFOLD
+  MOON:
+    color: '#7C4D9E'
+    linestyle: '-'
+    marker: D
+    lw: 1.3
+    label: MOON
+  FedNova:
+    color: '#C48A1A'
+    linestyle: --
+    marker: P
+    lw: 1.3
+    label: FedNova
+  weekday:
+    color: '#09699E'
+    linestyle: '-'
+    marker: o
+    lw: 1.1
+    label: 周一至五
+  weekend:
+    color: '#B84F0B'
+    linestyle: '-'
+    marker: D
+    lw: 1.1
+    label: 周末
+  train:
+    color: '#09699E'
+    linestyle: '-'
+    marker: none
+    lw: 1.4
+    label: Train
+  val:
+    color: '#B84F0B'
+    linestyle: --
+    marker: none
+    lw: 1.4
+    label: Validation
+  test:
+    color: '#1B8A6B'
+    linestyle: -.
+    marker: none
+    lw: 1.4
+    label: Test
+  adaptive_filter:
+    color: '#B03060'
+    linestyle: '-'
+    marker: v
+    lw: 1.5
+    label: adaptive_filter

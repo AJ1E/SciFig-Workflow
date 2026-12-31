@@ -1,0 +1,231 @@
+profile_id: zh_academic_paper
+name: 中文学术期刊论文（通用参考）
+category: zh_paper
+official_status: general_reference
+source_url: null
+source_year: null
+institution: null
+language: zh
+version: '3.1'
+description: >-
+  中文学术期刊论文的通用排版参考：正文五号宋体、单倍或 1.25 倍行距、图表中英文
+  双语标题、GB/T 7714 参考文献。
+reference_notes:
+  - 投稿时应优先使用期刊官方模板；本文件仅用于自检与统一。
+  - 中文期刊普遍要求中英文双语图表标题。
+page:
+  paper_size: A4
+  width_mm: 210.0
+  height_mm: 297.0
+  orientation: portrait
+  margins_mm:
+    top: 25.4
+    bottom: 25.4
+    left: 25.4
+    right: 25.4
+  gutter_mm: 0.0
+  header_distance_mm: 15.0
+  footer_distance_mm: 17.5
+  columns: 1
+  column_spacing_mm: null
+  doc_grid:
+    type: lines
+    lines_per_page: 44
+    line_pitch_pt: 15.6
+    char_space: null
+typography:
+  body:
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 10.5
+    bold: false
+    alignment: justify
+    line_spacing_multiple: 1.25
+    line_spacing_rule: auto
+    first_line_indent_chars: 2.0
+    space_before_pt: 0.0
+    space_after_pt: 0.0
+  headings:
+    h1:
+      font_zh: 黑体
+      font_en: Times New Roman
+      size_pt: 15.0
+      bold: true
+      alignment: center
+      space_before_pt: 12.0
+      space_after_pt: 12.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^\d{1,2}[\s、．.]\s*\S'
+      outline_level: 0
+    h2:
+      font_zh: 黑体
+      font_en: Times New Roman
+      size_pt: 12.0
+      bold: true
+      alignment: left
+      space_before_pt: 6.0
+      space_after_pt: 6.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^\d{1,2}\.\d{1,2}[\s、．.]?\s*\S'
+      outline_level: 1
+    h3:
+      font_zh: 黑体
+      font_en: Times New Roman
+      size_pt: 10.5
+      bold: true
+      alignment: left
+      space_before_pt: 6.0
+      space_after_pt: 3.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^\d{1,2}\.\d{1,2}\.\d{1,2}[\s、．.]?\s*\S'
+      outline_level: 2
+    h4:
+      font_zh: 宋体
+      font_en: Times New Roman
+      size_pt: 10.5
+      bold: true
+      alignment: left
+      space_before_pt: 3.0
+      space_after_pt: 3.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^\d{1,2}\.\d{1,2}\.\d{1,2}\.\d{1,2}[\s、．.]?\s*\S'
+      outline_level: 3
+sections:
+  cover:
+    required: false
+    page_numbering: none
+    title_page: false
+    odd_even_headers: false
+    header:
+      enabled: false
+    footer:
+      enabled: false
+      show_page_number: false
+  abstract_zh:
+    required: true
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+      show_page_number: false
+  abstract_en:
+    required: true
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+      show_page_number: false
+  toc:
+    required: false
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+  body:
+    required: true
+    page_numbering: arabic
+    page_number_restart: 1
+    header:
+      enabled: false
+    footer:
+      enabled: true
+      alignment: center
+      font_zh: 宋体
+      font_en: Times New Roman
+      size_pt: 9.0
+      show_page_number: true
+  references:
+    required: true
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: true
+      show_page_number: true
+  appendix:
+    required: false
+    page_numbering: arabic
+    page_break_before: false
+    header:
+      enabled: false
+    footer:
+      enabled: true
+      show_page_number: true
+elements:
+  figure_caption:
+    position: below
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 9.0
+    alignment: center
+    bold: false
+    numbering_pattern: '^图\s*\d+(\.\d+)*'
+    bilingual: true
+    keep_with_next: false
+    figure_keep_with_next: true
+  table_caption:
+    position: above
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 9.0
+    alignment: center
+    bold: false
+    numbering_pattern: '^表\s*\d+(\.\d+)*'
+    bilingual: true
+    keep_with_next: true
+  table_style:
+    type: three_line
+    three_line: true
+    top_border: true
+    bottom_border: true
+    header_bottom_border: true
+    vertical_borders: false
+    inside_horizontal_borders: false
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 9.0
+    alignment: center
+    max_width: printable_width
+  equation_numbering:
+    enabled: true
+    pattern: （序）
+    alignment: right
+    number_font_en: Times New Roman
+    number_size_pt: 10.5
+    chapter_based: false
+  citation_style: gbt7714
+  references:
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 9.0
+    line_spacing_multiple: 1.0
+    hanging_indent: false
+    numbering: sequential
+    min_count: 15
+tolerances:
+  margin_mm: 1.0
+  page_size_mm: 1.0
+  font_size_pt: 0.26
+  line_spacing: 0.06
+  indent_chars: 0.3
+  table_width_mm: 1.0
+extraction_metadata:
+  source: manual
+  source_files: []
+  extracted_at: null
+  tool_version: '3.1'
+  confidence: medium
+  field_sources: {}
+  uncertainties:
+    - path: typography.body.size_pt
+      note: 多数中文期刊正文为五号(10.5pt)，但部分期刊要求小四(12pt)。
+      severity: warning
+  notes:
+    - 通用参考 profile；投稿前必须以目标期刊投稿模板为准。

@@ -43,13 +43,26 @@ python -c "from pathlib import Path; from shutil import copytree; name='scifig-s
 | [scifig-figure-blind-review](scifig-figure-blind-review/SKILL.md) | 匿名比较两版图件，交换展示顺序，披露 AI 参与和评审限制。 |
 | [scifig-visualization-maintenance](scifig-visualization-maintenance/SKILL.md) | 复现图件并定位绘图代码、样式或依赖变更引发的回归。 |
 
+### 学术文档排版技能（可选 Classic 文档引擎）
+
+| 技能 | 适用任务 |
+| --- | --- |
+| [scifig-academic-document](scifig-academic-document/SKILL.md) | 识别课程论文、实验报告、学位论文与会议稿件，路由 Word 原生 COM、TeX Live LaTeX 与 Typst 闭环。 |
+| [scifig-academic-typesetting](scifig-academic-typesetting/SKILL.md) | 管理 13 类隔离格式 Profile、四级优先级合并与冲突日志，严守 null 安全纪律。 |
+| [scifig-template-extractor](scifig-template-extractor/SKILL.md) | 深度解析 Word OOXML 样式继承、主题与分节，或对 PDF 做带不确定性标注的几何反推。 |
+| [scifig-word-formatting](scifig-word-formatting/SKILL.md) | 通过私有隔离 Word COM 格式化副本，处理中英文字体、分节页码、目录刷新与纯矢量插图。 |
+| [scifig-latex-typesetting](scifig-latex-typesetting/SKILL.md) | 基于 TeX Live 编译与诊断 LaTeX 文稿（默认关闭 shell-escape），解析日志并安全清理辅助文件。 |
+| [scifig-equation-table-citation](scifig-equation-table-citation/SKILL.md) | 生成与核验可编辑 Word OMML 公式、零数据篡改三线表及 GB/T 7714/IEEE/ACM/APA 引用与域保护。 |
+| [scifig-pdf-layout-review](scifig-pdf-layout-review/SKILL.md) | 逐页渲染并程序化审计 PDF 版面、字体与有效 PPI，强制亲眼看图后签字放行。 |
+| [scifig-document-compliance-diff](scifig-document-compliance-diff/SKILL.md) | 输出五态合规账本、执行副本限轮自动修复，并以全维度 Diff 验证正文与数据零篡改。 |
+
 ## 校验示例
 
-从仓库根目录运行 [verify.py](verify.py)。第一条命令仅使用 Python 标准库检查索引链接、名称、描述和示例结构。第二条还会使用已安装的基础包，在临时目录运行各个示例。视觉判断和人工评审仍需单独完成。
+从仓库根目录运行 [verify.py](verify.py)。第一条命令仅使用 Python 标准库检查全部 23 个技能的索引链接、名称、描述和示例结构。第二条还会使用已安装的基础包，在临时目录运行全部 15 个绘图技能示例。视觉判断和人工评审仍需单独完成。
 
 ```sh
 python skills/verify.py
 python skills/verify.py --examples
 ```
 
-全部示例使用 `scifig-workflow`。如需同时使用可选的 Classic 包，请将其放在独立虚拟环境中。该包的 Python 导入名为 `scifig`，命令行为 `scifig-classic`。
+15 个科研绘图技能使用 `scifig-workflow`；8 个学术文档技能使用可选的 Classic 扩展包（Python 导入名 `scifig`，命令行 `scifig-classic`），可在统一开发环境或独立虚拟环境中安装使用。

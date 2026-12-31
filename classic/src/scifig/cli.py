@@ -936,8 +936,9 @@ def reference_search(
     click.echo(json.dumps(out, ensure_ascii=False, indent=2, default=str))
 
 
-# Document integrations are optional and kept out of the graphics interface.
-if os.environ.get("SCIFIG_CLASSIC_DOCUMENTS") == "1":
+# Academic document engine commands are lazy-loaded and enabled by default.
+# Set SCIFIG_CLASSIC_DOCUMENTS=0 to opt out.
+if os.environ.get("SCIFIG_CLASSIC_DOCUMENTS", "1") != "0":
     from .documents.cli import register_document_commands
     register_document_commands(main)
 

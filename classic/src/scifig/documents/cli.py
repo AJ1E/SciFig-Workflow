@@ -881,77 +881,61 @@ def latex_build(
 @click.option("--timeout", "timeout_s", type=float, default=1800.0, show_default=True, help="Overall smoke-suite timeout (seconds).")
 @click.option("--json", "as_json", is_flag=True, help="Output machine-readable JSON")
 def latex_test(timeout_s: float, as_json: bool) -> None:
-    """Run the 11 real TeX Live smoke builds and report pass/fail evidence."""
-    from ..paths import PROJECT_ROOT
+    """Run bundled TeX Live smoke builds in an isolated temporary directory."""
+    import shutil
+    import tempfile
+    from ..paths import LATEX_SMOKE_DIR
+    from .latex_engine import compile_latex
 
-    script = (
-        Path(PROJECT_ROOT)
-        / "documents"
-        / "templates"
-        / "latex"
-        / "smoke_tests"
-        / "run_smoke_tests.py"
-    )
-    if not script.is_file():
-        raise click.ClickException(f"LaTeX smoke-test runner not found: {script}")
     if timeout_s <= 0:
         raise click.BadParameter("--timeout must be > 0", param_hint="'--timeout'")
 
-    env = dict(os.environ)
-    src_dir = str(Path(PROJECT_ROOT) / "src")
-    existing = env.get("PYTHONPATH", "")
-    env["PYTHONPATH"] = src_dir + (os.pathsep + existing if existing else "")
-    env.setdefault("PYTHONIOENCODING", "utf-8")
-    env.setdefault("PYTHONUTF8", "1")
+    tex_files = sorted(LATEX_SMOKE_DIR.glob("*.tex")) if LATEX_SMOKE_DIR.is_dir() else []
+    if not tex_files:
+        raise click.ClickException(f"Bundled LaTeX smoke sources not found in: {LATEX_SMOKE_DIR}")
 
     started = time.time()
-    try:
-        proc = subprocess.run(
-            [sys.executable, str(script)],
-            cwd=str(script.parent),
-            env=env,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=timeout_s,
-        )
-    except subprocess.TimeoutExpired as exc:
-        raise click.ClickException(
-            f"LaTeX smoke suite timed out after {timeout_s:g}s"
-        ) from exc
-    except OSError as exc:
-        raise click.ClickException(
-            f"failed to launch LaTeX smoke suite: {type(exc).__name__}: {exc}"
-        ) from exc
+    cases: list[dict[str, Any]] = []
+    with tempfile.TemporaryDirectory(prefix="scifig_latex_smoke_") as tmp:
+        work = Path(tmp)
+        for src_file in LATEX_SMOKE_DIR.iterdir():
+            if src_file.is_file():
+                shutil.copy2(src_file, work / src_file.name)
+        for tex in sorted(work.glob("*.tex")):
+            remaining = max(10.0, timeout_s - (time.time() - started))
+            engine = "pdflatex" if tex.name.startswith("02_") else "xelatex"
+            use_bib = "bibliography" in tex.name
+            res = compile_latex(
+                tex,
+                engine=engine,
+                out_dir=work / "build" / tex.stem,
+                bibliography="biber" if use_bib else "none",
+                timeout_s=min(180.0, remaining),
+            )
+            cases.append({
+                "file": tex.name,
+                "engine": engine,
+                "passed": bool(res.get("passed")),
+                "pdf": res.get("pdf"),
+                "errors": res.get("errors", []),
+                "elapsed_s": res.get("elapsed_s"),
+            })
 
-    report_path = script.parent / "latex_smoke_report.json"
-    report: Any = None
-    if report_path.is_file():
-        try:
-            if report_path.stat().st_mtime >= started - 2.0:
-                report = json.loads(report_path.read_text(encoding="utf-8"))
-        except Exception:  # noqa: BLE001 - stale/corrupt report is simply omitted
-            report = None
-
-    passed = proc.returncode == 0
+    passed = all(c["passed"] for c in cases)
+    out: dict[str, Any] = {
+        "passed": passed,
+        "total": len(cases),
+        "passed_count": sum(1 for c in cases if c["passed"]),
+        "elapsed_s": round(time.time() - started, 3),
+        "cases": cases,
+    }
     if as_json:
-        out: dict[str, Any] = {
-            "passed": passed,
-            "returncode": proc.returncode,
-            "report_path": str(report_path),
-            "stdout": proc.stdout,
-            "stderr": proc.stderr,
-        }
-        if report is not None:
-            out["report"] = report
         _json_dump(out)
     else:
-        if proc.stdout:
-            click.echo(proc.stdout.rstrip())
-        if proc.stderr:
-            click.echo(proc.stderr.rstrip(), err=True)
-        click.echo(f"LaTeX smoke suite: {'PASS' if passed else 'FAIL'} (exit {proc.returncode})")
+        for c in cases:
+            status = "PASS" if c["passed"] else "FAIL"
+            click.echo(f"  [{status}] {c['file']} ({c['engine']})")
+        click.echo(f"LaTeX smoke suite: {'PASS' if passed else 'FAIL'} ({out['passed_count']}/{out['total']})")
     if not passed:
         raise click.exceptions.Exit(1)
 

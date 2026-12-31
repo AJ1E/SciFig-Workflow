@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-可独立安装的 Python 科研绘图工具。发行包名为 **scifig-workflow-classic 3.1.0.post2**，导入名为 **scifig**（模块版本 3.1.0），命令为 **scifig-classic**。建议使用单独的虚拟环境，避免与其他同名模块冲突。
+可选的 Python 科研绘图与学术文档排版扩展包。发行包名为 **scifig-workflow-classic 3.2.0**，导入名为 **scifig**（模块版本 3.2.0），命令为 **scifig-classic**。既可与 `scifig-workflow` 安装在同一本地统一虚拟环境中，也可安装在独立虚拟环境中（请避免安装 PyPI 上无关的同名包 `scifig`）。
 
 ## 生成第一张图
 
@@ -50,8 +50,8 @@ scifig-classic plot 01_single_line --data measurements.csv --style academic_defa
 
 - SciFig Classic 代码和随附示例遵循 [MIT 许可](LICENSE)。依赖库、字体、外部工具及自行提供的素材各自遵循对应许可。
 - 安装后可离线绘图及导出 PDF，程序不会自动更新。执行 **python -m pip install ".[pdf]"** 可选装 PyMuPDF，用于 PDF 检查和部分格式转换。PyMuPDF 和 MuPDF 采用 AGPL 或商业许可。使用、分发或部署网络服务前，请核对 [Artifex 许可条款](https://artifex.com/licensing/)。安装扩展不授予商业许可。
-- **.[palettes]** 提供可选的配色与样式库。部分制图或转换命令需另装 Inkscape、D2、Graphviz、Typst 或 Draw.io。请自行提供外部资源。第三方编译器可能依输入内容和设置下载依赖。包内没有 SVG 元件库、Typst 扩展包、论文数据库或文档配置文件。
-- 保留可供开发者选用的文档模块。**.[documents]** 安装 Python 辅助库。设置 **SCIFIG_CLASSIC_DOCUMENTS=1** 后可查看实验性命令。**SCIFIG_TEXLIVE_BASE** 可指向 TeX Live 根目录或各年份目录的父目录。部分操作还需独立软件或 PDF 扩展。未验证原生 Word 和 TeX 工作流。
+- **.[palettes]** 提供可选配色与样式库，**.[diagrams]** 提供可选的 `graphviz`、`networkx` 与 `brokenaxes`。包内资源随包分发 48 套模板、11 套主题、9 份通用公开文档 Profile（`en_ieee_paper`、`en_acm_paper`、`en_ml_conference`、`tech_report`、`zh_academic_paper`、`zh_experiment_report`、`zh_grad_course_paper`、`zh_master_thesis_generic`、`zh_proposal_midterm`）、`config/ai_policies.yaml`、32 个纯 SVG 矢量图元、离线 Typst/CeTZ 宏库及 11 个 LaTeX 冒烟源文件。Inkscape、D2、Graphviz、Typst、Draw.io、TeX Live 与 Microsoft Word 仍由系统独立安装。
+- 学术文档子命令（`document`、`template`、`latex`、`equation`、`table`、`citation`、`pdf`）默认按需懒加载注册（如需禁用可设 **SCIFIG_CLASSIC_DOCUMENTS=0**）。**.[documents]** 安装 `python-docx`、`lxml`、`latex2mathml`、`bibtexparser>=2.0`、`openpyxl` 与 `pywin32`（Windows）。私人或学校专属文档 Profile 存放在 Git 仓库之外：`%LOCALAPPDATA%/SciFig/profiles`（Windows）、`~/.config/scifig/profiles`（POSIX）、`$SCIFIG_LOCAL_DIR/profiles` 或项目级 `.scifig/profiles/`。**SCIFIG_TEXLIVE_BASE** 可选指定 TeX Live 根目录。Word 2024 原生 COM（私有 `DispatchEx` + 文件锁）与 TeX Live 2026 LaTeX 链路已在本机 Windows 实测通过；CI 在无 Word/TeX 的 Linux 环境中验证 Classic 安装、资源完整性和核心单元测试。
 - 分享前请检查报告和元数据，审查报告可能含有本地路径。自动评分与检查结果需由人工复核。
 
 ## 验证

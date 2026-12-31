@@ -1,0 +1,19 @@
+% Engine: xelatex. Pure vector architecture starter.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec,amsmath}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\begin{document}
+\begin{tikzpicture}[node distance=12mm and 13mm,
+block/.style={draw=blue!60!black,rounded corners,fill=blue!6,
+minimum width=27mm,minimum height=10mm,align=center},
+flow/.style={-{Latex},thick}]
+\node[block] (sensor) {Sensor\\$z_k$};
+\node[block,right=of sensor] (features) {Neural encoder\\$\phi_\theta(z_k)$};
+\node[block,right=of features] (update) {Kalman update\\$\hat x_k^+,P_k^+$};
+\node[block,below=of features] (predict) {State prediction\\$\hat x_k^-,P_k^-$};
+\draw[flow] (sensor)--(features);
+\draw[flow] (features)--(update);
+\draw[flow] (predict)-|(update);
+\draw[flow] (update.east)--++(7mm,0)|-node[below,pos=.75] {next time step}(predict.south);
+\end{tikzpicture}
+\end{document}

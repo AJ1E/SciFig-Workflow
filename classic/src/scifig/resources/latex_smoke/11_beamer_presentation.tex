@@ -1,0 +1,28 @@
+% Engine: xelatex. Portable academic presentation with CJK.
+\documentclass[aspectratio=169]{beamer}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,booktabs}
+\usetheme{Madrid}\setbeamertemplate{navigation symbols}{}
+\title{状态估计与科研文档验证}
+\subtitle{State Estimation: Compilation Smoke Test}
+\author{SciFig}\date{}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\section{模型}
+\begin{frame}{线性系统 / Linear System}
+\begin{equation}x_{k+1}=Fx_k+w_k,\qquad z_k=Hx_k+v_k.\end{equation}
+\begin{itemize}
+\item 预测：传播状态和协方差。
+\item 更新：使用观测创新修正估计。
+\item Verification: embedded fonts and valid PDF pages.
+\end{itemize}
+\end{frame}
+\section{验证}
+\begin{frame}{编译质量 / Build Quality}
+\begin{tabular}{ll}\toprule 检查项 & 目标\\\midrule
+LaTeX errors & Zero\\Undefined references & Zero\\Type 3 fonts & Zero\\\bottomrule
+\end{tabular}
+\vspace{5mm}
+\par 此示例用于验证排版链路，不包含真实实验数据。
+\end{frame}
+\end{document}

@@ -5,7 +5,7 @@ from __future__ import annotations
 import importlib
 from typing import Any
 
-__version__ = "3.1.0"
+__version__ = "3.2.0"
 
 from .colors import (
     contrast_ratio,
@@ -40,6 +40,9 @@ from .paths import (
     DOCS_DIR,
     EXAMPLES_DIR,
     GALLERY_DIR,
+    LATEX_SMOKE_DIR,
+    LOCAL_DIR,
+    PROFILES_DIR,
     PROJECT_ROOT,
     REGISTRY_DIR,
     SKILLS_DIR,
@@ -47,6 +50,8 @@ from .paths import (
     TEMPLATES_DIR,
     VALIDATION_DIR,
     find_project_config,
+    get_local_dir,
+    profile_search_dirs,
 )
 from .stats import (
     bootstrap_ci,

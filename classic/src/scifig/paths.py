@@ -26,6 +26,8 @@ __all__ = [
     "CONFIG_DIR",
     "STYLES_DIR",
     "TEMPLATES_DIR",
+    "PROFILES_DIR",
+    "LATEX_SMOKE_DIR",
     "SKILLS_DIR",
     "GALLERY_DIR",
     "REGISTRY_DIR",
@@ -34,8 +36,11 @@ __all__ = [
     "VALIDATION_DIR",
     "DOCS_DIR",
     "ASSETS_DIR",
+    "LOCAL_DIR",
     "PROJECT_CONFIG_DIRNAME",
     "find_project_config",
+    "get_local_dir",
+    "profile_search_dirs",
 ]
 
 PROJECT_CONFIG_DIRNAME = ".scifig"
@@ -44,6 +49,8 @@ PROJECT_ROOT: Path = Path(__file__).resolve().parent / "resources"
 CONFIG_DIR: Path = PROJECT_ROOT / "config"
 STYLES_DIR: Path = PROJECT_ROOT / "styles"
 TEMPLATES_DIR: Path = PROJECT_ROOT / "templates"
+PROFILES_DIR: Path = PROJECT_ROOT / "profiles"
+LATEX_SMOKE_DIR: Path = PROJECT_ROOT / "latex_smoke"
 SKILLS_DIR: Path = PROJECT_ROOT / "skills"
 GALLERY_DIR: Path = Path("gallery")
 REGISTRY_DIR: Path = PROJECT_ROOT / "registry"
@@ -51,7 +58,48 @@ ARCHIVE_DIR: Path = PROJECT_ROOT / "archive"
 EXAMPLES_DIR: Path = PROJECT_ROOT / "examples"
 VALIDATION_DIR: Path = PROJECT_ROOT / "validation"
 DOCS_DIR: Path = PROJECT_ROOT / "docs"
-ASSETS_DIR: Path = Path(os.getenv("SCIFIG_ASSETS_DIR", ".scifig/assets")).expanduser().resolve()
+_env_assets = os.getenv("SCIFIG_ASSETS_DIR", "").strip()
+ASSETS_DIR: Path = (
+    Path(_env_assets).expanduser().resolve()
+    if _env_assets
+    else (PROJECT_ROOT / "assets")
+)
+
+
+def get_local_dir() -> Path:
+    """Return the per-user private SciFig directory outside any Git worktree.
+
+    Resolution priority:
+    1. ``SCIFIG_LOCAL_DIR`` environment variable (when set).
+    2. ``%LOCALAPPDATA%\\SciFig`` on Windows.
+    3. ``~/.config/scifig`` on POSIX systems.
+    """
+    override = os.getenv("SCIFIG_LOCAL_DIR", "").strip()
+    if override:
+        return Path(override).expanduser()
+    if os.name == "nt":
+        base = os.getenv("LOCALAPPDATA", "").strip()
+        if base:
+            return Path(base) / "SciFig"
+    return Path.home() / ".config" / "scifig"
+
+
+LOCAL_DIR: Path = get_local_dir()
+
+
+def profile_search_dirs() -> list[tuple[str, Path]]:
+    """Return ordered ``(scope, directory)`` pairs for document profile lookup.
+
+    Higher priority appears first:
+    1. ``project``: ``<cwd>/.scifig/profiles``
+    2. ``local_private``: ``<LOCAL_DIR>/profiles`` (outside Git)
+    3. ``bundled_public``: packaged generic profiles in ``PROFILES_DIR``
+    """
+    return [
+        ("project", Path.cwd() / PROJECT_CONFIG_DIRNAME / "profiles"),
+        ("local_private", get_local_dir() / "profiles"),
+        ("bundled_public", PROFILES_DIR),
+    ]
 
 
 # ---------------------------------------------------------------------------
