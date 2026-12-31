@@ -47,7 +47,7 @@ jobs:
           python -m build classic
           python -c "import tarfile, pathlib; names = {pathlib.PurePosixPath(n).name for n in tarfile.open(next(pathlib.Path('classic/dist').glob('*.tar.gz'))).getnames()}; assert {'README.md', 'README.zh-CN.md', 'LICENSE'} <= names"
           python -c "from pathlib import Path; from zipfile import ZipFile; files = ZipFile(next(Path('classic/dist').glob('*.whl'))).namelist(); assert sum(f.endswith('/template.py') for f in files) == 48 and sum(f.endswith('.mplstyle') for f in files) == 11 and sum('/profiles/' in f and f.endswith('.yaml') for f in files) == 9"
-          python -c "from pathlib import Path; import subprocess,sys; subprocess.check_call([sys.executable,'-m','pip','install',str(next(Path('classic/dist').glob('*.whl')))+'[documents,palettes,test]'])"
+          python -c "from pathlib import Path; import subprocess,sys; subprocess.check_call([sys.executable,'-m','pip','install',str(next(Path('classic/dist').glob('*.whl')))+'[documents,pdf,palettes,test]'])"
           python -m pip check
           scifig-classic info
           scifig-classic doctor --json

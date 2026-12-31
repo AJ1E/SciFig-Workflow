@@ -411,6 +411,7 @@ def test_baseline_copy_tampering_aborts_before_any_fix(
 def test_export_renders_every_page_and_feeds_back_issues(
     source_docx: Path, tmp_path: Path, monkeypatch
 ) -> None:
+    pytest.importorskip("pymupdf")
     monkeypatch.setattr(_pipeline, "_export_pdf", _fake_export_factory(pages=2))
 
     out = tmp_path / "exported.docx"
