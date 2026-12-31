@@ -5,12 +5,17 @@ Use a fresh Python 3.11+ environment. Run from the repository root.
 请在全新的 Python 3.11 或更高版本环境中，从仓库根目录运行。
 
 ```sh
-python -m pip install ".[test]" build
+python -m pip install ".[test]" build ruff
+python -m ruff check src tests
 python -m pytest
 python tools/catalog.py --check
 python skills/verify.py
 python -m build
 ```
+
+On Windows, if `%TEMP%` permissions block pytest temporary directories, pass a local short path such as `python -m pytest --basetemp=.pytest_tmp` and remove it after the run.
+
+在 Windows 上，如果 `%TEMP%` 权限导致 pytest 临时目录创建失败，可传入仓库内短路径（例如 `python -m pytest --basetemp=.pytest_tmp`），测试完成后清理即可。
 
 For a new figure include a question, a deterministic generator, an independent numerical assertion, a failure case and both language pages. Update the case catalog and rebuild the example. Check at final width, with color removed, and on a small screen. Explain changed outputs and cite any borrowed material with its license. Keep pull requests focused. Never send access tokens, raw participant data, unpublished work or private paths. Use tiny synthetic reproductions in issues.
 
