@@ -1,0 +1,28 @@
+% Engine: pdflatex. Example specifications, not claimed experimental results.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs,tabularx,multirow,threeparttable,siunitx}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\section{Three-line Scientific Table}
+\begin{table}[ht]\centering
+\begin{threeparttable}
+\caption{Illustrative model configuration}\label{tab:config}
+\begin{tabularx}{\linewidth}{llXS[table-format=2.1]}
+\toprule
+Family & Variant & Description & {Step (ms)}\\
+\midrule
+\multirow{2}{*}{Linear} & KF & Constant-velocity transition & 10.0\\
+ & Information filter & Equivalent information form & 10.0\\
+Nonlinear & EKF & Jacobian linearization\tnote{a} & 20.0\\
+Nonlinear & UKF & Sigma-point propagation & 20.0\\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}\footnotesize
+\item[a] Values specify a demonstration configuration; they are not measured timing results.
+\end{tablenotes}
+\end{threeparttable}\end{table}
+Table~\ref{tab:config} combines multirow entries, flexible columns and aligned SI values.
+The sampling interval is \qty{10}{\milli\second}.
+\end{document}

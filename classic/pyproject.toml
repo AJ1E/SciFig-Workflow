@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scifig-workflow-classic"
-version = "3.1.0.post2"
-description = "SciFig scientific plotting templates, themes, and figure checks"
+version = "3.2.0"
+description = "SciFig scientific plotting templates, themes, academic document engine, and figure checks"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -19,16 +19,19 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-pdf = ["PyMuPDF>=1.24"]
+pdf = ["PyMuPDF>=1.24", "pypdfium2>=4.30"]
 documents = [
     "python-docx>=1.1", "lxml>=5", "latex2mathml>=3.77",
-    "bibtexparser>=1.4,<2", "pywin32>=306; sys_platform == 'win32'",
+    "bibtexparser>=2.0", "openpyxl>=3.1",
+    "pywin32>=306; sys_platform == 'win32'",
 ]
 palettes = ["colorcet>=3.1", "SciencePlots>=2.1", "tol-colors>=2.2"]
-test = ["pytest>=8"]
+diagrams = ["graphviz>=0.20", "networkx>=3.3", "brokenaxes>=0.6"]
+test = ["pytest>=8", "pytest-mpl>=0.17"]
 
 [project.scripts]
 scifig-classic = "scifig.cli:main"
+scifig = "scifig.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -38,6 +41,10 @@ namespaces = false
 scifig = [
     "resources/config/*.json", "resources/config/*.yaml", "resources/config/journals/*.yaml",
     "resources/styles/*/*.mplstyle", "resources/registry/*.yaml",
+    "resources/profiles/*.yaml",
+    "resources/assets/cetz_lib/*",
+    "resources/assets/svg_primitives/*",
+    "resources/latex_smoke/*",
     "resources/templates/*/*/template.py", "resources/templates/*/*/sample_data.csv",
     "resources/templates/*/*/*.drawio", "resources/templates/*/*/*.dot",
 ]

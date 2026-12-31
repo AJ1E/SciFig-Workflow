@@ -471,8 +471,17 @@ class ProfileValidationError(ProfileError):
 
 
 def profiles_dir() -> Path:
-    """User-supplied profiles in the current project."""
-    return Path.cwd() / ".scifig" / "profiles"
+    """Return the bundled public document profiles directory."""
+    from ..paths import PROFILES_DIR
+
+    return PROFILES_DIR
+
+
+def profile_search_dirs() -> list[tuple[str, Path]]:
+    """Return ordered ``(scope, dir)`` search locations for profiles."""
+    from ..paths import profile_search_dirs as _paths_profile_search_dirs
+
+    return _paths_profile_search_dirs()
 
 
 def default_profile() -> dict[str, Any]:
@@ -812,28 +821,46 @@ def load_profile(
 ) -> dict[str, Any]:
     """Load a profile by file path, file stem, or ``profile_id``.
 
-    Resolution order: explicit existing path -> ``documents/profiles/<name>.yaml``
-    -> scan all profiles for a matching ``profile_id``.
+    Resolution order:
+    1. Explicit existing file path.
+    2. Project-local ``.scifig/profiles/<name>.yaml``.
+    3. Private user profiles ``%LOCALAPPDATA%/SciFig/profiles/<name>.yaml``
+       (or ``$SCIFIG_LOCAL_DIR/profiles`` / ``~/.config/scifig/profiles``).
+    4. Bundled generic public profiles in package resources.
     """
     candidate = Path(str(name_or_path)).expanduser()
     resolved: Path | None = None
     if candidate.is_file():
         resolved = candidate
     else:
-        directory = profiles_dir()
-        for suffix in (".yaml", ".yml"):
-            probe = directory / f"{name_or_path}{suffix}"
-            if probe.is_file():
-                resolved = probe
-                break
-        if resolved is None and directory.is_dir():
-            for probe in sorted(directory.glob("*.y*ml")):
-                try:
-                    data = _read_yaml(probe)
-                except Exception:  # pragma: no cover - unreadable profile
-                    continue
-                if data.get("profile_id") == str(name_or_path):
+        search_dirs = [d for _, d in profile_search_dirs()]
+        # Include profiles_dir() in case tests monkeypatch it.
+        pdir = profiles_dir()
+        if pdir not in search_dirs:
+            search_dirs.insert(0, pdir)
+        for directory in search_dirs:
+            if not directory.is_dir():
+                continue
+            for suffix in (".yaml", ".yml"):
+                probe = directory / f"{name_or_path}{suffix}"
+                if probe.is_file():
                     resolved = probe
+                    break
+            if resolved is not None:
+                break
+        if resolved is None:
+            for directory in search_dirs:
+                if not directory.is_dir():
+                    continue
+                for probe in sorted(directory.glob("*.y*ml")):
+                    try:
+                        data = _read_yaml(probe)
+                    except Exception:  # pragma: no cover - unreadable profile
+                        continue
+                    if data.get("profile_id") == str(name_or_path):
+                        resolved = probe
+                        break
+                if resolved is not None:
                     break
     if resolved is None:
         available = ", ".join(p["profile_id"] for p in list_profiles()) or "<none>"
@@ -853,29 +880,43 @@ def load_profile(
 
 
 def list_profiles(directory: str | Path | None = None) -> list[dict[str, Any]]:
-    """Return a summary list of every profile found in ``documents/profiles``."""
-    base = Path(directory) if directory is not None else profiles_dir()
+    """Return a summary list of every profile across configured profile directories."""
+    if directory is not None:
+        scopes: list[tuple[str, Path]] = [("explicit", Path(directory))]
+    else:
+        scopes = list(profile_search_dirs())
+        pdir = profiles_dir()
+        if all(d != pdir for _, d in scopes):
+            scopes.insert(0, ("override", pdir))
     out: list[dict[str, Any]] = []
-    if not base.is_dir():
-        return out
-    for path in sorted(base.glob("*.y*ml")):
-        try:
-            data = _read_yaml(path)
-        except Exception as exc:  # pragma: no cover - defensive
-            LOGGER.warning("skipping unreadable profile %s: %s", path, exc)
+    seen_ids: set[str] = set()
+    for scope, base in scopes:
+        if not base.is_dir():
             continue
-        out.append(
-            {
-                "path": str(path),
-                "profile_id": data.get("profile_id"),
-                "name": data.get("name"),
-                "category": data.get("category"),
-                "official_status": data.get("official_status"),
-                "institution": data.get("institution"),
-                "source_year": data.get("source_year"),
-                "tier": profile_tier(data),
-            }
-        )
+        for path in sorted(base.glob("*.y*ml")):
+            try:
+                data = _read_yaml(path)
+            except Exception as exc:  # pragma: no cover - defensive
+                LOGGER.warning("skipping unreadable profile %s: %s", path, exc)
+                continue
+            pid = data.get("profile_id")
+            if pid and pid in seen_ids:
+                continue
+            if pid:
+                seen_ids.add(str(pid))
+            out.append(
+                {
+                    "path": str(path),
+                    "scope": scope,
+                    "profile_id": pid,
+                    "name": data.get("name"),
+                    "category": data.get("category"),
+                    "official_status": data.get("official_status"),
+                    "institution": data.get("institution"),
+                    "source_year": data.get("source_year"),
+                    "tier": profile_tier(data),
+                }
+            )
     return out
 
 

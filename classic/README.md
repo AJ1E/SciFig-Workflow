@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-An optional standalone Python package for local scientific figures. The distribution is **scifig-workflow-classic 3.1.0.post2**, the import is **scifig** (module version 3.1.0), and the command is **scifig-classic**. Install it in a dedicated environment to avoid conflicts with other packages using the same import.
+An optional Python package for local scientific figures and academic document typesetting. The distribution is **scifig-workflow-classic 3.2.0**, the import is **scifig** (module version 3.2.0), and the command is **scifig-classic**. It can be installed in the same unified local environment as `scifig-workflow` or in a dedicated virtual environment (avoid installing the unrelated PyPI package named `scifig`).
 
 ## First plot
 
@@ -50,8 +50,8 @@ The built-in categorical palettes use SciFig colors. External colormaps are requ
 
 - SciFig Classic code and bundled examples are covered by the [MIT license](LICENSE). Dependencies, fonts, external tools and user assets retain their own licenses.
 - Plotting and basic PDF export work offline after installation. The package performs no automatic updates. **python -m pip install ".[pdf]"** adds PyMuPDF for PDF inspection and some conversions. PyMuPDF and MuPDF use AGPL or commercial licensing. Check [Artifex licensing](https://artifex.com/licensing/) before use, distribution or network deployment. Installing this extra grants no commercial license.
-- **.[palettes]** adds optional color and style libraries. Some diagram and conversion commands require separate tools such as Inkscape, D2, Graphviz, Typst or Draw.io. Supply external resources yourself. External compilers can download packages depending on the input and tool settings. No SVG library, Typst packages, paper database or document profiles are bundled.
-- Optional document modules remain available to developers. **.[documents]** installs Python helpers. Setting **SCIFIG_CLASSIC_DOCUMENTS=1** exposes experimental commands. **SCIFIG_TEXLIVE_BASE** optionally points to a TeX Live root or parent of year directories. These integrations may need separate software or the PDF extra. Native Word and TeX workflows have not been validated here.
+- **.[palettes]** adds optional color and style libraries; **.[diagrams]** adds optional `graphviz`, `networkx`, and `brokenaxes`. Bundled package resources include 48 templates, 11 themes, 9 generic public document profiles (`en_ieee_paper`, `en_acm_paper`, `en_ml_conference`, `tech_report`, `zh_academic_paper`, `zh_experiment_report`, `zh_grad_course_paper`, `zh_master_thesis_generic`, `zh_proposal_midterm`), `config/ai_policies.yaml`, 32 pure-SVG vector primitives, offline Typst/CeTZ helpers, and 11 LaTeX smoke sources. External binaries such as Inkscape, D2, Graphviz, Typst, Draw.io, TeX Live, or Microsoft Word remain separate system installations.
+- Academic document commands (`document`, `template`, `latex`, `equation`, `table`, `citation`, `pdf`) are lazy-loaded and registered by default (set **SCIFIG_CLASSIC_DOCUMENTS=0** to opt out). **.[documents]** installs `python-docx`, `lxml`, `latex2mathml`, `bibtexparser>=2.0`, `openpyxl`, and `pywin32` (Windows). Private or institutional document profiles live outside Git in `%LOCALAPPDATA%/SciFig/profiles` (Windows), `~/.config/scifig/profiles` (POSIX), `$SCIFIG_LOCAL_DIR/profiles`, or project-local `.scifig/profiles/`. **SCIFIG_TEXLIVE_BASE** optionally points to a TeX Live root. Word 2024 Native COM (isolated `DispatchEx` + lock) and TeX Live 2026 LaTeX pipelines were verified locally on Windows; CI verifies core Classic installation, resources, and unit tests on Linux without requiring Word or TeX Live.
 - Inspect reports and metadata before sharing. Audit reports can contain local paths. Scores and checks require human review.
 
 ## Verification
@@ -62,4 +62,4 @@ python -m pytest -q -m "not render"
 python -m pytest -q -m render
 ~~~
 
-The first group checks installed resources, all 11 styles, tokens, project creation, gallery indexing and custom input. The second renders every template to PNG, SVG and PDF at 100 DPI and verifies the output hashes and file formats. The wheel was exercised outside the source tree on Windows with CPython 3.12.10. Other platforms, external renderers, document integrations and visual quality across every style/template combination remain unverified.
+The first group checks installed resources, all 11 styles, tokens, project creation, gallery indexing and custom input. The second renders every template to PNG, SVG and PDF at 100 DPI and verifies the output hashes and file formats. The wheel was exercised outside the source tree on Windows with CPython 3.12.10 (with Word 2024 COM and TeX Live 2026 verified locally). Other platforms, external renderers and visual quality across every style/template combination remain unverified.

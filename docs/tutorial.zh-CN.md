@@ -112,3 +112,17 @@ scifig-workflow verify power --input microclimate.csv
 ```
 
 14 时屋顶 31 °C，花园 27 °C。两站的气温在最后一次记录时都回落。以气温为横轴直接连线会在第 5 条记录报错。改用散点后可保留实测配对关系。同为 25 °C 时，屋顶设备功率 22 W，花园设备 21 W，观测时间不同。10 条记录不能当成 10 次独立试验，也不能推断因果关系。功率单位 W 与电能单位 Wh 不能混用。
+
+## 8. 智能选图、扩展图型与环境自检
+
+面对不熟悉的 CSV 时，先运行 `recommend` 检查各列类型（数值、分类、ISO-8601 日期时间）、缺失情况、重复标识和无法从表头推断的统计歧义，再选择合适的 `--kind`：
+
+```sh
+scifig-workflow recommend microclimate.csv --x hour --y air_C --group site
+scifig-workflow plot microclimate.csv --kind error_band --stat sd --x hour --y air_C --group site --out band_out
+scifig-workflow plot microclimate.csv --kind grouped_bar --x hour --y air_C --group site --out bar_out
+scifig-workflow plot microclimate.csv --kind tradeoff --x power_W --y air_C --higher-is-better y --out pareto_out
+scifig-workflow plot microclimate.csv --kind sensitivity --x power_W --y air_C --log-x --out sens_out
+```
+
+支持的 `--kind` 包括 `line`、`scatter`、`grouped_bar`、`point_interval`、`box`、`violin`、`heatmap`、`error_band`、`confusion`、`sensitivity`、`ablation`、`tradeoff` 与 `multi_panel`。可用 `--facet <列名>` 拆分共享外轴标签的多面板图，用 `--stat sd|sem|iqr|minmax` 透明汇总重复观测（完整写入 `manifest.json`），或在 `ablation` 中通过 `--baseline <基准名>` 绘制相对基准变化量。在仓库目录中可运行 `scifig-sync status` 与 `scifig-sync doctor` 核对包路径、技能与可选工具链。

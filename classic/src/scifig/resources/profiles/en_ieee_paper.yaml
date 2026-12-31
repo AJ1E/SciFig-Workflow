@@ -1,0 +1,227 @@
+profile_id: en_ieee_paper
+name: IEEE Conference / Journal Paper
+category: ieee
+official_status: general_reference
+source_url: null
+source_year: null
+institution: null
+language: en
+version: '3.1'
+description: >-
+  IEEE conference/journal formatting reference: double-column, 10 pt Times New Roman,
+  single line spacing, no first-line indent.
+reference_notes:
+  - IEEE 官方模板（Word/LaTeX）优先于本文件。
+  - 标题通常全大写居中，摘要 9pt 加粗。
+  - 通用参考；投稿必须使用 IEEE 官方 Word/LaTeX 模板。
+page:
+  paper_size: Letter
+  width_mm: 215.9
+  height_mm: 279.4
+  orientation: portrait
+  margins_mm:
+    top: 19.05
+    bottom: 19.05
+    left: 15.9
+    right: 15.9
+  gutter_mm: 0.0
+  header_distance_mm: 12.7
+  footer_distance_mm: 12.7
+  columns: 2
+  column_spacing_mm: 4.8
+  doc_grid:
+    type: null
+    lines_per_page: null
+    line_pitch_pt: null
+    char_space: null
+typography:
+  body:
+    font_zh: null
+    font_en: Times New Roman
+    size_pt: 10.0
+    bold: false
+    alignment: justify
+    line_spacing_multiple: 1.0
+    line_spacing_rule: auto
+    first_line_indent_chars: 0.0
+    first_line_indent_pt: 0.0
+    space_before_pt: 0.0
+    space_after_pt: 0.0
+  headings:
+    h1:
+      font_en: Times New Roman
+      size_pt: 10.0
+      bold: true
+      alignment: center
+      space_before_pt: 6.0
+      space_after_pt: 3.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^[IVX]+\.\s+\S'
+      outline_level: 0
+    h2:
+      font_en: Times New Roman
+      size_pt: 10.0
+      bold: true
+      italic: true
+      alignment: left
+      space_before_pt: 3.0
+      space_after_pt: 0.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^[A-Z]\.\s+\S'
+      outline_level: 1
+    h3:
+      font_en: Times New Roman
+      size_pt: 10.0
+      bold: false
+      italic: true
+      alignment: left
+      space_before_pt: 3.0
+      space_after_pt: 0.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^\d+\)\s+\S'
+      outline_level: 2
+    h4:
+      font_en: Times New Roman
+      size_pt: 10.0
+      bold: false
+      italic: true
+      alignment: left
+      space_before_pt: 3.0
+      space_after_pt: 0.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^[a-z]\)\s+\S'
+      outline_level: 3
+sections:
+  cover:
+    required: false
+    page_numbering: none
+    title_page: false
+    odd_even_headers: false
+    header:
+      enabled: false
+    footer:
+      enabled: false
+      show_page_number: false
+  abstract_zh:
+    required: false
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+      show_page_number: false
+  abstract_en:
+    required: true
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+      show_page_number: false
+  toc:
+    required: false
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+  body:
+    required: true
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+      show_page_number: false
+  references:
+    required: true
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+  appendix:
+    required: false
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+elements:
+  figure_caption:
+    position: below
+    font_zh: null
+    font_en: Times New Roman
+    size_pt: 8.0
+    alignment: center
+    bold: false
+    numbering_pattern: '^Fig\.\s*\d+'
+    bilingual: false
+    keep_with_next: false
+    figure_keep_with_next: true
+  table_caption:
+    position: above
+    font_zh: null
+    font_en: Times New Roman
+    size_pt: 8.0
+    alignment: center
+    bold: false
+    numbering_pattern: '^TABLE\s+[IVX\d]+'
+    bilingual: false
+    keep_with_next: true
+  table_style:
+    type: three_line
+    three_line: true
+    top_border: true
+    bottom_border: true
+    header_bottom_border: true
+    vertical_borders: false
+    inside_horizontal_borders: false
+    font_zh: null
+    font_en: Times New Roman
+    size_pt: 8.0
+    alignment: center
+    max_width: column_width
+  equation_numbering:
+    enabled: true
+    pattern: (n)
+    alignment: right
+    number_font_en: Times New Roman
+    number_size_pt: 10.0
+    chapter_based: false
+  citation_style: ieee
+  references:
+    font_zh: null
+    font_en: Times New Roman
+    size_pt: 8.0
+    line_spacing_multiple: 1.0
+    hanging_indent: true
+    numbering: sequential
+    min_count: 10
+tolerances:
+  margin_mm: 1.0
+  page_size_mm: 1.0
+  font_size_pt: 0.26
+  line_spacing: 0.06
+  indent_chars: 0.3
+  table_width_mm: 1.0
+extraction_metadata:
+  source: manual
+  source_files: []
+  extracted_at: null
+  tool_version: '3.1'
+  confidence: medium
+  field_sources: {}
+  uncertainties:
+    - path: page.paper_size
+      note: IEEE 会议多接受 A4 或 Letter；必须以会议 CFP 指定的模板为准。
+      severity: warning
+    - path: page.columns
+      note: 部分 IEEE 期刊为单栏；本文件默认双栏会议格式。
+      severity: warning
+  notes:
+    - 通用参考；投稿必须使用 IEEE 官方 Word/LaTeX 模板。

@@ -112,3 +112,17 @@ scifig-workflow verify power --input microclimate.csv
 ```
 
 At 14:00 the roof is 31 °C and the garden is 27 °C. Air temperature falls in the last record for each site. A line using temperature as x fails at record 5. Scatter preserves the observed pairs. At 25 °C the roof instrument uses 22 W and the garden instrument 21 W at different times. Ten readings do not imply ten independent trials, a causal effect or a measurement of energy in Wh.
+
+## 8. Recommend charts, expand plot kinds, and check your environment
+
+When exploring an unfamiliar CSV, run `recommend` first to inspect column types (numeric, categorical, ISO-8601 datetime), missingness, repeated unit IDs and explicit statistical ambiguities before choosing `--kind`:
+
+```sh
+scifig-workflow recommend microclimate.csv --x hour --y air_C --group site
+scifig-workflow plot microclimate.csv --kind error_band --stat sd --x hour --y air_C --group site --out band_out
+scifig-workflow plot microclimate.csv --kind grouped_bar --x hour --y air_C --group site --out bar_out
+scifig-workflow plot microclimate.csv --kind tradeoff --x power_W --y air_C --higher-is-better y --out pareto_out
+scifig-workflow plot microclimate.csv --kind sensitivity --x power_W --y air_C --log-x --out sens_out
+```
+
+Supported `--kind` values are `line`, `scatter`, `grouped_bar`, `point_interval`, `box`, `violin`, `heatmap`, `error_band`, `confusion`, `sensitivity`, `ablation`, `tradeoff`, and `multi_panel`. Pass `--facet <col>` to split panels with shared outer labels, `--stat sd|sem|iqr|minmax` for explicit repeated-row summaries (recorded in `manifest.json`), or `--baseline <value>` on `ablation` to plot deltas against a named baseline. Inside a repository checkout, run `scifig-sync status` and `scifig-sync doctor` to verify active packages, global skills and optional toolchains.

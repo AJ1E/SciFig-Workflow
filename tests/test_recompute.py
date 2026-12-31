@@ -257,4 +257,4 @@ def test_panel_means_and_individual_values():
             assert mean == pytest.approx(fmean(sample))
             x, y = scatter.get_offsets().T
             assert_allclose(sorted(y), sorted(sample))
-            assert all(min(levels, key=lambda l: abs(l - v)) == level for v in x)
+            assert all(min(levels, key=lambda lv: abs(lv - v)) == level for v in x)

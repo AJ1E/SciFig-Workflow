@@ -15,7 +15,7 @@ jobs:
           - os: ubuntu-latest
             python: "3.13"
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 12
+    timeout-minutes: 15
     env:
       MPLBACKEND: Agg
       PYTHONUTF8: "1"
@@ -26,7 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install build pytest markdown-it-py
+      - run: python -m pip install build pytest markdown-it-py ruff
+      - run: ruff check src tests
       - run: python -m build
       - run: python -c "from pathlib import Path; import subprocess,sys; subprocess.check_call([sys.executable,'-m','pip','install',str(next(Path('dist').glob('*.whl')))])"
       - run: python -m pip check
@@ -35,12 +36,20 @@ jobs:
       - run: python skills/verify.py
       - run: scifig-workflow gallery --case heatmaps --out figures
       - run: scifig-workflow verify figures/heatmaps
+      - run: scifig-workflow recommend figures/heatmaps/data.csv
       - run: scifig-workflow diagnose figures/heatmaps/data.csv
       - run: scifig-workflow check figures/heatmaps/figure.pdf --width-mm 182 --profile ieee
+      - run: python -c "import json, subprocess; d = json.loads(subprocess.check_output(['scifig-sync', 'status', '--repo', '.'], text=True)); assert d['in_repo_checkout'] and d['skills']['canonical_count'] == 23"
 
-      - name: Check optional Classic wheel resources
+      - name: Build and test optional Classic wheel
         if: matrix.python == '3.11'
         run: |
           python -m build classic
           python -c "import tarfile, pathlib; names = {pathlib.PurePosixPath(n).name for n in tarfile.open(next(pathlib.Path('classic/dist').glob('*.tar.gz'))).getnames()}; assert {'README.md', 'README.zh-CN.md', 'LICENSE'} <= names"
-          python -c "from pathlib import Path; from zipfile import ZipFile; files = ZipFile(next(Path('classic/dist').glob('*.whl'))).namelist(); assert sum(f.endswith('/template.py') for f in files) == 48 and sum(f.endswith('.mplstyle') for f in files) == 11"
+          python -c "from pathlib import Path; from zipfile import ZipFile; files = ZipFile(next(Path('classic/dist').glob('*.whl'))).namelist(); assert sum(f.endswith('/template.py') for f in files) == 48 and sum(f.endswith('.mplstyle') for f in files) == 11 and sum('/profiles/' in f and f.endswith('.yaml') for f in files) == 9"
+          python -c "from pathlib import Path; import subprocess,sys; subprocess.check_call([sys.executable,'-m','pip','install',str(next(Path('classic/dist').glob('*.whl')))+'[documents,pdf,palettes,test]'])"
+          python -m pip check
+          scifig-classic info
+          scifig-classic doctor --json
+          scifig-classic template list --json
+          python -m pytest -q classic/tests/test_classic.py classic/tests/test_core.py classic/tests/test_doc_pipeline.py -m "not render"

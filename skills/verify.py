@@ -11,7 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
-SKILLS = {
+VIZ_SKILLS = {
     "scifig-federated-learning-visualization",
     "scifig-figure-blind-review",
     "scifig-figure-composer",
@@ -28,6 +28,17 @@ SKILLS = {
     "scifig-scientific-statistics",
     "scifig-visualization-maintenance",
 }
+DOC_SKILLS = {
+    "scifig-academic-document",
+    "scifig-academic-typesetting",
+    "scifig-document-compliance-diff",
+    "scifig-equation-table-citation",
+    "scifig-latex-typesetting",
+    "scifig-pdf-layout-review",
+    "scifig-template-extractor",
+    "scifig-word-formatting",
+}
+SKILLS = VIZ_SKILLS | DOC_SKILLS
 LINK = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
 FRONT = re.compile(r'---\nname: ([a-z0-9-]{1,64})\ndescription: (".+")\n---\n\n# ')
 
@@ -75,18 +86,29 @@ def validate():
         require(len(blocks) == 1 and len(tables) <= 1, f"{skill}: check example blocks")
         commands = [shlex.split(line) for line in blocks[0].splitlines()]
         actions = set()
-        for command in commands:
-            require(len(command) > 1 and command[0] == "scifig-workflow",
-                    f"{skill}: expected one CLI invocation per line")
-            actions.add(command[1])
-        require(actions <= {"gallery", "sample", "plot", "check", "--version"}
-                and "check" in actions and actions.intersection({"plot", "gallery"}),
-                f"{skill}: include a render and file check")
+        if skill in DOC_SKILLS:
+            for command in commands:
+                require(len(command) > 1 and command[0] == "scifig-classic",
+                        f"{skill}: expected one scifig-classic CLI invocation per line")
+                actions.add(command[1])
+            require(actions <= {"document", "template", "latex", "equation", "table", "citation", "pdf", "preflight", "--version"},
+                    f"{skill}: unexpected academic-document CLI actions {sorted(actions)}")
+        else:
+            for command in commands:
+                require(len(command) > 1 and command[0] == "scifig-workflow",
+                        f"{skill}: expected one CLI invocation per line")
+                actions.add(command[1])
+            require(actions <= {"gallery", "sample", "plot", "check", "recommend", "diagnose", "--version"}
+                    and "check" in actions and actions.intersection({"plot", "gallery"}),
+                    f"{skill}: include a render and file check")
         examples[skill] = tables, commands
     return examples
 
 
 def run_example(skill, tables, commands):
+    if skill in DOC_SKILLS:
+        print(f"SKIP_CLASSIC_OPTIONAL {skill}", flush=True)
+        return
     with TemporaryDirectory(prefix="scifig-") as folder:
         work = Path(folder)
         if tables:

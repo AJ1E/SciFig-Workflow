@@ -1,0 +1,21 @@
+% Engine: xelatex.
+\documentclass[11pt]{article}
+\usepackage{fontspec,amsmath,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}\usepackage{cleveref}
+\begin{document}
+\section{Numbered Multiline Mathematics}
+\begin{align}
+\hat x_k^- &= F\hat x_{k-1}^+,\label{eq:prediction}\\
+r_k &= z_k-H\hat x_k^-,\label{eq:residual}\\
+\hat x_k^+ &= \hat x_k^-+K_kr_k.\label{eq:update}
+\end{align}
+\begin{equation}\label{eq:huber}
+\rho_\delta(r)=\begin{cases}
+\tfrac12r^2,&|r|\leq\delta,\\
+\delta(|r|-\tfrac12\delta),&|r|>\delta.
+\end{cases}
+\end{equation}
+\Cref{eq:prediction,eq:residual,eq:update} describe prediction and correction.
+\Cref{eq:huber} defines the Huber loss with automatic numbering.
+\end{document}

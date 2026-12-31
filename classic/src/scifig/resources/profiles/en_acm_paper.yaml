@@ -1,0 +1,220 @@
+profile_id: en_acm_paper
+name: ACM Publication Profile
+category: acm
+official_status: general_reference
+source_url: null
+source_year: null
+institution: null
+language: en
+version: '3.1'
+description: >-
+  ACM publication formatting reference (single-column sigconf-like layout,
+  9-10 pt body, Times New Roman / Libertine).
+reference_notes:
+  - ACM 官方 acmart LaTeX 模板或 Word 模板优先于本文件。
+  - ACM 要求 CCS Concepts 与 Keywords 段落。
+page:
+  paper_size: A4
+  width_mm: 210.0
+  height_mm: 297.0
+  orientation: portrait
+  margins_mm:
+    top: 25.4
+    bottom: 25.4
+    left: 25.4
+    right: 25.4
+  gutter_mm: 0.0
+  header_distance_mm: 12.7
+  footer_distance_mm: 12.7
+  columns: 1
+  column_spacing_mm: null
+  doc_grid:
+    type: null
+    lines_per_page: null
+    line_pitch_pt: null
+    char_space: null
+typography:
+  body:
+    font_zh: null
+    font_en: Times New Roman
+    size_pt: 10.0
+    bold: false
+    alignment: justify
+    line_spacing_multiple: 1.0
+    line_spacing_rule: auto
+    first_line_indent_chars: 0.0
+    first_line_indent_pt: 0.0
+    space_before_pt: 0.0
+    space_after_pt: 0.0
+  headings:
+    h1:
+      font_en: Times New Roman
+      size_pt: 12.0
+      bold: true
+      alignment: left
+      space_before_pt: 12.0
+      space_after_pt: 6.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^\d+(\.\d+)*\s+\S'
+      outline_level: 0
+    h2:
+      font_en: Times New Roman
+      size_pt: 11.0
+      bold: true
+      alignment: left
+      space_before_pt: 10.0
+      space_after_pt: 4.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^\d+\.\d+\s+\S'
+      outline_level: 1
+    h3:
+      font_en: Times New Roman
+      size_pt: 10.0
+      bold: true
+      italic: true
+      alignment: left
+      space_before_pt: 8.0
+      space_after_pt: 3.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^\d+\.\d+\.\d+\s+\S'
+      outline_level: 2
+    h4:
+      font_en: Times New Roman
+      size_pt: 10.0
+      bold: false
+      italic: true
+      alignment: left
+      space_before_pt: 8.0
+      space_after_pt: 3.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: '^\d+\.\d+\.\d+\.\d+\s+\S'
+      outline_level: 3
+sections:
+  cover:
+    required: false
+    page_numbering: none
+    title_page: false
+    odd_even_headers: false
+    header:
+      enabled: false
+    footer:
+      enabled: false
+      show_page_number: false
+  abstract_zh:
+    required: false
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+  abstract_en:
+    required: true
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+  toc:
+    required: false
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+  body:
+    required: true
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+      show_page_number: false
+  references:
+    required: true
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+  appendix:
+    required: false
+    page_numbering: arabic
+    header:
+      enabled: false
+    footer:
+      enabled: false
+elements:
+  figure_caption:
+    position: below
+    font_zh: null
+    font_en: Times New Roman
+    size_pt: 9.0
+    alignment: center
+    bold: false
+    numbering_pattern: '^Figure\s*\d+'
+    bilingual: false
+    keep_with_next: false
+    figure_keep_with_next: true
+  table_caption:
+    position: above
+    font_zh: null
+    font_en: Times New Roman
+    size_pt: 9.0
+    alignment: center
+    bold: false
+    numbering_pattern: '^Table\s*\d+'
+    bilingual: false
+    keep_with_next: true
+  table_style:
+    type: booktabs
+    three_line: true
+    top_border: true
+    bottom_border: true
+    header_bottom_border: true
+    vertical_borders: false
+    inside_horizontal_borders: false
+    font_zh: null
+    font_en: Times New Roman
+    size_pt: 9.0
+    alignment: center
+    max_width: printable_width
+  equation_numbering:
+    enabled: true
+    pattern: (n)
+    alignment: right
+    number_font_en: Times New Roman
+    number_size_pt: 10.0
+    chapter_based: false
+  citation_style: acm
+  references:
+    font_zh: null
+    font_en: Times New Roman
+    size_pt: 9.0
+    line_spacing_multiple: 1.0
+    hanging_indent: true
+    numbering: sequential
+    min_count: 10
+tolerances:
+  margin_mm: 1.0
+  page_size_mm: 1.0
+  font_size_pt: 0.26
+  line_spacing: 0.06
+  indent_chars: 0.3
+  table_width_mm: 1.0
+extraction_metadata:
+  source: manual
+  source_files: []
+  extracted_at: null
+  tool_version: '3.1'
+  confidence: medium
+  field_sources: {}
+  uncertainties:
+    - path: typography.body.font_en
+      note: ACM 模板常用 Libertine/Linux Libertine；本文件使用 Times New Roman 作为通用替代。
+      severity: warning
+  notes:
+    - 通用参考；投稿必须使用 ACM 官方模板（acmart / sigconf）。

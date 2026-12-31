@@ -1,0 +1,245 @@
+profile_id: zh_grad_course_paper
+name: 中文研究生课程论文（通用参考）
+category: course_paper
+official_status: general_reference
+source_url: null
+source_year: null
+institution: null
+language: zh
+version: '3.1'
+description: >-
+  面向中文高校研究生课程论文的通用排版参考。数值取自国内高校课程论文普遍采用的
+  惯例（宋体小四、1.5 倍行距、首行缩进 2 字符、三级标题黑体），并非任何特定学校的
+  官方规范；使用前必须与课程或学院发布的最新格式要求逐条核对。
+reference_notes:
+  - 本 profile 为通用参考（general_reference），未绑定任何院校的官方文件。
+  - 若课程发布了格式规范，应使用 template_extractor 从该规范文档提取 profile，
+    并用 merge_profiles 以 official_spec 优先级覆盖本文件。
+  - 中文摘要建议 300 字以内，关键词 3—5 个；英文摘要约 250 实词。
+page:
+  paper_size: A4
+  width_mm: 210.0
+  height_mm: 297.0
+  orientation: portrait
+  margins_mm:
+    top: 25.4
+    bottom: 25.4
+    left: 31.7
+    right: 25.4
+  gutter_mm: 0.0
+  header_distance_mm: 15.0
+  footer_distance_mm: 17.5
+  columns: 1
+  column_spacing_mm: null
+  doc_grid:
+    type: lines
+    lines_per_page: 44
+    line_pitch_pt: 15.6
+    char_space: null
+typography:
+  body:
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 12.0
+    bold: false
+    alignment: justify
+    line_spacing_multiple: 1.5
+    line_spacing_rule: auto
+    first_line_indent_chars: 2.0
+    space_before_pt: 0.0
+    space_after_pt: 0.0
+  headings:
+    h1:
+      font_zh: 黑体
+      font_en: Times New Roman
+      size_pt: 16.0
+      bold: true
+      alignment: center
+      space_before_pt: 12.0
+      space_after_pt: 12.0
+      keep_with_next: true
+      page_break_before: true
+      numbering_pattern: ^第\s*[0-9一二三四五六七八九十百]+\s*[章部分篇]
+      outline_level: 0
+    h2:
+      font_zh: 黑体
+      font_en: Times New Roman
+      size_pt: 14.0
+      bold: true
+      alignment: left
+      space_before_pt: 6.0
+      space_after_pt: 6.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: ^\d{1,2}\.\d{1,2}[\s、．.]?\s*\S
+      outline_level: 1
+    h3:
+      font_zh: 黑体
+      font_en: Times New Roman
+      size_pt: 12.0
+      bold: true
+      alignment: left
+      space_before_pt: 6.0
+      space_after_pt: 3.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: ^\d{1,2}\.\d{1,2}\.\d{1,2}[\s、．.]?\s*\S
+      outline_level: 2
+    h4:
+      font_zh: 宋体
+      font_en: Times New Roman
+      size_pt: 12.0
+      bold: true
+      alignment: left
+      space_before_pt: 3.0
+      space_after_pt: 3.0
+      keep_with_next: true
+      page_break_before: false
+      numbering_pattern: ^\d{1,2}\.\d{1,2}\.\d{1,2}\.\d{1,2}[\s、．.]?\s*\S
+      outline_level: 3
+sections:
+  cover:
+    required: true
+    page_numbering: none
+    title_page: true
+    odd_even_headers: false
+    header:
+      enabled: false
+    footer:
+      enabled: false
+      show_page_number: false
+  abstract_zh:
+    required: true
+    page_numbering: roman_upper
+    header:
+      enabled: false
+    footer:
+      enabled: true
+      show_page_number: true
+  abstract_en:
+    required: true
+    page_numbering: roman_upper
+    header:
+      enabled: false
+    footer:
+      enabled: true
+      show_page_number: true
+  toc:
+    required: true
+    page_numbering: roman_upper
+    page_break_before: true
+    header:
+      enabled: false
+    footer:
+      enabled: true
+      show_page_number: true
+  body:
+    required: true
+    page_numbering: arabic
+    page_number_restart: 1
+    header:
+      enabled: true
+      text: 课程论文题目
+      alignment: center
+      font_zh: 宋体
+      font_en: Times New Roman
+      size_pt: 10.5
+      bottom_border: true
+    footer:
+      enabled: true
+      alignment: center
+      font_zh: 宋体
+      font_en: Times New Roman
+      size_pt: 10.5
+      show_page_number: true
+  references:
+    required: true
+    page_numbering: arabic
+    header:
+      enabled: true
+    footer:
+      enabled: true
+      show_page_number: true
+  appendix:
+    required: false
+    page_numbering: arabic
+    page_break_before: true
+    header:
+      enabled: true
+    footer:
+      enabled: true
+      show_page_number: true
+elements:
+  figure_caption:
+    position: below
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 10.5
+    alignment: center
+    bold: false
+    numbering_pattern: ^图\s*\d+(\.\d+)*
+    bilingual: true
+    keep_with_next: false
+    figure_keep_with_next: true
+  table_caption:
+    position: above
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 10.5
+    alignment: center
+    bold: false
+    numbering_pattern: ^表\s*\d+(\.\d+)*
+    bilingual: true
+    keep_with_next: true
+  table_style:
+    type: three_line
+    three_line: true
+    top_border: true
+    bottom_border: true
+    header_bottom_border: true
+    vertical_borders: false
+    inside_horizontal_borders: false
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 10.5
+    alignment: center
+    max_width: printable_width
+  equation_numbering:
+    enabled: true
+    pattern: （章-序）
+    alignment: right
+    number_font_en: Times New Roman
+    number_size_pt: 12.0
+    chapter_based: true
+  citation_style: gbt7714
+  references:
+    font_zh: 宋体
+    font_en: Times New Roman
+    size_pt: 10.5
+    line_spacing_multiple: 1.0
+    hanging_indent: false
+    numbering: sequential
+    min_count: 10
+tolerances:
+  margin_mm: 1.0
+  page_size_mm: 1.0
+  font_size_pt: 0.26
+  line_spacing: 0.06
+  indent_chars: 0.3
+  table_width_mm: 1.0
+extraction_metadata:
+  source: manual
+  source_files: []
+  extracted_at: null
+  tool_version: '3.1'
+  confidence: medium
+  field_sources: {}
+  uncertainties:
+    - path: page.margins_mm
+      note: 各校装订要求差异较大，左边距 25.4—31.7 mm 均常见，需按课程要求确认。
+      severity: warning
+    - path: typography.headings.h1.numbering_pattern
+      note: 有的课程要求“第1章”，有的要求“1 ”，本文件默认采用“第N章”。
+      severity: warning
+  notes:
+    - 通用参考 profile，禁止当作任何院校的官方规范使用。

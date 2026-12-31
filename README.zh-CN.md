@@ -13,7 +13,7 @@
 准备好 Python 3.11 或更高版本，进入[独立虚拟环境](docs/install.zh-CN.md)后运行
 
 ```sh
-git clone --branch v0.2.0 https://github.com/AJ1E/SciFig-Workflow.git
+git clone --branch v0.3.0 https://github.com/AJ1E/SciFig-Workflow.git
 cd SciFig-Workflow
 python -m pip install .
 scifig-workflow gallery --case paired --out figures
@@ -27,13 +27,14 @@ scifig-workflow gallery --case paired --out figures
 
 ```sh
 scifig-workflow sample example.csv
+scifig-workflow recommend example.csv --x minute --y temperature_C --group site
 scifig-workflow diagnose example.csv --x minute --y temperature_C --group site
 scifig-workflow plot example.csv --x minute --y temperature_C --group site --xlabel "Time (min)" --ylabel "Temperature (°C)" --width-mm 88.9 --out out
 scifig-workflow verify out --input example.csv
 scifig-workflow check out/figure.pdf --width-mm 88.9 --profile ieee
 ```
 
-[修改标签、单位、分组与区间](docs/tutorial.zh-CN.md) · [读懂检查结果](docs/checks.zh-CN.md) · [常见问题](docs/faq.zh-CN.md)
+通用 CSV 绘图现支持 13 种图型（`line`、`scatter`、`grouped_bar`、`point_interval`、`box`、`violin`、`heatmap`、`error_band`、`confusion`、`sensitivity`、`ablation`、`tradeoff`、`multi_panel`）、分类横轴、ISO-8601 日期时间轴、`--facet` 多面板以及显式 `--stat sd|sem|iqr|minmax`。 [修改标签、图型、分组与区间](docs/tutorial.zh-CN.md) · [读懂检查结果](docs/checks.zh-CN.md) · [常见问题](docs/faq.zh-CN.md)
 
 ## 按问题找图
 
@@ -71,13 +72,13 @@ scifig-workflow check out/figure.pdf --width-mm 88.9 --profile ieee
 
 ## 深入使用
 
-- 查阅[统计与读图依据](docs/research.zh-CN.md)、[上游工具与许可](docs/upstream.zh-CN.md)和[测试边界](docs/validation.zh-CN.md)。
-
-- 用 `scifig-workflow gallery --out figures` 重建全部案例。[Python 接口](docs/tutorial.zh-CN.md)与命令行共用绘图实现。
-- [Classic 扩展](classic/README.zh-CN.md)提供另外 48 套模板、11 个主题和领域模块。请单独安装。很多模板使用中文标签，需要兼容字体。
-- [项目级 Agent 技能](skills/README.zh-CN.md)可辅助选图、统计检查、设计和评审。也可以独立完成绘图。
-- CI 目标为 Windows 和 Linux 上的 Python 3.11 及以上版本。请使用新环境，避开 PyPI 上无关的同名项目 `scifig`。迁移前查看[发布范围](docs/scope.zh-CN.md)。
-- 自动检查无法判定样本独立性、验证实验结论或保证期刊接收。共享文件前请清除私人数据和身份信息。
+- 查阅[统计与读图依据](docs/research.zh-CN.md)、[上游工具与许可](docs/upstream.zh-CN.md)和[120 组审图与性能实测](docs/validation.zh-CN.md)。
+- 用 `scifig-workflow gallery --out figures` 重建全部案例，或运行 `python tools/build_site.py --out out/site` 生成本地双语静态图库原型。[Python 接口](docs/tutorial.zh-CN.md)与命令行共用绘图实现。
+- [Classic 扩展](classic/README.zh-CN.md)提供另外 48 套模板、11 个主题、32 个矢量 SVG 图元、离线 Typst/CeTZ 示意图以及完整学术文档排版引擎（Word 原生 COM、TeX Live LaTeX、可编辑 OMML 公式、三线表、参考文献审计、PDF 逐页审查、9 份通用文档 Profile 及仓库外私有档案覆盖）。
+- 全部 [23 个统一 Agent 技能](skills/README.zh-CN.md)（15 个科研绘图 + 8 个学术文档排版）覆盖选图、统计检查、设计、审图与文档排版，也可以不依赖助手独立运行。
+- 使用 `scifig-sync status`、`scifig-sync doctor` 和 `scifig-sync publish-check` 执行单仓库环境自检、技能状态核对与发布前隐私扫描。
+- CI 目标为 Windows 和 Linux 上的 Python 3.11 及以上版本。请勿安装 PyPI 上无关的同名项目 `scifig`。迁移前查看[发布范围](docs/scope.zh-CN.md)和 [更新日志](CHANGELOG.md)。
+- 自动检查无法判定样本独立性、验证实验结论或保证期刊接收。私人数据、学校专属模板与个人身份信息请保存在 Git 仓库之外（例如 `%LOCALAPPDATA%/SciFig/` 或 `~/.config/scifig/`）。
 
 ## 引用与贡献
 

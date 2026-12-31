@@ -13,7 +13,7 @@ Turn a CSV into an editable scientific figure and check it at the size readers w
 With Python 3.11+ in a [fresh virtual environment](docs/install.md), run
 
 ```sh
-git clone --branch v0.2.0 https://github.com/AJ1E/SciFig-Workflow.git
+git clone --branch v0.3.0 https://github.com/AJ1E/SciFig-Workflow.git
 cd SciFig-Workflow
 python -m pip install .
 scifig-workflow gallery --case paired --out figures
@@ -27,13 +27,14 @@ Start with [ten rows](src/scifig_workflow/sample.csv). Map column names directly
 
 ```sh
 scifig-workflow sample example.csv
+scifig-workflow recommend example.csv --x minute --y temperature_C --group site
 scifig-workflow diagnose example.csv --x minute --y temperature_C --group site
 scifig-workflow plot example.csv --x minute --y temperature_C --group site --xlabel "Time (min)" --ylabel "Temperature (°C)" --width-mm 88.9 --out out
 scifig-workflow verify out --input example.csv
 scifig-workflow check out/figure.pdf --width-mm 88.9 --profile ieee
 ```
 
-[Change labels, units, groups and intervals](docs/tutorial.md) · [Interpret the checks](docs/checks.md) · [Troubleshooting](docs/faq.md)
+Generic CSV plotting supports 13 chart kinds (`line`, `scatter`, `grouped_bar`, `point_interval`, `box`, `violin`, `heatmap`, `error_band`, `confusion`, `sensitivity`, `ablation`, `tradeoff`, `multi_panel`), categorical and ISO-8601 datetime axes, `--facet`, and explicit `--stat sd|sem|iqr|minmax`. [Change labels, chart kinds, groups and intervals](docs/tutorial.md) · [Interpret the checks](docs/checks.md) · [Troubleshooting](docs/faq.md)
 
 ## Find a figure
 
@@ -71,13 +72,13 @@ Both show all 24 observations on identical axes. Both connect each pair. Orange 
 
 ## Go further
 
-- Explore the [research behind the choices](docs/research.md), [upstream tools and licenses](docs/upstream.md) and [validation limits](docs/validation.md).
-
-- Rebuild all cases with `scifig-workflow gallery --out figures`. The [Python API](docs/tutorial.md) uses the same renderer.
-- For 48 additional templates, 11 themes and domain modules see [Classic](classic/README.md). Install it separately. Many templates use Chinese labels and require a compatible font.
-- Optional [project-local Agent skills](skills/README.md) cover planning, statistical checks, design and review. No assistant is required.
-- Python 3.11+ on Windows and Linux is the CI target. Use the workflows in a new environment to avoid the unrelated PyPI project named `scifig`. Check [release scope](docs/scope.md) before migrating.
-- Automated checks cannot establish independence, validate experimental claims or guarantee journal acceptance. Keep private data and identifying labels out of shared files.
+- Explore the [research behind the choices](docs/research.md), [upstream tools and licenses](docs/upstream.md) and [validation benchmarks (120-pair audit & performance)](docs/validation.md).
+- Rebuild all cases with `scifig-workflow gallery --out figures`, or build a local bilingual HTML gallery prototype with `python tools/build_site.py --out out/site`. The [Python API](docs/tutorial.md) uses the same renderer.
+- For 48 additional templates, 11 themes, 32 SVG primitives, offline Typst/CeTZ schematics, and the academic document engine (Word Native COM, TeX Live LaTeX, OMML equations, three-line tables, citations, PDF layout review, 9 bundled generic profiles + private user profile overlay outside Git) see [Classic](classic/README.md).
+- All [23 unified Agent skills](skills/README.md) (15 visualization + 8 academic document) cover planning, statistical checks, design, review and typesetting. No assistant is required.
+- Use `scifig-sync status`, `scifig-sync doctor` and `scifig-sync publish-check` for single-repository environment diagnostics and release safety checks.
+- Python 3.11+ on Windows and Linux is the CI target. Avoid installing the unrelated PyPI project named `scifig`. Check [release scope](docs/scope.md) and [CHANGELOG](CHANGELOG.md) before migrating.
+- Automated checks cannot establish independence, validate experimental claims or guarantee journal acceptance. Keep private data, institutional templates and identifying labels outside Git (for example in `%LOCALAPPDATA%/SciFig/` or `~/.config/scifig/`).
 
 ## Cite and contribute
 

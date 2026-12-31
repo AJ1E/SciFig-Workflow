@@ -738,7 +738,10 @@ def build_three_line_table_docx(
         attr = "_scifig_table_seq"
         prev = getattr(doc, attr, None)
         if prev is None:
-            prev = len(doc.tables)
+            prev = sum(
+                1 for tbl in doc.tables
+                if not tbl._tbl.xpath(".//*[local-name()='oMath' or local-name()='oMathPara']")
+            )
         seq = int(prev) + 1
         setattr(doc, attr, seq)
         result["table_number"] = seq

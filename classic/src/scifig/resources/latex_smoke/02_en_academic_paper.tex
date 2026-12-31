@@ -1,0 +1,27 @@
+% Engine: pdflatex. Standard two-column academic starter, not an IEEE submission class.
+\documentclass[a4paper,10pt,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=20mm,columnsep=6mm]{geometry}
+\usepackage{amsmath,graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{A Reproducible State Estimation Workflow}
+\author{SciFig Compilation Example}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+This starter verifies a standard two-column academic layout with embedded
+vector fonts. It contains illustrative equations, not measured results.
+\end{abstract}
+\section{Introduction}\label{sec:intro}
+Scientific documents should preserve equations, references and typography.
+A reproducible build checks the final PDF as well as the compiler exit status.
+\section{Model}
+The model introduced in Section~\ref{sec:intro} is
+\begin{equation}\label{eq:linear}
+\mathbf{x}_{k+1}=\mathbf{A}\mathbf{x}_k+\mathbf{w}_k.
+\end{equation}
+Equation~\eqref{eq:linear} represents a discrete linear transition.
+\section{Conclusion}
+Replace this example with audited research and the required journal class.
+\end{document}

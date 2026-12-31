@@ -1,0 +1,18 @@
+% Engine: xelatex. Portable English, Chinese and Unicode mathematics.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{fontspec,xeCJK,unicode-math}
+\setmainfont{Latin Modern Roman}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\section{中英混排 / Mixed-language Typesetting}
+状态向量 (state vector) 为 $\symbf{x}\in\mathbb{R}^{n}$。
+The covariance matrix 描述估计误差的二阶统计特征：
+\begin{equation}\label{eq:cov}
+\symbf{P}=\mathbb{E}\big[(\symbf{x}-\hat{\symbf{x}})
+(\symbf{x}-\hat{\symbf{x}})^{\mathsf{T}}\big].
+\end{equation}
+式\eqref{eq:cov} uses embedded Latin Modern and Fandol fonts.
+\end{document}

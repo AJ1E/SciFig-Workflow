@@ -1,0 +1,24 @@
+% Engine: xelatex. Starter template: replace example text with audited research.
+\documentclass[UTF8,fontset=fandol,a4paper,11pt]{ctexart}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\title{面向科研文档的状态估计方法}
+\author{SciFig 编译验证示例}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+本文是中文学术排版的可编译起点，用于验证中文字体、数学公式和章节结构。
+所有内容均为排版示例，不代表真实实验结果。
+\end{abstract}
+\section{问题描述}\label{sec:problem}
+考虑具有过程噪声和观测噪声的线性离散系统：
+\begin{equation}\label{eq:model}
+ x_{k+1}=Ax_k+w_k,\qquad y_k=Hx_k+v_k.
+\end{equation}
+其中 $w_k\sim\mathcal{N}(0,Q)$，$v_k\sim\mathcal{N}(0,R)$。
+\section{方法与讨论}
+第\ref{sec:problem}节的式\eqref{eq:model}给出了递推估计的基础。
+中文字体采用 TeX Live 自带的 Fandol 字体，便于跨机器复现。
+\end{document}

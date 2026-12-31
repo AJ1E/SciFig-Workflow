@@ -1,0 +1,573 @@
+schema: scifig.svg_primitives/3.0
+version: 3.0.0
+count: 32
+palette:
+  academic_blue: '#09699E'
+  warm_orange: '#C85A17'
+  academic_teal: '#1B8A6B'
+  slate: '#475569'
+  stroke_pt: 1.2
+categories:
+- data_representations
+- tensor_neural_ops
+- architecture_flow
+- systems_federated
+- control_kalman_3d
+components:
+- id: data_input
+  name_zh: 数据输入
+  name_en: Data Input
+  category: data_representations
+  file: data_input.svg
+  viewBox: 0 0 112 60
+  width: 112
+  height: 60
+  ports:
+    in:
+    - 11
+    - 30
+    out:
+    - 107
+    - 30
+  usage: Raw signal, tabular batch, or sensor stream entry node.
+- id: scalar
+  name_zh: 标量
+  name_en: Scalar Element
+  category: data_representations
+  file: scalar.svg
+  viewBox: 0 0 64 64
+  width: 64
+  height: 64
+  ports:
+    in:
+    - 14
+    - 32
+    out:
+    - 50
+    - 32
+  usage: 0-D scalar quantity (loss value, weight scalar, temperature, step gain).
+- id: vector
+  name_zh: 向量列单元格
+  name_en: Column Vector
+  category: data_representations
+  file: vector.svg
+  viewBox: 0 0 64 108
+  width: 64
+  height: 108
+  ports:
+    in:
+    - 12
+    - 50
+    out:
+    - 52
+    - 50
+  usage: 1-D embedding, state vector, or latent feature column.
+- id: matrix
+  name_zh: 二维矩阵网格
+  name_en: 2D Matrix Grid
+  category: data_representations
+  file: matrix.svg
+  viewBox: 0 0 96 92
+  width: 96
+  height: 92
+  ports:
+    in:
+    - 12
+    - 40
+    out:
+    - 84
+    - 40
+  usage: 2-D linear operator, weight matrix, covariance matrix, or design matrix.
+- id: tensor_3d
+  name_zh: 三维张量叠片
+  name_en: 3D Tensor Slice Stack
+  category: data_representations
+  file: tensor_3d.svg
+  viewBox: 0 0 110 98
+  width: 110
+  height: 98
+  ports:
+    in:
+    - 2
+    - 49
+    out:
+    - 104
+    - 49
+  usage: 3-D tensor representation (C x H x W or B x T x D) using clean orthographic slices.
+- id: feature_map
+  name_zh: 多通道特征图
+  name_en: Multi-Channel Feature Map
+  category: data_representations
+  file: feature_map.svg
+  viewBox: 0 0 116 86
+  width: 116
+  height: 86
+  ports:
+    in:
+    - 12
+    - 38
+    out:
+    - 92
+    - 56
+  usage: CNN / spatial-temporal multi-channel activation planes.
+- id: time_window
+  name_zh: 滑动时间窗口与因果界
+  name_en: Sliding Time Window & Causal Boundary
+  category: data_representations
+  file: time_window.svg
+  viewBox: 0 0 148 78
+  width: 148
+  height: 78
+  ports:
+    in:
+    - 12
+    - 35
+    out:
+    - 106
+    - 25
+  usage: Lookback window [t-L+1, t] with strict causal cutoff preventing future leakage.
+- id: conv_op
+  name_zh: 卷积核与感受野操作
+  name_en: Convolution Kernel & Receptive Field
+  category: tensor_neural_ops
+  file: conv_op.svg
+  viewBox: 0 0 144 84
+  width: 144
+  height: 84
+  ports:
+    in:
+    - 10
+    - 42
+    out:
+    - 132
+    - 42
+  usage: Spatial/temporal local receptive-field convolution projection.
+- id: attention_matrix
+  name_zh: 注意力权重热力网格
+  name_en: Attention Weight Matrix
+  category: tensor_neural_ops
+  file: attention_matrix.svg
+  viewBox: 0 0 100 96
+  width: 100
+  height: 96
+  ports:
+    in:
+    - 4
+    - 50
+    out:
+    - 86
+    - 50
+    bottom_grid:
+    - 54
+    - 80
+  usage: Self-attention or cross-attention affinity matrix A = softmax(QK^T / sqrt(d)).
+- id: svd_decomp
+  name_zh: SVD 矩阵分解 U Σ V^T
+  name_en: SVD Matrix Decomposition
+  category: tensor_neural_ops
+  file: svd_decomp.svg
+  viewBox: 0 0 156 86
+  width: 156
+  height: 86
+  ports:
+    in:
+    - 12
+    - 40
+    out:
+    - 144
+    - 40
+  usage: Low-rank / LoRA / subspace Singular Value Decomposition U * Sigma * V^T.
+- id: singular_spectrum
+  name_zh: 奇异值衰减谱
+  name_en: Singular Value Decay Spectrum
+  category: tensor_neural_ops
+  file: singular_spectrum.svg
+  viewBox: 0 0 116 78
+  width: 116
+  height: 78
+  ports:
+    in:
+    - 16
+    - 36
+    out:
+    - 106
+    - 36
+  usage: Singular value / eigenvalue decay spectrum with rank-r truncation threshold.
+- id: residual_skip
+  name_zh: 残差跳连弧线
+  name_en: Residual Skip Connection
+  category: architecture_flow
+  file: residual_skip.svg
+  viewBox: 0 0 136 72
+  width: 136
+  height: 72
+  ports:
+    in:
+    - 8
+    - 48
+    out:
+    - 131
+    - 48
+  usage: Identity shortcut y = F(x) + x bypassing an inner transformation block.
+- id: add_node
+  name_zh: 逐元素加法圆节点 ⊕
+  name_en: Element-wise Addition Node
+  category: architecture_flow
+  file: add_node.svg
+  viewBox: 0 0 44 44
+  width: 44
+  height: 44
+  ports:
+    left:
+    - 7
+    - 22
+    right:
+    - 37
+    - 22
+    top:
+    - 22
+    - 7
+    bottom:
+    - 22
+    - 37
+  usage: Element-wise tensor summation / residual junction (⊕).
+- id: mul_node
+  name_zh: 逐元素乘法圆节点 ⊗
+  name_en: Element-wise Multiplication Node
+  category: architecture_flow
+  file: mul_node.svg
+  viewBox: 0 0 44 44
+  width: 44
+  height: 44
+  ports:
+    left:
+    - 7
+    - 22
+    right:
+    - 37
+    - 22
+    top:
+    - 22
+    - 7
+    bottom:
+    - 22
+    - 37
+  usage: Hadamard product / attention gating / modulation junction (⊗).
+- id: repeat_block
+  name_zh: 重复模块虚线框 N×
+  name_en: Repeated Module Frame (N×)
+  category: architecture_flow
+  file: repeat_block.svg
+  viewBox: 0 0 136 92
+  width: 136
+  height: 92
+  ports:
+    in:
+    - 10
+    - 48
+    out:
+    - 126
+    - 48
+  usage: Dashed container frame denoting N stacked identical encoder/decoder layers.
+- id: train_branch
+  name_zh: 实线训练分支
+  name_en: Solid Training & Backprop Branch
+  category: architecture_flow
+  file: train_branch.svg
+  viewBox: 0 0 136 54
+  width: 136
+  height: 54
+  ports:
+    in:
+    - 10
+    - 22
+    out:
+    - 124
+    - 22
+  usage: Offline/active training pathway with forward activation and backward gradient flow.
+- id: infer_branch
+  name_zh: 虚线在线推理分支
+  name_en: Dashed Online Inference Branch
+  category: architecture_flow
+  file: infer_branch.svg
+  viewBox: 0 0 136 50
+  width: 136
+  height: 50
+  ports:
+    in:
+    - 10
+    - 30
+    out:
+    - 124
+    - 30
+  usage: Gradient-free online deployment / inference pathway.
+- id: database
+  name_zh: 数据库柱体
+  name_en: Database Storage Cylinder
+  category: systems_federated
+  file: database.svg
+  viewBox: 0 0 76 86
+  width: 76
+  height: 86
+  ports:
+    top:
+    - 38
+    - 10
+    bottom:
+    - 38
+    - 74
+    left:
+    - 14
+    - 42
+    right:
+    - 62
+    - 42
+  usage: Persistent storage, replay buffer, parquet data lake, or historical repository.
+- id: distributed_node
+  name_zh: 分布式计算节点
+  name_en: Distributed Compute Worker
+  category: systems_federated
+  file: distributed_node.svg
+  viewBox: 0 0 96 70
+  width: 96
+  height: 70
+  ports:
+    in:
+    - 10
+    - 35
+    out:
+    - 86
+    - 35
+  usage: Spark executor, GPU worker node, or distributed microservice unit.
+- id: fl_client
+  name_zh: 联邦学习客户端节点
+  name_en: Federated Learning Client
+  category: systems_federated
+  file: fl_client.svg
+  viewBox: 0 0 104 78
+  width: 104
+  height: 78
+  ports:
+    top:
+    - 52
+    - 10
+    bottom:
+    - 52
+    - 68
+    right:
+    - 96
+    - 39
+  usage: Edge/silo FL participant keeping private dataset D_k inside local boundary.
+- id: central_server
+  name_zh: 中央聚合服务器
+  name_en: Central Aggregation Server
+  category: systems_federated
+  file: central_server.svg
+  viewBox: 0 0 104 82
+  width: 104
+  height: 82
+  ports:
+    bottom:
+    - 52
+    - 72
+    left:
+    - 14
+    - 41
+    right:
+    - 90
+    - 41
+    top:
+    - 52
+    - 10
+  usage: Parameter server / coordinator holding global model state w^(t).
+- id: undirected_edge
+  name_zh: 无向连接边
+  name_en: Undirected Graph Edge
+  category: systems_federated
+  file: undirected_edge.svg
+  viewBox: 0 0 120 36
+  width: 120
+  height: 36
+  ports:
+    left:
+    - 14
+    - 18
+    right:
+    - 106
+    - 18
+  usage: Symmetric P2P communication link or spatial graph adjacency w_ij.
+- id: directed_edge
+  name_zh: 正交有向箭头
+  name_en: Orthogonal Directed Arrow
+  category: architecture_flow
+  file: directed_edge.svg
+  viewBox: 0 0 120 48
+  width: 120
+  height: 48
+  ports:
+    in:
+    - 12
+    - 36
+    out:
+    - 108
+    - 12
+  usage: Manhattan-routed directed dataflow connector with crisp arrowhead.
+- id: aggregation_op
+  name_zh: 加权聚合汇聚操作
+  name_en: Weighted Aggregation Operator
+  category: systems_federated
+  file: aggregation_op.svg
+  viewBox: 0 0 124 78
+  width: 124
+  height: 78
+  ports:
+    in_1:
+    - 10
+    - 14
+    in_2:
+    - 10
+    - 39
+    in_3:
+    - 10
+    - 64
+    out:
+    - 114
+    - 39
+  usage: Fan-in weighted aggregation (FedAvg / attention pooling / ensemble fusion).
+- id: feedback_loop
+  name_zh: 延迟反馈回路 z^-1
+  name_en: Unit-Delay Feedback Loop (z^-1)
+  category: control_kalman_3d
+  file: feedback_loop.svg
+  viewBox: 0 0 136 76
+  width: 136
+  height: 76
+  ports:
+    in:
+    - 10
+    - 22
+    out:
+    - 126
+    - 22
+  usage: Discrete-time state recurrence or closed-loop control feedback via unit delay z^-1.
+- id: observation_node
+  name_zh: 传感器观测节点 z_k
+  name_en: Sensor Observation Node (z_k)
+  category: control_kalman_3d
+  file: observation_node.svg
+  viewBox: 0 0 108 62
+  width: 108
+  height: 62
+  ports:
+    left:
+    - 6
+    - 31
+    right:
+    - 102
+    - 31
+    bottom:
+    - 54
+    - 50
+    top:
+    - 54
+    - 12
+  usage: Noisy measurement / observation arrival z_k in state-estimation pipelines.
+- id: predict_node
+  name_zh: 先验预测节点 x̂_k|k-1
+  name_en: Prior State Prediction Node
+  category: control_kalman_3d
+  file: predict_node.svg
+  viewBox: 0 0 108 58
+  width: 108
+  height: 58
+  ports:
+    in:
+    - 8
+    - 29
+    out:
+    - 100
+    - 29
+    bottom:
+    - 54
+    - 48
+  usage: Kalman / Bayesian time-update prior state & covariance (x_hat_{k|k-1}, P_{k|k-1}).
+- id: update_node
+  name_zh: 后验更新节点 x̂_k|k
+  name_en: Posterior Measurement Update Node
+  category: control_kalman_3d
+  file: update_node.svg
+  viewBox: 0 0 108 58
+  width: 108
+  height: 58
+  ports:
+    in:
+    - 8
+    - 29
+    out:
+    - 100
+    - 29
+    top:
+    - 54
+    - 10
+  usage: Kalman / Bayesian measurement-updated posterior state & covariance (x_hat_{k|k}, P_{k|k}).
+- id: noise_model
+  name_zh: 高斯噪声模型 N(0, Q/R)
+  name_en: Gaussian Process/Measurement Noise
+  category: control_kalman_3d
+  file: noise_model.svg
+  viewBox: 0 0 92 66
+  width: 92
+  height: 66
+  ports:
+    bottom:
+    - 46
+    - 58
+    right:
+    - 84
+    - 33
+  usage: Zero-mean Gaussian stochastic disturbance w_k ~ N(0, Q) or v_k ~ N(0, R).
+- id: coord_frame
+  name_zh: 三维正交坐标系 SE(3)
+  name_en: 3D Orthogonal Coordinate Frame SE(3)
+  category: control_kalman_3d
+  file: coord_frame.svg
+  viewBox: 0 0 92 90
+  width: 92
+  height: 90
+  ports:
+    origin:
+    - 36
+    - 54
+  usage: Right-handed 3D rigid-body pose frame {x, y, z} in SE(3) / robotics kinematics.
+- id: loss_objective
+  name_zh: 损失函数等高线目标节点
+  name_en: Loss Objective Contour Node
+  category: tensor_neural_ops
+  file: loss_objective.svg
+  viewBox: 0 0 92 68
+  width: 92
+  height: 68
+  ports:
+    in:
+    - 6
+    - 34
+    out:
+    - 86
+    - 34
+  usage: Optimization objective L(theta) with level-set contours and gradient descent trajectory.
+- id: norm_activation
+  name_zh: 非线性激活与归一化算子
+  name_en: Nonlinear Activation / Norm Gate
+  category: tensor_neural_ops
+  file: norm_activation.svg
+  viewBox: 0 0 76 58
+  width: 76
+  height: 58
+  ports:
+    in:
+    - 8
+    - 29
+    out:
+    - 68
+    - 29
+  usage: Nonlinear activation (GELU/SiLU/Sigmoid) or LayerNorm operator block.

@@ -1,0 +1,14 @@
+% Engine: xelatex; backend: biber. Sequential GB/T 7714 citations.
+\documentclass[UTF8,fontset=fandol,11pt]{ctexart}
+\usepackage[margin=25mm]{geometry}
+\usepackage[backend=biber,style=gb7714-2015,sorting=none]{biblatex}
+\addbibresource{references.bib}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\section{顺序编码引用与参考文献}
+卡尔曼提出了线性滤波和预测问题的递推解法\cite{kalman1960}。
+非线性系统可通过无迹变换传播均值与协方差\cite{julier2004}。
+再次引用同一文献应保持原编号\cite{kalman1960}。
+本文件验证 GB/T 7714 顺序编码制与 Biber 的真实编译链路。
+\printbibliography[title={参考文献}]
+\end{document}

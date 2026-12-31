@@ -1,12 +1,15 @@
-include README.zh-CN.md CONTRIBUTING.md CITATION.cff
+include README.zh-CN.md CONTRIBUTING.md CITATION.cff CHANGELOG.md AGENTS.md
 recursive-include assets *.png
 recursive-include gallery *.png *.svg *.pdf *.csv *.json
 recursive-include docs *.md
 recursive-include tools *.py
 recursive-include skills *.md *.py
+recursive-include scripts *.ps1 *.cmd
 include classic/README.md classic/README.zh-CN.md classic/LICENSE
 include tools/style-requirements.txt
 include classic/pyproject.toml classic/MANIFEST.in
 recursive-include classic/tests *.py
-recursive-include classic/src *.py *.yaml *.mplstyle *.csv *.drawio *.dot *.json *.md
+recursive-include classic/src *.py *.yaml *.mplstyle *.csv *.drawio *.dot *.json *.md *.svg *.typ *.tex *.bib
 include examples/microclimate.csv
+prune .local
+prune .venv
