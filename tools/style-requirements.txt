@@ -1,0 +1,8 @@
+# Optional measurement environment for tools/style_benchmark.py (Python 3.12).
+matplotlib==3.11.2
+numpy==2.6.0
+Pillow==13.0.0
+SciencePlots==2.2.2
+tueplots==0.2.6
+CMasher==1.9.4
+colorspacious==1.1.2

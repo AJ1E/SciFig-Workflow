@@ -10,6 +10,6 @@
 | 技能 | 15 个适配后的项目级技能和操作示例，MIT | [索引](../skills/README.zh-CN.md) · [示例核查](../skills/verify.py) | 客户端发现方式各异，正文英文，摘要双语 |
 | 字体和依赖 | [第三方说明](../THIRD_PARTY_NOTICES.md) | 图库文件嵌入 DejaVu 子集 | 未捆绑专有字体安装包或外部绘图库 |
 
-主 wheel 包含 Python 源码、CSV、主题和案例生成器。获取预生成图库、技能和 Classic 源码请下载仓库。主包导入名为 `scifig_workflow`，请将 Classic 的 `scifig` 命名空间与无关发行包隔离。
+主 wheel 包含 Python 源码、CSV、主题、投稿检查配置和案例生成器。获取预生成图库、技能和 Classic 源码请下载仓库。主包导入名为 `scifig_workflow`，请将 Classic 的 `scifig` 命名空间与无关发行包隔离。
 
 [公开的导航项目](https://github.com/AJ1E/Adaptive-Kalman-Filtering/tree/0f2d1cf4692f18e8219a7dc2762a179b6e784815)有绘图脚本，但在该脚本中未发现直接调用 SciFig 的证据。本项目的[导航图](cases/kalman.zh-CN.md)使用全新模拟。公开包不含历史研究结果、机构模板、不可再分发的资产、本机设置或服务凭据。通用检查不依赖 Word 自动化，也不能保证满足所有出版要求。

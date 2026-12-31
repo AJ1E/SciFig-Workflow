@@ -5,7 +5,8 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, gallery, inspect_file, plot
+from . import __version__, diagnose, verify, gallery, inspect_file, plot
+from .profiles import ART_TYPES, PROFILES, apply_profile
 from .workflow import CASES, RESOURCES, THEMES
 
 
@@ -20,6 +21,13 @@ def main(argv=None):
     examples.add_argument("--case", choices=CASES)
     examples.add_argument("--seed", type=int, default=42)
     examples.add_argument("--input", type=Path)
+    diag = actions.add_parser("diagnose", help="Profile a CSV without inferring independent samples")
+    diag.add_argument("path", type=Path)
+    for k in ("x", "y", "group", "unit"):
+        diag.add_argument("--"+k, help="Observation ID column" if k == "unit" else None)
+    verify_cmd = actions.add_parser("verify", help="Check input, export and code hashes and versions")
+    verify_cmd.add_argument("path", type=Path)
+    verify_cmd.add_argument("--input", type=Path)
     graph = actions.add_parser("plot", help="Plot a UTF-8 CSV")
     graph.add_argument("path", type=Path)
     for k in ("x", "y", "group", "xlabel", "ylabel", "title", "font", "low", "high"):
@@ -31,12 +39,21 @@ def main(argv=None):
     for cmd in (examples, graph):
         cmd.add_argument("--dpi", type=int, default=300)
         cmd.add_argument("--out", type=Path, default=Path("figures"))
-    check = actions.add_parser("check", help="Inspect a PDF, SVG or PNG")
+    check = actions.add_parser("check", help="Inspect a PDF, SVG, PNG or TIFF")
     check.add_argument("path", type=Path)
     check.add_argument("--width-mm", type=float)
+    check.add_argument("--profile", choices=PROFILES)
+    check.add_argument("--art", choices=ART_TYPES, default="auto")
+    for cmd in (examples, graph, check):
+        cmd.add_argument("--strict", action="store_true", help="Also exit 1 on warnings")
     opts = vars(parser.parse_args(argv))
     action = opts.pop("action")
+    strict = opts.pop("strict", False)
     try:
+        if action in ("diagnose", "verify"):
+            result = (diagnose if action == "diagnose" else verify)(**opts)
+            print(json.dumps(result, indent=2, allow_nan=False))
+            return int(not result.get("matches", True))
         if action == "list":
             print(json.dumps(dict(cases=CASES, themes=list(THEMES)), indent=2))
             return 0
@@ -45,7 +62,12 @@ def main(argv=None):
                 f.write(RESOURCES.joinpath("sample.csv").read_bytes())
             return 0
         if action == "check":
+            profile, art = opts.pop("profile"), opts.pop("art")
+            if art != "auto" and not profile:
+                parser.error("Choose --profile when specifying --art.")
             report = inspect_file(**opts)
+            if profile:
+                report = apply_profile(report, profile, art)
             print(json.dumps(report, indent=2, allow_nan=False))
             results = [report]
         else:
@@ -54,7 +76,8 @@ def main(argv=None):
                 print(report.get("case", "plot"), report["rows"], "rows", report["input_sha256"][:12])
                 for item in report["issues"]:
                     print(item["severity"], item["object"], item["message"], file=sys.stderr)
-        return int(any(issue["severity"]=="error" for result in results for issue in result["issues"]))
+        blocking = {"error", "warning"} if strict else {"error"}
+        return int(any(issue["severity"] in blocking for result in results for issue in result["issues"]))
     except (ValueError, OSError, csv.Error) as exc:
         parser.error(str(exc))
 

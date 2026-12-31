@@ -164,7 +164,7 @@ z
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="136.224115" y="277.992699" transform="rotate(-0 136.224115 277.992699)">n = 214</text>
    </g>
    <g id="text_11">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1b354e" x="3.00024" y="12.118365" transform="rotate(-0 3.00024 12.118365)">Specimen processing workflow</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1b354e" x="3.00024" y="12.118365" transform="rotate(-0 3.00024 12.118365)">Counts by processing stage</text>
    </g>
   </g>
  </g>

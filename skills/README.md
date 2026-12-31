@@ -38,7 +38,7 @@ The full folder name is also the invocation name. The `scifig-` prefix distingui
 | [scifig-robotics-control-viz](scifig-robotics-control-viz/SKILL.md) | Visualize robot motion, synchronized telemetry and control responses with explicit frames, timing and tolerances. |
 | [scifig-figure-data-audit](scifig-figure-data-audit/SKILL.md) | Audit the source, transformations and plotted values of a scientific figure, including missing observations. |
 | [scifig-paper-export](scifig-paper-export/SKILL.md) | Prepare editable, outlined and raster figure files and verify them in the destination document. |
-| [scifig-pdf-preflight](scifig-pdf-preflight/SKILL.md) | Check PDF, SVG or PNG dimensions, font evidence and effective image resolution before submission. |
+| [scifig-pdf-preflight](scifig-pdf-preflight/SKILL.md) | Check PDF, SVG, PNG or TIFF dimensions, font evidence and effective image resolution before submission. |
 | [scifig-paper-figure-review](scifig-paper-figure-review/SKILL.md) | Check the claim, caption, legibility and accessibility of a figure as readers will see it. |
 | [scifig-figure-blind-review](scifig-figure-blind-review/SKILL.md) | Conduct a masked A/B figure comparison, swap presentation order and disclose AI involvement and limitations. |
 | [scifig-visualization-maintenance](scifig-visualization-maintenance/SKILL.md) | Reproduce an export, isolate regressions and document a plotting or dependency change safely. |

@@ -1,0 +1,44 @@
+{
+  "case": "agreement",
+  "rows": 64,
+  "seed": 42,
+  "synthetic": true,
+  "statistic": "Bland–Altman plot with mean difference and approximate 95% limits of agreement in kPa.",
+  "processing": "For each pair, plot B minus A against the mean of A and B. Add and subtract 1.96 sample standard deviations of the differences from their arithmetic mean to obtain the limits. Zoom to the differences when absolute bias reaches eight sample standard deviations.",
+  "command": "scifig-workflow gallery --case agreement --seed 42 --dpi 300 --out figures",
+  "input_sha256": "f4d5eafc3fffca2f949d2a18014be91b2e9eadce9f6adfee2d6c00e34ed9220f",
+  "input": "data.csv",
+  "script": "cases.py",
+  "script_sha256": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
+  "python": "3.12.10",
+  "schema": 2,
+  "sources": {
+    "workflow.py": "938f64ada640cbbe871f1668ff1c1b6cf564105d5782048173223eaf2aea18d2",
+    "cases.py": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
+    "themes.json": "4bc750cea9929d44bc39db1e476157044f1704fc19a98ef1390e5d3e06839681",
+    "info.py": "0db621ba973923f730a7bb275578f487af4b41befd3b6691389a48a613395e9a",
+    "audit.py": "e5c97c506f4ecfb207937cb30f9cb5db4049e588feb6aac67b1f333caa9cabe4",
+    "provenance.py": "c6aa86e3f7f4ddd3468547a57a5e0386fc9bd3e573212d5ac287a000d511a61f"
+  },
+  "versions": {
+    "scifig-workflow": "0.2.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.6.0",
+    "Pillow": "13.0.0",
+    "pypdf": "7.4.2"
+  },
+  "size_mm": [
+    182.88,
+    111.76
+  ],
+  "dpi": 300,
+  "issues": [],
+  "files": {
+    "data.csv": "f4d5eafc3fffca2f949d2a18014be91b2e9eadce9f6adfee2d6c00e34ed9220f",
+    "figure.pdf": "be61c1de2e7442402b1106743bf5828dbf1d20696a9c929b354ece86904c44ed",
+    "figure.png": "df6779617a2387f13c400c0bba9806e6aeebe2f6a5348a6b9ecfbcbd0e8a8a84",
+    "figure.svg": "dc0074fb74433afd12f382ac6889eaf1a5ea453552bf5861587a7d4f437a36c0",
+    "outlined.svg": "5aa3ca8de9ead0dfe5fa11c22222d898bbc92b99c36f732cb7413b4caed26924",
+    "thumb.png": "98f3b842ec747f6b68819414b151370115d69b9da59aedcdac1731b5d6cf30d0"
+  }
+}

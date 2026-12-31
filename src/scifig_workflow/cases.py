@@ -8,9 +8,10 @@ from statistics import NormalDist
 
 import numpy as np
 from matplotlib import colormaps
+from matplotlib.collections import LineCollection
 from matplotlib.colors import LinearSegmentedColormap, Normalize
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
-from matplotlib.ticker import MaxNLocator, PercentFormatter
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
+from matplotlib.ticker import LogLocator, MaxNLocator, NullFormatter, PercentFormatter
 
 
 CASES = {
@@ -24,8 +25,17 @@ CASES = {
     "residuals": "Calibration residuals",
     "heatmaps": "Temperature anomalies by depth",
     "kalman": "Adaptive navigation during GNSS degradation",
-    "flow": "Specimen processing workflow",
+    "flow": "Counts by processing stage",
     "panels": "Light response in a growth experiment",
+    "trajectory": "Surface drifter trajectory",
+    "correlation": "Weather station correlations",
+    "convergence": "Time step and numerical error",
+    "density": "Deviations by tool",
+    "agreement": "Agreement between pressure gauges",
+    "survey": "Passenger opinions on transit",
+    "lorenz": "Household income concentration",
+    "spectrum": "Vibration in time and frequency",
+    "schedule": "Prototype assembly schedule",
 }
 
 _INK = "#1b354e"
@@ -35,6 +45,7 @@ _ORANGE = "#bc4d20"
 _GRAY = "#546c80"
 _GRID = "#dce5ea"
 _STAGES = ("Collected", "QC exclusions", "Assayed", "Assay failures", "Analyzed")
+_RATINGS = ("strongly_disagree", "disagree", "neutral", "agree", "strongly_agree")
 
 
 def _navigation_filter(measured, noise_sd):
@@ -155,12 +166,92 @@ def make_data(case_id, seed=42):
                 rows.append(dict(light_umol_m2_s=light, plant=f"P{light}-{i+1}",
                                  chlorophyll_mg_g=round(chlorophyll, 3), biomass_g=round(float(biomass), 3)))
         return rows
+    if case_id == "trajectory":
+        rows = []
+        for t in range(121):
+            phase = t / 9
+            x = t + 16 * np.sin(phase) + rng.normal(0, .25)
+            y = .35 * t - 19 * np.cos(phase) + rng.normal(0, .25)
+            rows.append(dict(time_min=t, east_m=round(float(x), 2), north_m=round(float(y), 2)))
+        return rows
+    if case_id == "correlation":
+        rows = []
+        for i in range(80):
+            sun, front, breeze = rng.normal(size=3)
+            values = {"Sun": 5 + 1.1 * sun, "Temp": 16 + 3 * sun - 2 * front,
+                      "Humidity": 60 - 6 * sun + 7 * front + rng.normal(0, 3),
+                      "Wind": 5 + .7 * front + breeze, "Pressure": 1012 - 4 * front + rng.normal()}
+            for variable, value in values.items():
+                rows.append(dict(day=f"D{i+1}", variable=variable, value=round(float(value), 3)))
+        return rows
+    if case_id == "convergence":
+        # Integrate y' = -k y, y(0) = 1 to t = 1 second, with a seeded decay rate.
+        rate = rng.uniform(.9, 1.1)
+        rows = []
+        for method in ("Euler", "Midpoint"):
+            for power in range(2, 10):
+                steps = 2**power
+                z = -rate / steps
+                factor = 1 + z + (z*z/2 if method == "Midpoint" else 0)
+                error = abs(factor**steps - np.exp(-rate))
+                rows.append(dict(method=method, step_s=1 / steps, abs_error=float(error)))
+        return rows
+    if case_id == "density":
+        return [
+            dict(tool=name, part=f"P{i+1}", deviation_um=round(float(value), 3))
+            for name, values in [
+                ("Tool A", rng.normal(-1.2, 1.45, 90)),
+                ("Tool B", np.r_[rng.normal(.7, .85, 55), rng.normal(4.2, .65, 35)]),
+            ] for i, value in enumerate(values)
+        ]
+    if case_id == "agreement":
+        return [dict(pair=f"P{i+1}", gauge_a_kPa=round(float(p + rng.normal(0, .8)), 3),
+                     gauge_b_kPa=round(float(p + rng.normal(1.3, 1)), 3))
+                for i, p in enumerate(rng.uniform(40, 160, 64))]
+    if case_id == "survey":
+        rows = []
+        for item, weights in [
+            ("Stop access", [4, 8, 15, 38, 35]), ("Wayfinding", [6, 15, 12, 43, 24]),
+            ("Cleanliness", [10, 21, 26, 31, 12]), ("Reliability", [14, 29, 22, 25, 10]),
+            ("Seat availability", [25, 33, 18, 16, 8]),
+        ]:
+            counts = rng.multinomial(300, np.array(weights) / 100)
+            rows.append(dict(item=item, **dict(zip(_RATINGS, map(int, counts), strict=True))))
+        return rows
+    if case_id == "lorenz":
+        return [dict(district=name, household=f"H{i+1}", income=round(float(value), 2))
+                for name, sigma in [("West", .4), ("East", .95)]
+                for i, value in enumerate(rng.lognormal(10, sigma, 150))]
+    if case_id == "spectrum":
+        t = np.arange(256) / 256
+        a = 1.2 * np.sin(2*np.pi*12*t) + .48 * np.cos(2*np.pi*36*t) + rng.normal(0, .1, t.size)
+        return [dict(time_s=float(x), acceleration_m_s2=round(float(y), 6))
+                for x, y in zip(t, a, strict=True)]
+    if case_id == "schedule":
+        return [
+            dict(task=task, station=station, start_min=start, end_min=start + duration + int(rng.integers(3)))
+            for task, station, start, duration in [
+                ("Cut frame", "Bench", 0, 20), ("Flash board", "Electronics", 5, 12),
+                ("Check sensors", "Test rig", 10, 24), ("Assemble frame", "Bench", 24, 20),
+                ("Wire harness", "Electronics", 25, 14), ("Fit board", "Bench", 48, 12),
+                ("Run diagnostics", "Test rig", 64, 18),
+            ]
+        ]
     raise ValueError(f"Unknown case {case_id!r}. Choose one of {', '.join(CASES)}.")
 
 
 def _require(test, message):
     if not test:
         raise ValueError(message)
+
+
+def _named_legend(ax, handles, **options):
+    # Some Matplotlib versions remove even explicit labels beginning with "_".
+    handles = list(handles)
+    legend = ax.legend(handles, [str(i) for i in range(len(handles))], **options)
+    for label, handle in zip(legend.get_texts(), handles, strict=True):
+        label.set_text(handle.get_label())
+    return legend
 
 
 def _unique(rows, *keys):
@@ -272,6 +363,12 @@ def _paired(rows, fig, baseline):
                 color, marker = _GRAY, "s"
             ax.plot([0, 1], pair, color=color, lw=1.4, marker=marker, ms=6,
                     markeredgecolor="white", markeredgewidth=.7)
+    if not baseline:
+        directions = {"o": "Faster", "^": "Slower", "s": "Unchanged"}
+        seen = {line.get_marker(): line for line in ax.lines}
+        markers = [m for m in directions if m in seen]
+        fig.legend([seen[m] for m in markers], [directions[m] for m in markers],
+                   loc="outside lower center", ncols=len(markers), frameon=False)
     ax.set_xticks([0, 1], ["Before", "After"])
     ax.set_xlim(-.13, 1.13)
     ax.set_ylim(_limits(pairs.ravel()))
@@ -355,10 +452,10 @@ def _outage(rows, fig, baseline):
         ax.plot(t[indices], y[indices], "o-", color=_BLUE, ms=3.6, lw=1.5)
     if cuts.size:
         ax.legend(frameon=False, loc="upper left")
-    ax.set(xlabel="Elapsed time (h)", ylabel="River temperature (°C)",
+    ax.set(xlabel="Elapsed time (h)", ylabel="Temperature (°C)",
            xlim=_limits(t, .015), ylim=_limits(y, .2))
     ax.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=7, steps=[1, 1.2, 2, 3, 6, 10]))
-    _heading(ax, "Hourly river temperature")
+    _heading(ax, "Temperature over time")
 
 
 def _ecdf(rows, fig, baseline):
@@ -379,7 +476,7 @@ def _ecdf(rows, fig, baseline):
     ax.set(xlabel="Request latency (ms)", ylabel="Fraction of requests at or below latency",
            xlim=(0, right), ylim=(-.02, 1.03))
     ax.yaxis.set_major_formatter(PercentFormatter(1))
-    ax.legend(frameon=False, loc="lower right")
+    _named_legend(ax, ax.lines, frameon=False, loc="lower right")
     _heading(ax, "Empirical latency distributions")
 
 
@@ -409,9 +506,9 @@ def _box(rows, fig, baseline):
                    linewidth=.5, edgecolors="white")
     ax.set_xticks(range(len(groups)), [f"{name}\n(n = {len(g)})" for name, g in groups.items()])
     ax.set_xlim(-.5, len(groups) - .5)
-    ax.set_ylabel("Film thickness (nm)")
+    ax.set_ylabel("Thickness (nm)")
     ax.margins(y=.1)
-    _heading(ax, "Film thickness by deposition process")
+    _heading(ax, "Thickness by process")
 
 
 def _residuals(rows, fig, baseline):
@@ -423,6 +520,9 @@ def _residuals(rows, fig, baseline):
     _require(rank == 2, "Use sufficiently distinct standard concentrations for a linear fit.")
     fitted = design @ beta
     residual = y - fitted
+    # Avoid magnifying numerical noise for a fit exact to working precision.
+    if np.max(np.abs(residual)) <= 16 * np.finfo(float).eps * np.max(np.abs(y)):
+        residual = np.zeros_like(residual)
     ax = fig.subplots()
     _style(ax)
     ax.axhline(0, color=_GRAY, lw=1.2, linestyle="--")
@@ -525,7 +625,7 @@ def _flow(rows, fig, baseline):
         ax.text(x + width / 2, y + .17, name, ha="center", va="center",
                 color=text, fontweight="bold", fontsize=11)
         ax.text(x + width / 2, y - .21, f"n = {counts[name]:,.0f}", ha="center", va="center", color=text)
-    _heading(ax, "Specimen processing workflow")
+    _heading(ax, "Counts by processing stage")
 
 
 def _panels(rows, fig, baseline):
@@ -565,11 +665,266 @@ def _panels(rows, fig, baseline):
     fig.supxlabel("Light intensity (µmol m⁻² s⁻¹)", fontsize=10, color=_INK)
 
 
+def _trajectory(rows, fig, baseline):
+    _unique(rows, "time_min")
+    rows = sorted(rows, key=lambda r: r["time_min"])
+    t = _column(rows, "time_min")
+    points = np.column_stack((_column(rows, "east_m"), _column(rows, "north_m")))
+    _require(len(rows) >= 2 and t[0] >= 0 and np.ptp(points, axis=0).max() > 0,
+             "Supply at least two distinct positions at nonnegative times.")
+    ax = fig.subplots()
+    _style(ax, "both")
+    track = LineCollection(np.stack((points[:-1], points[1:]), axis=1), linewidths=2.8,
+                           cmap="viridis", norm=Normalize(t[0], t[-1]), capstyle="round")
+    track.set_array((t[:-1] + t[1:]) / 2)
+    ax.add_collection(track)
+    for i, marker, name in [(0, "o", "Start"), (-1, "s", "End")]:
+        closed = i == -1 and np.array_equal(points[0], points[-1])
+        ax.plot(*points[i], marker=marker, ms=14 if closed else 9, ls="none", color=track.to_rgba(t[i]),
+                markerfacecolor="none" if closed else track.to_rgba(t[i]),
+                markeredgecolor=_INK, markeredgewidth=1.3, label=name)
+    ax.set_aspect("equal", adjustable="datalim")
+    ax.margins(.09)
+    ax.set(xlabel="East displacement (m)", ylabel="North displacement (m)")
+    bar = fig.colorbar(track, ax=ax, pad=.03, aspect=28)
+    bar.set_label("Elapsed time (min)")
+    bar.outline.set_visible(False)
+    bar.solids.set_rasterized(False)
+    ax.legend(frameon=False, ncols=2, loc="upper left", handlelength=1)
+    _heading(ax, "Trajectory over time")
+
+
+def _correlation(rows, fig, baseline):
+    _unique(rows, "day", "variable")
+    groups = _groups(rows, "variable")
+    days = sorted({r["day"] for r in rows})
+    _require(3 <= len(groups) <= 6 and len(days) >= 3 and all(len(v) == len(days) for v in groups.values()),
+             "Use 3 to 6 variables measured on the same set of at least 3 days.")
+    values = np.array([_column(sorted(v, key=lambda r: r["day"]), "value") for v in groups.values()])
+    _require((np.ptp(values, axis=1) > 0).all(), "Each variable must vary across days.")
+    # Subtract a nearby origin before averaging large, closely spaced values.
+    matrix = np.corrcoef(values - values[:, :1])
+    _require(np.isfinite(matrix).all(), "Rescale the measurements to compute finite correlations.")
+    ax = fig.subplots()
+    n = len(groups)
+    for i, j in zip(*np.tril_indices(n)):
+        r = matrix[i, j]
+        ax.add_patch(Circle((j, i), radius=.47 * sqrt(abs(r)), lw=0,
+                            color="#b6e3dc" if r >= 0 else "#fac6aa"))
+        ax.text(j, i, f"{r:z.2f}", ha="center", va="center", color=_INK, fontsize=10)
+    ax.set(xlim=(-.55, n-.45), ylim=(n-.45, -.55))
+    ax.set_xticks(range(n), list(groups))
+    ax.set_yticks(range(n), list(groups))
+    ax.set_aspect("equal")
+    ax.tick_params(length=0, colors=_INK)
+    for edge in ax.spines.values():
+        edge.set_visible(False)
+    ax.text(.72, .84, "Area ∝ |r|", ha="center", transform=ax.transAxes, color=_GRAY)
+    _heading(ax, f"Pearson correlations across {len(days)} days")
+
+
+def _convergence(rows, fig, baseline):
+    _unique(rows, "method", "step_s")
+    methods = _groups(rows, "method")
+    steps = np.unique(_column(rows, "step_s"))
+    _require(len(methods) == 2 and len(steps) >= 3 and steps[0] > 0 and
+             all(len(group) == len(steps) for group in methods.values()),
+             "Use two methods with the same grid of at least three positive step sizes.")
+    _require((_column(rows, "abs_error") > 0).all(), "Logarithmic axes require strictly positive errors.")
+    _require(np.ptp(np.log(steps)) > 1e-7, "Use more widely separated steps for a log-log fit.")
+    ax = fig.subplots()
+    _style(ax, "both")
+    for (name, data), color, fmt in zip(methods.items(), [_BLUE, _ORANGE], ["o-", "D--"]):
+        errors = _column(sorted(data, key=lambda r: r["step_s"]), "abs_error")
+        slope = np.polyfit(np.log(steps), np.log(errors), 1)[0]
+        ax.loglog(steps, errors, fmt, color=color, ms=7, lw=1.9, markeredgecolor="white",
+                  label=f"{name}  (slope {slope:.2f})")
+    # The workflow keeps text.parse_math off to treat user labels literally.
+    for axis, values in [(ax.xaxis, steps), (ax.yaxis, _column(rows, "abs_error"))]:
+        span = np.ptp(np.log10(values))
+        _require(span == 0 or span > 1e-7, "Use a linear plot for near-constant log data.")
+        if span < 1:
+            axis.set_major_locator(MaxNLocator(nbins=5))
+        elif span < 2.5:
+            axis.set_major_locator(LogLocator(subs=(1, 2, 5)))
+        axis.set_major_formatter(lambda x, _: f"{x:.10g}")
+        axis.set_minor_formatter(NullFormatter())
+    ax.set(xlabel="Time step (s)", ylabel="Absolute error")
+    _named_legend(ax, ax.lines, frameon=False, loc="best")
+    ax.margins(.09)
+    _heading(ax, "Final error versus time step")
+
+
+def _density(rows, fig, baseline):
+    _unique(rows, "tool", "part")
+    tools = _groups(rows, "tool")
+    _require(len(tools) == 2 and all(len(group) >= 5 for group in tools.values()),
+             "Provide two tools with at least five parts each.")
+    samples = [_column(group, "deviation_um") for group in tools.values()]
+    _require(all(np.ptp(v) > 0 for v in samples), "Deviations must vary for each tool.")
+    widths = [np.std(v, ddof=1) * len(v)**(-.2) for v in samples]
+    _require(all(h > 0 and np.isfinite(h) for h in widths), "Deviations must vary for each tool.")
+    lo = min(v.min() - 4*h for v, h in zip(samples, widths))
+    hi = max(v.max() + 4*h for v, h in zip(samples, widths))
+    # Sample the narrowest kernel well while bounding working memory per batch.
+    steps = int(np.ceil((hi - lo) * 8 / min(widths)))
+    _require(steps <= 8192, "Plot these scales separately to resolve narrow kernels.")
+    x = np.linspace(lo, hi, max(512, steps) + 1)
+    ax = fig.subplots()
+    _style(ax)
+    for i, (name, v, h, color, ls) in enumerate(zip(tools, samples, widths, [_TEAL, _ORANGE], ["-", "--"])):
+        y = np.zeros_like(x)
+        for j in range(0, len(v), 128):
+            z = (x[:, None] - v[j:j + 128]) / h
+            y += np.exp(-.5 * z**2).sum(axis=1)
+        y /= len(v) * h * sqrt(2 * np.pi)
+        ax.fill_between(x, 0, y, color=color, alpha=.10, lw=0)
+        ax.plot(x, y, color=color, lw=2, ls=ls, label=f"{name}  (n = {len(v)})")
+        ax.plot(v, np.full(len(v), -.045 - i * .04), "|", ms=7, color=color,
+                transform=ax.get_xaxis_transform(), clip_on=False)
+    ax.tick_params(axis="x", pad=28)
+    ax.set(xlim=(lo, hi), xlabel="Deviation from target (µm)", ylabel="Density (1/µm)")
+    ax.set_ylim(bottom=0)
+    _named_legend(ax, ax.lines[::2], frameon=False)
+    _heading(ax, "Deviations by tool")
+
+
+def _agreement(rows, fig, baseline):
+    _unique(rows, "pair")
+    a, b = _column(rows, "gauge_a_kPa"), _column(rows, "gauge_b_kPa")
+    _require(len(rows) >= 3, "Use at least three independent pairs of readings.")
+    means, delta = (a + b) / 2, b - a
+    bias, sd = delta.mean(), delta.std(ddof=1)
+    tol = 8 * np.finfo(float).eps * max(np.abs(a).max(), np.abs(b).max())
+    _require(np.ptp(delta) > tol and sd > 0, "Use pairs with varying differences to estimate limits of agreement.")
+    lower, upper = bias - 1.96*sd, bias + 1.96*sd
+    ax = fig.subplots()
+    _style(ax, "x")
+    ax.axhspan(lower, upper, color="#ecf5f6", zorder=0)
+    ax.axhline(0, color=_GRAY, lw=1, ls=":")
+    ax.scatter(means, delta, color=_BLUE, s=35, edgecolor="white", lw=.7, zorder=3)
+    for precision in range(3, 16):
+        if len({f"{v:+.{precision}g}" for v in (lower, bias, upper)}) == 3:
+            break
+    for label, value, color, style in [("Upper", upper, _TEAL, "--"), ("Mean", bias, _ORANGE, "-"),
+                                        ("Lower", lower, _TEAL, "--")]:
+        ax.axhline(value, color=color, lw=1.6, ls=style)
+        ax.text(1.02, value, f"{label}  {value:+.{precision}g}", transform=ax.get_yaxis_transform(),
+                va="center", color=color, weight="bold")
+    ax.set(xlabel="Mean of gauges A and B (kPa)", ylabel="Gauge B minus A (kPa)",
+           ylim=_limits(np.r_[delta, lower, upper, 0] if abs(bias) < 8*sd else np.r_[delta, lower, upper]))
+    _heading(ax, f"Limits of agreement for {len(rows)} pressure pairs")
+
+
+def _survey(rows, fig, baseline):
+    _unique(rows, "item")
+    counts = np.column_stack([_column(rows, name) for name in _RATINGS])
+    totals = counts.sum(axis=1)
+    _require(1 <= len(rows) <= 8 and (counts >= 0).all() and (counts % 1 == 0).all() and (totals > 0).all(),
+             "Use 1 to 8 items with nonnegative integer counts and at least one response per item.")
+    shares = counts / totals[:, None]
+    left = -shares[:, 0] - shares[:, 1] - shares[:, 2] / 2
+    ax = fig.subplots()
+    _style(ax, "x")
+    y = np.arange(len(rows))
+    for name, values, color in zip(_RATINGS, shares.T, ["#a73e16", "#ee9b67", "#dce4e9", "#58b4a8", "#00665f"]):
+        ax.barh(y, values, .64, left=left, color=color, label=name.replace("_", " ").capitalize())
+        left = left + values
+    ax.axvline(0, color=_GRAY, lw=.9, ls="--")
+    ax.set_yticks(y, [f"{r['item']}  ({n:.0f})" for r, n in zip(rows, totals)])
+    ticks = np.linspace(-1, 1, 5)
+    ax.set_xticks(ticks, [f"{abs(v):.0%}" for v in ticks])
+    ax.set(ylim=(len(rows)-.5, -.5), xlim=(-1, 1), xlabel="Share of responses per item")
+    ax.tick_params(axis="y", length=0, pad=7)
+    ax.spines["left"].set_visible(False)
+    fig.legend(frameon=False, ncols=5, loc="outside lower center", handlelength=1,
+               columnspacing=1.1, fontsize=9)
+    _heading(ax, "Survey responses by item")
+
+
+def _lorenz(rows, fig, baseline):
+    _unique(rows, "district", "household")
+    groups = _groups(rows, "district")
+    _require(len(groups) == 2 and all(len(g) >= 2 for g in groups.values()),
+             "Use two districts with at least two households each.")
+    ax = fig.subplots()
+    _style(ax, "both")
+    ax.plot([0, 1], [0, 1], color=_GRAY, lw=1.3, ls=":", label="Equal incomes")
+    for (name, group), color, ls in zip(groups.items(), [_TEAL, _ORANGE], ["-", "--"]):
+        income = np.sort(_column(group, "income"))
+        _require(income[0] >= 0 and income[-1] > 0, "Use nonnegative income and a positive total per district.")
+        x = np.linspace(0, 1, len(income) + 1)
+        y = np.r_[0, np.cumsum(income / income[-1])]
+        y /= y[-1]
+        gini = 1 - np.dot(np.diff(x), y[1:] + y[:-1])
+        ax.plot(x, y, color=color, lw=2.2, ls=ls, label=f"{name}  (Gini {max(0., gini):.3f})")
+    ax.set(xlim=(0, 1), ylim=(0, 1), xlabel="Household share, lowest income first", ylabel="Income share")
+    for axis in (ax.xaxis, ax.yaxis):
+        axis.set_major_formatter(PercentFormatter(1))
+    ax.set_aspect("equal")
+    _named_legend(ax, ax.lines, loc="center left", bbox_to_anchor=(1.02, .5), frameon=False)
+    _heading(ax, "Cumulative income shares")
+
+
+def _spectrum(rows, fig, baseline):
+    rows = sorted(rows, key=lambda r: r["time_s"])
+    t, a = _column(rows, "time_s"), _column(rows, "acceleration_m_s2")
+    n = len(t)
+    _require(n >= 8 and t[0] >= 0 and (np.diff(t) > 0).all(), "Use at least eight distinct nonnegative times.")
+    dt = (t[-1] - t[0]) / (n - 1)
+    _require(np.allclose(np.diff(t), dt, atol=0, rtol=1e-6), "Use uniformly spaced samples for the FFT.")
+    frequency = np.fft.rfftfreq(n, dt)
+    amplitude = np.abs(np.fft.rfft(a - a.mean())) / n
+    amplitude[0] = 0.0  # Demeaning removes DC by definition.
+    # Only frequencies with distinct negative-frequency partners are doubled.
+    amplitude[1:(n+1)//2] *= 2
+    top, bottom = fig.subplots(2, 1)
+    for ax in (top, bottom):
+        _style(ax)
+    top.plot(t, a, color=_BLUE, lw=1.4)
+    top.set(xlabel="Time (s)", ylabel="Acceleration (m/s²)", xlim=(t[0], t[-1]))
+    bottom.vlines(frequency, 0, amplitude, color=_TEAL, lw=1.5)
+    bottom.set(xlabel="Frequency (Hz)", ylabel="Amplitude (m/s²)", xlim=(-.5/n/dt, .5/dt + .5/n/dt))
+    bottom.set_ylim(bottom=0)
+    _heading(top, "a   Measured acceleration")
+    title = "b   One-sided amplitude spectrum"
+    if np.ptp(a) > 0:
+        peak = 1 + np.argmax(amplitude[1:])
+        title += f"   ·   Peak at {frequency[peak]:.4g} Hz"
+    _heading(bottom, title)
+
+
+def _schedule(rows, fig, baseline):
+    _unique(rows, "task")
+    rows = sorted(rows, key=lambda r: r["start_min"])
+    groups = _groups(rows, "station")
+    _require(2 <= len(rows) <= 10 and len(groups) <= 3, "Use 2 to 10 tasks and up to three stations.")
+    starts, ends = _column(rows, "start_min"), _column(rows, "end_min")
+    _require((starts >= 0).all() and (ends > starts).all(), "Require 0 <= start_min < end_min.")
+    for group in groups.values():
+        _require(all(a["end_min"] <= b["start_min"] for a, b in zip(group, group[1:])),
+                 "Tasks on one station cannot overlap.")
+    ax = fig.subplots()
+    _style(ax, "x")
+    for station, color, hatch in zip(groups, [_BLUE, _TEAL, _ORANGE], ["", "///", "..."]):
+        y = [i for i, r in enumerate(rows) if r["station"] == station]
+        ax.barh(y, ends[y] - starts[y], .58, left=starts[y], facecolor=color, edgecolor="white",
+                linewidth=0, hatch=hatch, label=station)
+    ax.set_yticks(range(len(rows)), [r["task"] for r in rows])
+    ax.tick_params(axis="y", length=0, pad=7)
+    ax.set(xlim=(0, max(ends)*1.04), ylim=(len(rows)-.6, -1.5), xlabel="Elapsed time (min)")
+    _named_legend(ax, ax.containers, frameon=False, loc="upper left", ncols=len(groups), handlelength=1.4)
+    _heading(ax, "Task schedule by station")
+
+
 _DRAW = {
     "intervals": _intervals, "paired": _paired, "tradeoff": _tradeoff,
     "band": _band, "outage": _outage, "ecdf": _ecdf, "box": _box,
     "residuals": _residuals, "heatmaps": _heatmaps, "kalman": _kalman,
     "flow": _flow, "panels": _panels,
+    "trajectory": _trajectory, "correlation": _correlation, "convergence": _convergence,
+    "density": _density, "agreement": _agreement, "survey": _survey,
+    "lorenz": _lorenz, "spectrum": _spectrum, "schedule": _schedule,
 }
 
 

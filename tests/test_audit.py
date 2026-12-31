@@ -100,10 +100,16 @@ def test_legend_hidden_text_and_annotation_arrows():
     assert any(i["code"] == "text_overlap" and "legend" in i["object"]
                for i in audit_figure(fig))
     label.set_visible(False)
-    ax.annotate("Endpoint", xy=(0.8, 0.2), xytext=(0.1, 0.8), arrowprops={"arrowstyle": "->"})
+    ax.annotate("Endpoint", xy=(0.8, 0.2), xytext=(0.12, 0.28), arrowprops={"arrowstyle": "->"})
     ax.annotate("Outside", xy=(100, 100), annotation_clip=True)
+    # Hiding the text still leaves the framed legend across the diagonal.
+    issues = audit_figure(fig)
+    assert len(issues) == 1 and issues[0]["code"] == "line_overlap"
+    assert "lines[0]" in issues[0]["object"] and "legend" in issues[0]["object"]
+    legend.set_loc("upper right")
     assert audit_figure(fig) == []
     legend.set_visible(False)
+    label.set_position((0.8, 0.8))
     label.set_visible(True)
     assert audit_figure(fig) == []
 

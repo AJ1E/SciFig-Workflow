@@ -34,10 +34,13 @@ jobs:
       - run: python tools/catalog.py --check
       - run: python skills/verify.py
       - run: scifig-workflow gallery --case heatmaps --out figures
-      - run: scifig-workflow check figures/heatmaps/figure.pdf --width-mm 182
+      - run: scifig-workflow verify figures/heatmaps
+      - run: scifig-workflow diagnose figures/heatmaps/data.csv
+      - run: scifig-workflow check figures/heatmaps/figure.pdf --width-mm 182 --profile ieee
 
       - name: Check optional Classic wheel resources
         if: matrix.python == '3.11'
         run: |
-          python -m build --wheel classic
+          python -m build classic
+          python -c "import tarfile, pathlib; names = {pathlib.PurePosixPath(n).name for n in tarfile.open(next(pathlib.Path('classic/dist').glob('*.tar.gz'))).getnames()}; assert {'README.md', 'README.zh-CN.md', 'LICENSE'} <= names"
           python -c "from pathlib import Path; from zipfile import ZipFile; files = ZipFile(next(Path('classic/dist').glob('*.whl'))).namelist(); assert sum(f.endswith('/template.py') for f in files) == 48 and sum(f.endswith('.mplstyle') for f in files) == 11"

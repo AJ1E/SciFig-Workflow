@@ -9,10 +9,19 @@
   "input_sha256": "8f73491f87d44d2604f3b294d0fb54b9b6ee60814b6eb02922bdfd37e3bb91df",
   "input": "data.csv",
   "script": "cases.py",
-  "script_sha256": "a3a2821a3598a0f1a4290f02c74095603e4783b0edbe1df7af658986d5c8e335",
+  "script_sha256": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
   "python": "3.12.10",
+  "schema": 2,
+  "sources": {
+    "workflow.py": "938f64ada640cbbe871f1668ff1c1b6cf564105d5782048173223eaf2aea18d2",
+    "cases.py": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
+    "themes.json": "4bc750cea9929d44bc39db1e476157044f1704fc19a98ef1390e5d3e06839681",
+    "info.py": "0db621ba973923f730a7bb275578f487af4b41befd3b6691389a48a613395e9a",
+    "audit.py": "e5c97c506f4ecfb207937cb30f9cb5db4049e588feb6aac67b1f333caa9cabe4",
+    "provenance.py": "c6aa86e3f7f4ddd3468547a57a5e0386fc9bd3e573212d5ac287a000d511a61f"
+  },
   "versions": {
-    "scifig-workflow": "0.1.0",
+    "scifig-workflow": "0.2.0",
     "matplotlib": "3.11.2",
     "numpy": "2.6.0",
     "Pillow": "13.0.0",
@@ -27,10 +36,10 @@
   "files": {
     "baseline.png": "9e2194e6bd1f9416a4f8ea1021d7c9d9eb9446c44f20548754ed3dc9da4a3a23",
     "data.csv": "8f73491f87d44d2604f3b294d0fb54b9b6ee60814b6eb02922bdfd37e3bb91df",
-    "figure.pdf": "b16ed92d7a9d8c844cb54473690417725a4e7d7bea9bb46ab16be470b286e79e",
-    "figure.png": "6bd7c82e50ccc70c0b67696996604a528aac17a2860fd6c6e4edf13b32779782",
-    "figure.svg": "611db0d8be9ee2a2dc9a59961cd62fe881b7332b7615cc7203bc1efea18dfcf3",
-    "outlined.svg": "56ec281ced9d01fbf5b3ea58d695000408163d19efa454891cedaa365ba764e1",
-    "thumb.png": "fd4d9368621a4649fc27632865ca92dec3b2c165676678455eaa838ddfce3650"
+    "figure.pdf": "68a06130a9a6b3de9696c163556caf8db4b9e86b28c8759f6e9a601b4dd02260",
+    "figure.png": "a75a8d9ba4e1570305ea2d9d21a51b400e61512f4decde447df7f54ea3ae7f83",
+    "figure.svg": "9937e10ea4671851f7459280f64d0ae6c7890ae5234c5cb3b22c685b67153ee0",
+    "outlined.svg": "96b31ff180fbd1ecd6a5895ec7f5c38d1a4f7fa7dca13d4f942ba412bf0f72c5",
+    "thumb.png": "51028a1182365a7b773d4f706d2f42e7d8fbd631c51f444b98b690d6a418fee3"
   }
 }

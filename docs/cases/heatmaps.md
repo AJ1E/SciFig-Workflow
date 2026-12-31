@@ -1,6 +1,6 @@
 # Where and when do temperature anomalies differ?
 
-[Gallery](../gallery.md) · [Compare styles](../comparison.md#heatmaps) · [Installation](../install.md) · [简体中文](heatmaps.zh-CN.md)
+[Gallery](../gallery.md) · [Compare styles](../comparison.md#heatmaps) · [Grayscale proof](../accessibility.md) · [Installation](../install.md) · [简体中文](heatmaps.zh-CN.md)
 
 **Shared-scale heatmaps** · Aquatic science · `heatmaps`
 

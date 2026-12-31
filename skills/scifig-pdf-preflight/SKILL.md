@@ -1,6 +1,6 @@
 ---
 name: scifig-pdf-preflight
-description: "Check PDF, SVG or PNG dimensions, font evidence and effective image resolution before submission. 检查 PDF、SVG 或 PNG 的放置尺寸、字体证据与有效分辨率。"
+description: "Check PDF, SVG, PNG or TIFF dimensions, font evidence and effective image resolution before submission. 检查 PDF、SVG、PNG 或 TIFF 的放置尺寸、字体证据与有效分辨率。"
 ---
 
 # Inspect an exported file at placement size

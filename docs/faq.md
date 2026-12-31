@@ -43,4 +43,6 @@ For completed checks and renders, exit code `0` allows warnings and manual revie
 
 Keep the input CSV, code version, manifest, actual command and font details together. The manifest records a hash of the input bytes. Changing line endings can change it. Replay instructions for user input use a placeholder such as `MY.csv`. Supply your own path and a fresh output directory. Font and library changes can affect rendering.
 
-User CSV files stay outside the generated bundle. Manifests can still contain column names, titles, axis labels and diagnostic text. Review every file before sharing, including thumbnails and editable SVG text. The default gallery writes synthetic data. Reusing its directory for private data can leave the earlier `data.csv` in place.
+User CSV files stay outside the generated bundle. Manifests can still contain column names, titles, axis labels and diagnostic text. Review every file before sharing, including thumbnails and editable SVG text. The default gallery writes synthetic data. If the case directory contains `data.csv`, choose a new output root before supplying your own table.
+
+From 0.2, add `--strict` to `plot`, `gallery` or `check` to return 1 for warnings as well. Manual items still require judgment. `verify` returns 1 for input, export, code or version mismatches. See the [tutorial](tutorial.md).

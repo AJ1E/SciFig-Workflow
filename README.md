@@ -13,7 +13,7 @@ Turn a CSV into an editable scientific figure and check it at the size readers w
 With Python 3.11+ in a [fresh virtual environment](docs/install.md), run
 
 ```sh
-git clone https://github.com/AJ1E/SciFig-Workflow.git
+git clone --branch v0.2.0 https://github.com/AJ1E/SciFig-Workflow.git
 cd SciFig-Workflow
 python -m pip install .
 scifig-workflow gallery --case paired --out figures
@@ -27,15 +27,17 @@ Start with [ten rows](src/scifig_workflow/sample.csv). Map column names directly
 
 ```sh
 scifig-workflow sample example.csv
+scifig-workflow diagnose example.csv --x minute --y temperature_C --group site
 scifig-workflow plot example.csv --x minute --y temperature_C --group site --xlabel "Time (min)" --ylabel "Temperature (°C)" --width-mm 88.9 --out out
-scifig-workflow check out/figure.pdf --width-mm 88.9
+scifig-workflow verify out --input example.csv
+scifig-workflow check out/figure.pdf --width-mm 88.9 --profile ieee
 ```
 
 [Change labels, units, groups and intervals](docs/tutorial.md) · [Interpret the checks](docs/checks.md) · [Troubleshooting](docs/faq.md)
 
 ## Find a figure
 
-These [12 worked examples](docs/gallery.md) use deterministic synthetic data. Each page links to the table, plotting code and downloadable files.
+These [21 worked examples](docs/gallery.md) use deterministic synthetic data. Each page links to the table, plotting code and downloadable files.
 
 | [Learning across eight trials](docs/cases/band.md) | [Seasonal temperature anomalies](docs/cases/heatmaps.md) |
 | :--- | :--- |
@@ -49,6 +51,10 @@ These [12 worked examples](docs/gallery.md) use deterministic synthetic data. Ea
 | :--- | :--- |
 | [![Fixed and adaptive filters during a noisy interval](gallery/kalman/thumb.png)](docs/cases/kalman.md) | [![An arch in the residuals suggests curvature](gallery/residuals/thumb.png)](docs/cases/residuals.md) |
 
+| [Do the gauges agree?](docs/cases/agreement.md) | [How do riders rate transit?](docs/cases/survey.md) |
+| :--- | :--- |
+| [![Differences between pressure gauges and limits of agreement](gallery/agreement/thumb.png)](docs/cases/agreement.md) | [![Five rating shares centered on neutral responses](gallery/survey/thumb.png)](docs/cases/survey.md) |
+
 ## Same observations, different questions
 
 | Matplotlib baseline | SciFig redraw |
@@ -57,7 +63,15 @@ These [12 worked examples](docs/gallery.md) use deterministic synthetic data. Ea
 
 Both show all 24 observations on identical axes. Both connect each pair. Orange triangles highlight the **two of twelve** participants who got slower. In the [interval example](docs/comparison.md), the redraw adds six numerical estimates and bounds for precise lookup. These are four controlled reconstructions on synthetic inputs. No historical adoption claim is implied.
 
+| Read from the axis | Look up the endpoints |
+| :--- | :--- |
+| [![Six differences in event rates with intervals](assets/intervals-before.png)](gallery/intervals/baseline.png) | [![An estimate and both endpoints in percentage points for each row](gallery/intervals/thumb.png)](gallery/intervals/figure.png) |
+
+[All four redraws](docs/comparison.md) · [Single-column legends across versions](docs/styles.md) · [Type size in a manuscript](docs/placement.md)
+
 ## Go further
+
+- Explore the [research behind the choices](docs/research.md), [upstream tools and licenses](docs/upstream.md) and [validation limits](docs/validation.md).
 
 - Rebuild all cases with `scifig-workflow gallery --out figures`. The [Python API](docs/tutorial.md) uses the same renderer.
 - For 48 additional templates, 11 themes and domain modules see [Classic](classic/README.md). Install it separately. Many templates use Chinese labels and require a compatible font.

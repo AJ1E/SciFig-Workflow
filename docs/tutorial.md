@@ -8,7 +8,9 @@ Start in an empty working directory with your environment active. Each command f
 
 ```sh
 scifig-workflow sample weather.csv
+scifig-workflow diagnose weather.csv --x minute --y temperature_C --group site
 scifig-workflow plot weather.csv --x minute --y temperature_C --group site --xlabel "Time (min)" --ylabel "Temperature (°C)" --width-mm 90 --out weather
+scifig-workflow verify weather --input weather.csv
 ```
 
 Open `weather/figure.png`. The blue North line stops at minute 5 and resumes at 15. The row `10,,North` keeps the observation time and leaves the temperature empty. Deleting that row would connect the two points across the gap. South has a value at minute 10 and stays continuous.
@@ -83,3 +85,30 @@ scifig-workflow gallery --case band --seed 42 --out examples
 ```
 
 Open `examples/band/data.csv` to see individual trials and `examples/band/figure.pdf` to see their mean ±1 sample SD by epoch. To substitute trials, save an edited copy as `trials.csv` and run `scifig-workflow gallery --case band --input trials.csv --out my_results`. Follow the [band case's input rules](cases/band.md). Explore the [gallery](gallery.md) or [compare styles on identical data](comparison.md).
+
+## 6. Diagnose a table and verify the exports
+
+`diagnose` counts empty cells, finite numbers, distinct nonempty values and exact duplicate rows. It never deletes or sorts observations. Supply both `--x` and `--y` to check numeric order within each group. Add `--unit participant` when `participant` is the **ID of a sampling unit**. Give physical units separately in axis labels. Header hints about time, row numbers and summaries are heuristics. Confirm the design before connecting observations or calculating uncertainty. With only a group mean, show the estimate. Do not reconstruct individual points or invent bounds.
+
+```sh
+scifig-workflow diagnose examples/band/data.csv --x epoch --y accuracy_pct --unit trial
+scifig-workflow verify examples/band
+scifig-workflow verify voltage --input readings.csv
+```
+
+Repeated trial IDs mean 408 rows describe eight trajectories. Use the [band analysis](cases/band.md) for their pointwise mean and sample SD. The `--unit` option does not regroup or average rows. On the earlier sensor example, change one temperature in a **copy** of `weather.csv` and pass the copy to `verify weather --input`. The old outputs now have a different input hash. Rebuild under a new name.
+
+Version 2 manifests record input bytes by SHA-256, the main script, rendering and audit sources, environment versions and export hashes. `verify` checks an existing **trusted** manifest. It reports missing or changed files and version drift, returns 1 for mismatches and never runs the recorded command. It cannot authenticate the manifest, check edits to descriptive fields, recover data from a hash or guarantee identical fonts and operating systems. Rebuild pre-0.2 bundles in a fresh directory. In Python, import `diagnose` and `verify` from `scifig_workflow`.
+
+## 7. Use one table in two fields
+
+Save the [synthetic monitoring table](../examples/microclimate.csv) as `microclimate.csv`. Two identical instruments with active cooling record air temperature and instantaneous power at two sites. Inspect temperature over time, then power against temperature.
+
+```sh
+scifig-workflow plot microclimate.csv --x hour --y air_C --group site --xlabel "Local time (h)" --ylabel "Air temperature (°C)" --width-mm 88.9 --out climate
+scifig-workflow diagnose microclimate.csv --x air_C --y power_W --group site
+scifig-workflow plot microclimate.csv --kind scatter --x air_C --y power_W --group site --xlabel "Air temperature (°C)" --ylabel "Input power (W)" --width-mm 88.9 --out power
+scifig-workflow verify power --input microclimate.csv
+```
+
+At 14:00 the roof is 31 °C and the garden is 27 °C. Air temperature falls in the last record for each site. A line using temperature as x fails at record 5. Scatter preserves the observed pairs. At 25 °C the roof instrument uses 22 W and the garden instrument 21 W at different times. Ten readings do not imply ten independent trials, a causal effect or a measurement of energy in Wh.

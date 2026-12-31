@@ -18,7 +18,7 @@ Look for curvature or changes in spread after a straight-line calibration. To ch
 
 ## What the figure shows
 
-Observed response minus fitted response, plotted against fitted response in millivolts. Fit one ordinary least squares line with an intercept to response versus standard concentration. Subtract each prediction from the corresponding observation.
+Observed response minus fitted response, plotted against fitted response in millivolts. Fit one ordinary least squares line with an intercept to response versus standard concentration. Subtract each prediction from the corresponding observation. Display an exact fit as zero when all residuals are within 16 machine epsilons of the response scale.
 
 ## Reproduce the example
 

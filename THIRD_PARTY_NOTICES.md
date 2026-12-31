@@ -1,7 +1,7 @@
 # Notices
 
 The Python distribution depends on Matplotlib (PSF-based Matplotlib license),
-NumPy (BSD-3-Clause), Pillow (HPND) and pypdf (BSD-3-Clause). Installers fetch
+NumPy (BSD-3-Clause), Pillow (MIT-CMU in 13.0.0, historically HPND) and pypdf (BSD-3-Clause). Installers fetch
 these independently. Their source and licenses stay with their distributions.
 The synthetic tables and designs in the gallery are original demonstrations.
 The figures use Matplotlib's DejaVu Sans. PDFs embed subsets and outlined

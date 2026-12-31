@@ -1,0 +1,11 @@
+hour,site,air_C,power_W
+8,Roof,21,18
+10,Roof,25,22
+12,Roof,29,29
+14,Roof,31,33
+16,Roof,28,27
+8,Garden,20,17
+10,Garden,23,19
+12,Garden,26,23
+14,Garden,27,24
+16,Garden,25,21

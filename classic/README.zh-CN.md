@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-可独立安装的 Python 科研绘图工具。发行包名为 **scifig-workflow-classic 3.1.0.post1**，导入名为 **scifig**（模块版本 3.1.0），命令为 **scifig-classic**。建议使用单独的虚拟环境，避免与其他同名模块冲突。
+可独立安装的 Python 科研绘图工具。发行包名为 **scifig-workflow-classic 3.1.0.post2**，导入名为 **scifig**（模块版本 3.1.0），命令为 **scifig-classic**。建议使用单独的虚拟环境，避免与其他同名模块冲突。
 
 ## 生成第一张图
 
