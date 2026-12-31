@@ -7,11 +7,11 @@ Use Git and Python 3.11 or newer with `venv` and pip. The steps below install th
 ## Get the source
 
 ```sh
-git clone https://github.com/AJ1E/SciFig-Workflow.git
+git clone --branch v0.2.0 https://github.com/AJ1E/SciFig-Workflow.git
 cd SciFig-Workflow
 ```
 
-For the first release, add `--branch v0.1.0` after `git clone`. If you already downloaded the source, open the project directory containing the top-level `pyproject.toml` and skip the clone.
+To reproduce the first release, substitute `v0.1.0` for the tag. If you already downloaded the source, open the project directory containing the top-level `pyproject.toml` and skip the clone.
 
 ## Choose your shell
 
@@ -42,7 +42,7 @@ python -I -m scifig_workflow --version
 scifig-workflow list
 ```
 
-Tag `v0.1.0` reports `0.1.0`. The list shows 12 cases and the themes `paper`, `mono` and `talk`. For a missing command or an unexpected version, use the [environment diagnostic](faq.md). In a new terminal, repeat just the activation step before running the [CSV tutorial](tutorial.md).
+Tag `v0.2.0` reports `0.2.0`. The list shows 21 cases and the themes `paper`, `mono` and `talk`. For a missing command or an unexpected version, use the [environment diagnostic](faq.md). In a new terminal, repeat just the activation step before running the [CSV tutorial](tutorial.md).
 
 The optional [Classic distribution](../classic/README.md) has its own installation instructions. The workflow and gallery work independently of it.
 

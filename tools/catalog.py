@@ -181,7 +181,7 @@ CASES = {
         ("Enter the raw concentration and signal for each reading. The script fits the line again on the supplied rows.",
          "逐次填写原始浓度和信号。脚本根据输入的各行数据重新拟合直线。"),
         "横轴为拟合响应，纵轴为实测响应减拟合响应，单位均为毫伏。",
-        "以标准浓度为自变量、实测响应为因变量，拟合一条含截距的普通最小二乘直线。每个观测值减去对应预测值得到残差。",
+        "以标准浓度为自变量、实测响应为因变量，拟合一条含截距的普通最小二乘直线。每个观测值减去对应预测值得到残差。若全部残差的绝对值均不超过最大绝对响应值乘以机器精度的 16 倍，按精确拟合显示为零。",
     ),
     "heatmaps": Case(
         ("Shared-scale heatmaps", "共用色标的热图"),
@@ -259,13 +259,186 @@ CASES = {
         "各光照水平下单株的叶绿素与生物量测量值以及相应的算术均值。",
         "按光照水平分组，分别计算两项指标的均值。两个子图使用相同的光照横轴，空心圆代表单株测量值，连线上的菱形代表均值。",
     ),
+    "trajectory": Case(
+        ("Time-colored trajectory", "时间着色轨迹图"),
+        ("Oceanography", "海洋学"),
+        ("Where did the drifter loop back?", "漂流浮标在哪里绕回原路？"),
+        ("Over 120 minutes the drifter traces two loops while drifting east. A circle marks the start and a square marks the end.",
+         "120 分钟内，浮标向东漂移，途中绕出两个环。圆点表示起点，方形表示终点。"),
+        ("Trace one moving object in a local plane with the same length scale on both axes.",
+         "在局部平面上追踪单个物体，横纵轴采用相同的长度比例。"),
+        ("For longitude and latitude, project the coordinates to a suitable local metric grid first.",
+         "经纬度数据请先投影到适用的局部米制坐标系。"),
+        ("Straight segments connect fixes even across long gaps. A crossing can represent visits at very different times. Inspect timestamps before inferring speed.",
+         "相邻定位点以直线相连，即使间隔很长也会连线。交叉点可能来自相隔很久的两次经过。推算速度前请检查时间戳。"),
+        ("Use unique nonnegative elapsed minutes `time_min` and signed meter offsets `east_m` and `north_m`. Include at least two distinct positions.",
+         "经过时间 `time_min` 以分钟计，非负且唯一。向东和向北的位移 `east_m`、`north_m` 均以米计，允许负值。至少提供两个不同的位置。"),
+        ("Use one origin for all fixes. Split the track at outages before plotting if the gaps matter.",
+         "所有定位点使用相同原点。若中断时段会影响判断，请先拆分轨迹再绘图。"),
+        "以相同空间比例显示向东和向北的位移，单位为米。",
+        "按经过时间排序，以直线连接相邻位置，颜色对应两次定位的中间时刻。起点用圆点标记，终点用方形标记。",
+    ),
+    "correlation": Case(
+        ("Correlation matrix", "相关矩阵图"),
+        ("Meteorology", "气象学"),
+        ("Which weather variables move together?", "哪些气象变量同步变化？"),
+        ("Across 80 days, temperature correlates positively with sunshine at 0.87 and negatively with humidity at −0.91.",
+         "80 天中，气温与日照呈正相关，相关系数为 0.87。气温与湿度呈负相关，相关系数为 −0.91。"),
+        ("Scan pairwise linear associations among continuous variables recorded on the same days.",
+         "查看同一批日期中各连续变量之间的线性相关程度。"),
+        ("For curved associations or influential outliers, inspect scatter plots as well.",
+         "若怀疑存在曲线关系或影响较大的异常点，请同时查看散点图。"),
+        ("The diagonal is self-correlation. Seasonality can produce strong correlations even without a direct causal link.",
+         "对角线是变量与自身的相关系数。即使没有直接因果关系，季节性也可能带来很强的相关性。"),
+        ("Use one row per `day` and `variable` with a numeric `value`. Give 3–6 variables on the same set of at least three days. Each variable must vary.",
+         "每个日期 `day` 和变量 `variable` 的组合对应一条数值 `value`。填写 3 至 6 个变量，覆盖相同的至少 3 天，每个变量须有变化。"),
+        ("Keep units consistent within variables. The example uses sunshine hours, temperature in °C, relative humidity in percent, wind speed in m/s and pressure in hPa.",
+         "同一变量使用一致的单位。示例记录日照时数、气温（°C）、相对湿度（%）、风速（m/s）及气压（hPa）。"),
+        "逐日气象观测值的 Pearson 相关系数。",
+        "按日期对齐变量。将两个中心化向量的内积除以它们的长度之积。只画下三角，圆面积与系数绝对值成正比，数字保留两位小数。",
+    ),
+    "convergence": Case(
+        ("Log–log error plot", "双对数误差图"),
+        ("Numerical analysis", "数值分析"),
+        ("How quickly does error fall as the step shrinks?", "步长缩小时，误差下降得多快？"),
+        ("Across eight time steps, Euler has a fitted log–log slope of 1.02 and midpoint has a slope of 2.04.",
+         "在 8 种时间步长下，欧拉法的双对数拟合斜率为 1.02，中点法为 2.04。"),
+        ("Estimate an empirical convergence order over a specified grid of step sizes.",
+         "在给定的步长范围内估计经验收敛阶。"),
+        ("For zero errors or signed residuals, choose a scale that includes zero.",
+         "误差含零或需要保留正负号时，请选择能显示零点的坐标轴。"),
+        ("Roundoff and coarse steps can distort the fitted slope. The lines join measurements. A fitted slope alone cannot prove the theoretical order.",
+         "舍入误差和过大的步长都会影响拟合斜率。图中折线连接各次测量值，仅凭斜率无法证明理论收敛阶。"),
+        ("Use two `method` names, each with one positive `abs_error` for each of the same three or more positive time steps `step_s` in seconds.",
+         "填写 2 个方法名 `method`，两者使用相同的至少 3 个正步长 `step_s`（秒）。每个方法在每个步长下填写一个正的绝对误差 `abs_error`。"),
+        ("Keep the final time and reference solution fixed. The example solves y′ = −ky with y(0) = 1 and a shared seeded rate k.",
+         "保持终止时间和参考解一致。示例求解 y′ = −ky，初值 y(0) = 1，两个方法共用由随机种子确定的衰减率 k。"),
+        "各方法在相同终止时刻的绝对误差及双对数坐标下的经验斜率。",
+        "按步长绘制误差。对全部步长的对数和误差的对数进行带截距的普通最小二乘拟合。示例对指数衰减方程积分一秒，再与精确解比较。",
+    ),
+    "density": Case(
+        ("Density plot with rugs", "带观测刻线的密度图"),
+        ("Manufacturing", "制造工程"),
+        ("Which tool shows two clusters of deviations?", "哪把刀具的加工偏差出现两个峰？"),
+        ("Each tool has 90 parts. Tool A shows one peak below target. Tool B shows two peaks above target.",
+         "每把刀具各加工 90 个零件。刀具 A 的峰在目标值以下，刀具 B 在目标值以上出现两个峰。"),
+        ("Compare the shape of continuous signed measurements. Each tick below the axis marks a part.",
+         "比较有正负之分的连续测量值的分布形态。横轴下方每条刻线表示一个零件。"),
+        ("For bounded measurements near a hard limit, use an empirical distribution or a boundary-aware estimator.",
+         "数据靠近物理边界时，请用经验分布或经过边界校正的估计方法。"),
+        ("Changing bandwidth can merge or split peaks. Each curve integrates to one over the real line. Read probabilities from areas, even when a peak exceeds one.",
+         "带宽变化可能使峰合并或分裂。每条曲线在整个实轴上的积分为 1。即使峰高超过 1，概率也应通过面积读取。"),
+        ("Use two `tool` names. Each needs five or more unique `part` IDs and varying signed deviations `deviation_um` in micrometers.",
+         "使用 2 个刀具名 `tool`。每把刀具至少填写 5 个唯一的零件编号 `part` 及对应的有符号偏差 `deviation_um`（微米），各组内的偏差须有变化。"),
+        ("Subtract target size from measured size. Plot separately if the shared range exceeds 1,024 times the smaller bandwidth.",
+         "用实测尺寸减去目标尺寸。若绘图总跨度超过较小带宽的 1,024 倍，请拆分绘制。"),
+        "各刀具的尺寸偏差采用高斯核密度估计，并附观测刻线。",
+        "对以每个观测值为中心、面积为 1 的高斯核取平均。每组采用 Scott 带宽，即样本标准差乘以样本量的 −1/5 次幂。每组极值向外延伸 4 个带宽后取两个范围的并集。",
+    ),
+    "agreement": Case(
+        ("Bland–Altman plot", "Bland–Altman 一致性图"),
+        ("Metrology", "计量学"),
+        ("How far apart are paired pressure readings?", "两只压力表的配对读数相差多少？"),
+        ("Across 64 pairs, gauge B reads 1.29 kPa higher on average. The limits of agreement are about −0.84 and +3.41 kPa.",
+         "64 对读数中，压力表 B 平均高出 1.29 kPa。一致性界限约为 −0.84 至 +3.41 kPa。"),
+        ("Assess two methods in the same units when independent paired differences are approximately normal with stable spread and bias.",
+         "两种方法采用相同单位，且各对差值相互独立、近似正态、离散程度和偏倚稳定时，可评估一致性。"),
+        ("Repeated pairs per unit need a method that accounts for within-unit dependence.",
+         "同一对象有多对测量值时，应采用能处理对象内相关性的方法。"),
+        ("The limits describe individual differences. They give no confidence interval for the bias. Decide acceptable tolerances before judging interchangeability.",
+         "一致性界限描述单次配对差值的范围，不能用作偏倚的置信区间。判断能否互换前应先确定可接受的误差范围。"),
+        ("Use at least three unique `pair` IDs and paired readings `gauge_a_kPa`, `gauge_b_kPa` in kPa. Differences must vary.",
+         "至少填写 3 个不同的配对编号 `pair` 及同一条件下的读数 `gauge_a_kPa`、`gauge_b_kPa`（kPa）。各对差值须有变化。"),
+        ("Match readings at the same pressure. Keep the instrument order fixed. Small samples yield uncertain limits.",
+         "匹配相同压力下的读数，保持仪器顺序一致。小样本估计的一致性界限有较大不确定性。"),
+        "Bland–Altman 图展示平均差值及近似 95% 一致性界限，单位为 kPa。",
+        "横轴为 A 和 B 的平均值，纵轴为 B 减 A。差值均值加减差值样本标准差的 1.96 倍得到上下界限。偏差绝对值达到差值样本标准差的 8 倍时，放大差值所在范围。",
+    ),
+    "survey": Case(
+        ("Diverging Likert bars", "发散式李克特条形图"),
+        ("Transport surveys", "交通调查"),
+        ("Which service features draw the most agreement?", "哪些服务项目最受乘客认可？"),
+        ("Of 300 responses per item, 229 agree or strongly agree about stop access. Seat availability has only 74 favorable responses.",
+         "每项收到 300 份回答。229 人认可或非常认可站点可达性，座位供应仅获 74 份正面评价。"),
+        ("Compare the full response mix for several positively worded statements on one five-point scale.",
+         "在同一五级量表上，比较多个正向陈述的完整回答分布。"),
+        ("Weighted survey estimates require appropriate weights and design-based uncertainty calculations.",
+         "复杂抽样调查的推断需要适当加权，并按调查设计计算不确定性。"),
+        ("The dashed line bisects neutral responses. The distance from zero to the right edge includes half of neutral. Add the two green segment widths to get agreement.",
+         "虚线平分中立选项。从零线到右端包含一半中立回答，应将最右侧两段的宽度相加得到认可比例。"),
+        ("Use 1–8 unique `item` names and nonnegative integer counts for `strongly_disagree`, `disagree`, `neutral`, `agree` and `strongly_agree`. Each row must have at least one response.",
+         "填写 1 至 8 个不同的题项名 `item`。五档人数 `strongly_disagree`、`disagree`、`neutral`、`agree`、`strongly_agree` 均为非负整数。每题至少有一份回答。"),
+        ("Align direction across items and report missing responses separately. Use one response per passenger per item.",
+         "统一题项的计分方向，单独报告缺失回答。每位乘客每题只计一次。"),
+        "每个交通服务题项的五档回答比例，括号内为总回答数。",
+        "五档人数分别除以该行总数。中立段的中点与零线对齐，不认可置于左侧，认可置于右侧。每条横条总宽度为 100 个百分点。",
+    ),
+    "lorenz": Case(
+        ("Lorenz curves", "洛伦兹曲线"),
+        ("Economics", "经济学"),
+        ("Which district has more concentrated income?", "哪个地区的收入更集中？"),
+        ("The East curve bows farther below equality. Its Gini coefficient is 0.528, compared with 0.192 for West.",
+         "东区曲线向下偏离均等线的幅度更大。东区基尼系数为 0.528，西区为 0.192。"),
+        ("Compare relative income concentration among equally weighted households.",
+         "比较各户等权时的相对收入集中程度。"),
+        ("For unequal survey weights or negative incomes, use an estimator that handles those features explicitly.",
+         "调查权重不等或存在负收入时，应选用明确处理这些情况的估计方法。"),
+        ("A larger Gini indicates greater inequality but says nothing about mean income. If curves cross, compare specific shares as well.",
+         "基尼系数较大表示收入更不均，不能据此判断平均收入水平。若曲线交叉，还需比较具体分位的收入份额。"),
+        ("Use two `district` names and at least two unique `household` IDs per district. Enter nonnegative `income` with a positive total per district.",
+         "使用 2 个地区名 `district`，每区至少填写 2 个不同的家庭编号 `household`。收入 `income` 须非负，且各区收入总和须为正。"),
+        ("Use the same income definition and accounting period. Keep zero-income households in the denominator.",
+         "统一收入定义和核算周期。收入为零的家庭也要计入家庭总数。"),
+        "各地区的经验洛伦兹曲线和未经小样本校正的基尼系数。",
+        "在各区内按收入递增排序，从原点开始绘制家庭累计占比与收入累计占比的关系。用梯形法计算曲线下面积，1 减去面积的两倍即基尼系数。",
+    ),
+    "spectrum": Case(
+        ("Waveform and spectrum", "波形与频谱图"),
+        ("Vibration analysis", "振动分析"),
+        ("Which frequencies dominate the vibration?", "哪些频率主导了振动？"),
+        ("A one-second record sampled at 256 Hz has a dominant peak at 12 Hz and a smaller peak at 36 Hz.",
+         "这段 1 秒的振动记录采样率为 256 Hz。主峰在 12 Hz，较小的峰在 36 Hz。"),
+        ("Identify periodic components in a uniformly sampled, approximately stationary signal.",
+         "从等间隔采样且近似平稳的信号中识别周期成分。"),
+        ("For frequency changes over time, consider a spectrogram. Verify anti-alias filtering at acquisition.",
+         "若频率随时间变化，可考虑时频图。请确认采样时采用了适当的抗混叠滤波。"),
+        ("The plotted heights are peak amplitudes. Off-bin tones spread across frequencies with the rectangular window. A bin maximum can underestimate the true amplitude.",
+         "纵轴为峰值幅度。矩形窗下，频率不落在离散频点上的分量会产生频谱泄漏，最高频点可能低估真实幅度。"),
+        ("Use at least eight distinct nonnegative times `time_s` in seconds and signed accelerations `acceleration_m_s2` in m/s².",
+         "提供至少 8 个不同的非负时间 `time_s`（秒）及有符号加速度 `acceleration_m_s2`（m/s²）。"),
+        ("Keep intervals within one part per million of the mean interval. Use one uninterrupted record and retain full timestamp precision.",
+         "各采样间隔相对平均间隔的偏差不超过百万分之一。使用一段连续记录，并保留时间戳精度。"),
+        "原始加速度与单边峰值幅度谱，单位均为 m/s²。",
+        "按时间排序。频谱计算时减去样本均值，取实输入快速傅里叶变换的模并除以样本数。除直流项和可能存在的奈奎斯特频点外，其余幅度加倍。使用矩形窗，不补零。",
+    ),
+    "schedule": Case(
+        ("Gantt chart", "甘特图"),
+        ("Production planning", "生产计划"),
+        ("Which assembly tasks run in parallel?", "哪些装配任务同时进行？"),
+        ("Seven tasks span 82 minutes. Frame cutting, board flashing and sensor checks overlap from minute 10 until minute 19.",
+         "7 项任务历时 82 分钟。第 10 分钟至第 19 分钟，框架切割、电路板烧录和传感器检查并行。"),
+        ("Show planned work across stations that each handle one task at a time.",
+         "展示多个工位的任务排期，每个工位一次只能处理一项任务。"),
+        ("For critical path analysis, supply explicit dependencies and use a scheduling model.",
+         "分析关键路径时需明确任务依赖关系，并采用相应的调度模型。"),
+        ("Parallel bars describe timing. They cannot confirm that staffing and shared equipment are sufficient.",
+         "并行条形反映时间上的重叠，无法据此确认人员和共享设备是否充足。"),
+        ("Provide 2–10 unique `task` names across up to three `station` names. Enter nonnegative `start_min` and strictly later `end_min` in elapsed minutes.",
+         "填写 2 至 10 个唯一的任务名称 `task`，工位名 `station` 最多 3 个。开始时间 `start_min` 非负，结束时间 `end_min` 必须更晚，单位均为经过的分钟数。"),
+        ("Use one clock origin. A station may start a new task exactly when the previous task ends.",
+         "使用统一计时起点。同一工位可在前一项任务结束的时刻开始下一项任务。"),
+        "各装配任务计划开始和结束的时间，单位为分钟。",
+        "按开始时间排序，检查同一工位的任务是否互相冲突。每条横条从开始延伸到结束，颜色和图案区分工位。",
+    ),
 }
 
 GROUPS = [
-    ("groups", ("Compare groups", "比较组间差异"), ("intervals", "paired", "box")),
-    ("time", ("Follow change over time", "追踪时间变化"), ("band", "outage", "kalman")),
-    ("performance", ("Assess performance", "评估性能"), ("tradeoff", "ecdf", "residuals")),
-    ("design", ("Explain an experiment", "解读实验"), ("heatmaps", "panels", "flow")),
+    ("groups", ("Compare groups", "比较组间差异"), ("intervals", "paired", "box", "density")),
+    ("time", ("Follow change over time", "追踪时间变化"), ("band", "outage", "trajectory", "kalman")),
+    ("performance", ("Assess performance", "评估性能"), ("tradeoff", "ecdf", "convergence", "residuals")),
+    ("measurements", ("Examine measurements", "分析测量结果"), ("agreement", "correlation", "spectrum", "heatmaps")),
+    ("design", ("Explain an experiment", "解读实验流程"), ("flow", "panels", "schedule")),
+    ("society", ("Study populations", "研究社会分布"), ("survey", "lorenz")),
 ]
 
 SUFFIX = (".md", ".zh-CN.md")
@@ -280,10 +453,11 @@ def gallery(lang):
     switch = ("简体中文", "English")[lang]
     intro = (
         "Choose a question or preview to open a worked example with code, data and downloadable figures. "
-        "All 12 examples use synthetic data generated with seed 42.",
-        "点击问题或缩略图可打开案例，查看代码、数据和可下载的图片。12 个案例均使用随机种子 42 生成的合成数据。",
+        f"All {len(CASES)} examples use synthetic data generated with seed 42.",
+        f"点击问题或缩略图可打开案例，查看代码、数据和可下载的图片。{len(CASES)} 个案例均使用随机种子 42 生成的合成数据。",
     )[lang]
-    sections = " · ".join(f"[{name[lang]}](#{key})" for key, name, _ in GROUPS)
+    fields = ("Browse by field", "按领域查找")[lang]
+    sections = " · ".join([f"[{name[lang]}](#{key})" for key, name, _ in GROUPS] + [f"[{fields}](#fields)"])
     lines = [
         f"# {title}", "",
         f"[{home}](../README{suffix}) · [{tutorial}](tutorial{suffix}) · "
@@ -299,10 +473,12 @@ def gallery(lang):
             headings.append(f"[{case.chart[lang]}]({link})")
             images.append(f"[![{case.alt[lang]}](../gallery/{case_id}/thumb.png)]({link})")
             questions.append(f"[{case.question[lang]}]({link})<br>{case.field[lang]} · `{case_id}`")
-        for row in (headings, [":---"] * len(members), images, questions):
-            lines.append("| " + " | ".join(row) + " |")
-        lines.append("")
-    lines.extend([("## Browse by field", "## 按领域查找")[lang], ""])
+        # Keep previews readable in narrow GitHub views.
+        for start in range(0, len(members), 2):
+            for row in (headings, [":---"] * len(members), images, questions):
+                lines.append("| " + " | ".join(row[start:start + 2]) + " |")
+            lines.append("")
+    lines.extend(['<a id="fields"></a>', "", f"## {fields}", ""])
     lines.append(" · ".join(
         f"[{case.field[lang]}](cases/{key}{suffix})"
         for key, case in sorted(CASES.items(), key=lambda item: item[1].field[lang])
@@ -323,6 +499,9 @@ def page(case_id, lang):
     outlined = ("Outlined SVG", "转曲 SVG")[lang]
     compare = ("Compare styles", "样式对照")[lang]
     related = f" · [{compare}](../comparison{suffix}#{case_id})" if case_id in COMPARISONS else ""
+    if case_id == "heatmaps":
+        label = ("Grayscale proof", "灰度打印版")[lang]
+        related += f" · [{label}](../accessibility{suffix})"
     intro = f"""# {case.question[lang]}
 
 [{gallery_link}](../gallery{suffix}){related} · [{install_link}](../install{suffix}) · [{switch}]({case_id}{SUFFIX[1-lang]})

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scifig-workflow"
-version = "0.1.0"
+version = "0.2.0"
 description = "Make, inspect and reproduce scientific figures from tables"
 requires-python = ">=3.11"
 license = "MIT"

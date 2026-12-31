@@ -72,9 +72,10 @@ def chart(fig, kind, bounds):
 def render(directory):
     directory=Path(directory)
     directory.mkdir(exist_ok=True,parents=True)
-    with Image.open(root / "gallery/paired/baseline.png") as im:
-        im.thumbnail((640, 420), Image.Resampling.LANCZOS)
-        im.convert("RGB").save(directory / "paired-before.png")
+    for key in ("paired", "intervals"):
+        with Image.open(root / "gallery" / key / "baseline.png") as im:
+            im.thumbnail((640, 420), Image.Resampling.LANCZOS)
+            im.convert("RGB").save(directory / f"{key}-before.png")
     with rc_context({"font.family":"DejaVu Sans","text.color":INK,"axes.labelcolor":INK,"font.size":9}):
         for social in (False,True):
             fig=Figure(figsize=(12.8,6.4 if social else 4.35),facecolor=PAPER)

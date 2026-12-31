@@ -8,7 +8,9 @@
 
 ```sh
 scifig-workflow sample weather.csv
+scifig-workflow diagnose weather.csv --x minute --y temperature_C --group site
 scifig-workflow plot weather.csv --x minute --y temperature_C --group site --xlabel "Time (min)" --ylabel "Temperature (°C)" --width-mm 90 --out weather
+scifig-workflow verify weather --input weather.csv
 ```
 
 打开 `weather/figure.png`。蓝色的 North 曲线在第 5 分钟中断，第 15 分钟恢复。表中的 `10,,North` 保留了观测时间，温度留空。如果删掉整行，程序会直接连接缺口两侧的点。South 在第 10 分钟有读数，因此曲线连续。
@@ -83,3 +85,30 @@ scifig-workflow gallery --case band --seed 42 --out examples
 ```
 
 打开 `examples/band/data.csv` 查看每次试验的记录，再看 `examples/band/figure.pdf` 中各轮的均值和上下各 1 个样本标准差的色带。要换成自己的试验数据，可将修改后的副本另存为 `trials.csv`，运行 `scifig-workflow gallery --case band --input trials.csv --out my_results`。请遵循[色带案例的输入要求](cases/band.zh-CN.md)。更多示例见[图廊](gallery.zh-CN.md)和[同一数据的样式对比](comparison.zh-CN.md)。
+
+## 6. 诊断数据表，核验成图
+
+`diagnose` 会统计空值、有限数值、非空值的不同取值数和完全重复的行。它不会删行或排序。同时指定 `--x` 和 `--y` 可检查各组横轴的数值顺序。若 `participant` 是**抽样单位的标识列**，可加 `--unit participant`。物理单位另写在轴标签里。根据列名给出的时间、行号和汇总值提醒仅供参考。连线或计算不确定性前，请确认实验设计。只有组均值时可以展示估计值，请勿虚构逐样本观测或区间。
+
+```sh
+scifig-workflow diagnose examples/band/data.csv --x epoch --y accuracy_pct --unit trial
+scifig-workflow verify examples/band
+scifig-workflow verify voltage --input readings.csv
+```
+
+例子中的试验编号重复出现，408 行数据描述的是 8 条轨迹。用[误差带案例](cases/band.zh-CN.md)计算每个时间点的均值和样本标准差。`--unit` 不会重新分组或计算均值。也可以把之前的 `weather.csv` 复制一份，在副本中改动一个温度，再把副本路径传给 `verify weather --input`。旧图的输入哈希将不再匹配，请在新目录重建。
+
+第 2 版清单记录输入字节的 SHA-256、主脚本、绘图与审查相关源码、环境版本及导出文件哈希。`verify` 以现有的**可信清单**为参照，报告文件缺失、字节变化和版本差异。有差异时返回 1。命令不会执行清单中的复现指令。它无法鉴定清单真伪、发现描述字段被修改、从哈希还原原始表格或保证字体与系统相同。0.2 之前的输出请在新目录重建。Python 用户可从 `scifig_workflow` 导入 `diagnose` 和 `verify`。
+
+## 7. 用同一张表回答两个领域的问题
+
+将[合成监测数据](../examples/microclimate.csv)另存为 `microclimate.csv`。两个站点的同型号仪器都带主动散热装置，同时记录气温与瞬时输入功率。先从环境监测角度看气温变化，再从仪器用电角度看功率与气温的关系。
+
+```sh
+scifig-workflow plot microclimate.csv --x hour --y air_C --group site --xlabel "Local time (h)" --ylabel "Air temperature (°C)" --width-mm 88.9 --out climate
+scifig-workflow diagnose microclimate.csv --x air_C --y power_W --group site
+scifig-workflow plot microclimate.csv --kind scatter --x air_C --y power_W --group site --xlabel "Air temperature (°C)" --ylabel "Input power (W)" --width-mm 88.9 --out power
+scifig-workflow verify power --input microclimate.csv
+```
+
+14 时屋顶 31 °C，花园 27 °C。两站的气温在最后一次记录时都回落。以气温为横轴直接连线会在第 5 条记录报错。改用散点后可保留实测配对关系。同为 25 °C 时，屋顶设备功率 22 W，花园设备 21 W，观测时间不同。10 条记录不能当成 10 次独立试验，也不能推断因果关系。功率单位 W 与电能单位 Wh 不能混用。

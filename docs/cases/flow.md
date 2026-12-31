@@ -18,7 +18,7 @@ Account for every specimen across two successive decisions with mutually exclusi
 
 ## What the figure shows
 
-Specimen counts at each processing stage. Check that the count entering each decision equals the sum of the retained and excluded counts. Place counts in labeled boxes linked by arrows.
+Counts at each processing stage. Check that the count entering each decision equals the sum of the retained and excluded counts. Place counts in labeled boxes linked by arrows.
 
 ## Reproduce the example
 

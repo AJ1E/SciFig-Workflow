@@ -1,0 +1,44 @@
+{
+  "case": "survey",
+  "rows": 5,
+  "seed": 42,
+  "synthetic": true,
+  "statistic": "Five ordered response shares per survey item, with total responses in parentheses.",
+  "processing": "Divide the five counts by their row total. Center the entire neutral segment on zero, placing disagreement to the left and agreement to the right. Each bar spans 100 percentage points.",
+  "command": "scifig-workflow gallery --case survey --seed 42 --dpi 300 --out figures",
+  "input_sha256": "0694ed10375983c8bdfa1bebcac6b172257f3e1e41f7534e9c704f4938040c95",
+  "input": "data.csv",
+  "script": "cases.py",
+  "script_sha256": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
+  "python": "3.12.10",
+  "schema": 2,
+  "sources": {
+    "workflow.py": "938f64ada640cbbe871f1668ff1c1b6cf564105d5782048173223eaf2aea18d2",
+    "cases.py": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
+    "themes.json": "4bc750cea9929d44bc39db1e476157044f1704fc19a98ef1390e5d3e06839681",
+    "info.py": "0db621ba973923f730a7bb275578f487af4b41befd3b6691389a48a613395e9a",
+    "audit.py": "e5c97c506f4ecfb207937cb30f9cb5db4049e588feb6aac67b1f333caa9cabe4",
+    "provenance.py": "c6aa86e3f7f4ddd3468547a57a5e0386fc9bd3e573212d5ac287a000d511a61f"
+  },
+  "versions": {
+    "scifig-workflow": "0.2.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.6.0",
+    "Pillow": "13.0.0",
+    "pypdf": "7.4.2"
+  },
+  "size_mm": [
+    182.88,
+    111.76
+  ],
+  "dpi": 300,
+  "issues": [],
+  "files": {
+    "data.csv": "0694ed10375983c8bdfa1bebcac6b172257f3e1e41f7534e9c704f4938040c95",
+    "figure.pdf": "d7551ebe3c0eef3d98e8997a8127e03dbb55de6cc1ff779460e2761e1a743611",
+    "figure.png": "129ebbfc21524ae20c3ec64c1b51fffdddf73a30ca2cb3e063d95d53226b338d",
+    "figure.svg": "a644ed6cf7be3756f7022d2e13a8a07b38edeec6fc6f6261b6f7464f5ff05937",
+    "outlined.svg": "fc161fe3a6684aee0bee0c693f813975b9264afb858e02d6d0dfed95d2a9e69b",
+    "thumb.png": "7b54763c4e5ba130064fb97c3653c824cbe7c00e5757d5c9741160b818e87587"
+  }
+}

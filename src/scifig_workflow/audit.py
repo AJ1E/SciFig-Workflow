@@ -12,7 +12,7 @@ from xml.etree import ElementTree
 
 import numpy as np
 from matplotlib.backends.backend_agg import RendererAgg
-from matplotlib.collections import QuadMesh
+from matplotlib.collections import PathCollection, QuadMesh
 from matplotlib.colors import Normalize, to_rgba
 from matplotlib.legend import Legend
 from matplotlib.path import Path as MplPath
@@ -28,14 +28,19 @@ def _issue(code, severity, obj, message):
     return dict(code=code, severity=severity, object=obj, message=message)
 
 
+def _legends(container, name):
+    for i, legend in enumerate(c for c in container.get_children() if isinstance(c, Legend)):
+        if legend.get_visible():
+            yield f"{name}.legend[{i}]", legend
+
+
 def _labels(container, name):
     for i, text in enumerate(container.texts):
         yield f"{name}.text[{i}]", text
-    for i, legend in enumerate(c for c in container.get_children() if isinstance(c, Legend)):
-        if legend.get_visible():
-            yield f"{name}.legend[{i}].title", legend.get_title()
-            for j, text in enumerate(legend.get_texts()):
-                yield f"{name}.legend[{i}].label[{j}]", text
+    for key, legend in _legends(container, name):
+        yield f"{key}.title", legend.get_title()
+        for j, text in enumerate(legend.get_texts()):
+            yield f"{key}.label[{j}]", text
     for i, subfig in enumerate(getattr(container, "subfigs", ())):
         if subfig.get_visible():
             yield from _labels(subfig, f"{name}.subfigure[{i}]")
@@ -119,6 +124,7 @@ def _text_issues(labels, renderer, buffer, frame):
         if text.get_clip_on() and text.get_clip_box() is not None:
             region = Bbox.intersection(frame, text.get_clip_box())
             if region is None:
+                yield _issue("text_clipped", "error", obj, "Text clip box lies outside the canvas.")
                 continue
         margins = dict(left=box.x0 - region.x0, bottom=box.y0 - region.y0,
                        right=region.x1 - box.x1, top=region.y1 - box.y1)
@@ -202,6 +208,77 @@ def _scale_issues(ax, name, buffer, bars):
                                  f"{invalid.sum()} nonpositive values on a log axis.")
 
 
+def _mark_issues(ax, name, renderer, figure_legends):
+    """Check observed centres on rectangular axes, leaving edge grazing to review."""
+    if ax.name != "rectilinear" or getattr(ax, "_colorbar", None) is not None:
+        return
+    covers = []
+    annotations = [(f"{name}.text[{i}]", text) for i, text in enumerate(ax.texts)]
+    for key, item in [*_legends(ax, name), *figure_legends, *annotations]:
+        if not item.get_visible() or item.get_alpha() == 0:
+            continue
+        if isinstance(item, Legend):
+            bounds = item.get_window_extent(renderer)
+            shape = MplPath.unit_rectangle().transformed(
+                Affine2D().scale(bounds.width, bounds.height).translate(bounds.x0, bounds.y0))
+            covers.append((key, shape, item.get_zorder(),
+                           item.get_frame_on() and item.get_frame().get_facecolor()[3] > 0))
+        elif item.get_text().strip():
+            if isinstance(item, Annotation) and not item._check_xy(renderer):
+                continue
+            box = Text.get_window_extent(item, renderer)
+            covers.append((key, _footprint(item, box, renderer),
+                           item.get_zorder(), item.get_bbox_patch() is not None
+                           and item.get_bbox_patch().get_facecolor()[3] > 0))
+    series = [(f"lines[{i}]", line, line.get_xydata()) for i, line in enumerate(ax.lines)
+              if line.get_transform() == ax.transData and line.get_marker() not in (None, "", " ", "None")
+              and (line.get_markevery() is None or
+                   (isinstance(line.get_markevery(), int) and line.get_markevery() == 1))
+              and line.get_markersize() > 0]
+    series.extend((f"collections[{i}]", points, points.get_offsets())
+                  for i, points in enumerate(ax.collections) if isinstance(points, PathCollection)
+                  and points.get_offset_transform() == ax.transData)
+    for key, artist, xy in series:
+        if not artist.get_visible() or not len(xy):
+            continue
+        points = np.ma.asarray(xy, dtype=float).filled(np.nan)
+        px, py = ax.transData.transform(points).T
+        finite = np.isfinite(points).all(axis=1)
+        def inside(box, pad=0):
+            return ((px >= box.x0 - pad) & (px <= box.x1 + pad)
+                    & (py >= box.y0 - pad) & (py <= box.y1 + pad))
+        if artist.get_alpha() is not None:
+            finite &= np.broadcast_to(np.asarray(artist.get_alpha()) != 0, finite.shape)
+        visible = inside(ax.bbox, .01)
+        outside = finite & ~visible
+        if outside.any():
+            yield _issue("mark_outside", "warning", f"{name}.{key}",
+                         f"{outside.sum()} marker centres outside axes. Check limits and intended zoom.")
+        for obj, shape, level, _ in covers:
+            if level < artist.get_zorder():
+                continue
+            hits = visible & finite & shape.contains_points(np.column_stack((px, py)))
+            if hits.any():
+                yield _issue("mark_overlap", "warning", f"{name}.{key} / {obj}",
+                             f"{hits.sum()} marker centres under label bounds. Move the label or key.")
+
+    # A solid line can pass behind a filled label even without a marker.
+    # Do not treat gaps in a dashed line or a frameless key as solid ink.
+    for i, line in enumerate(ax.lines):
+        if (not line.get_visible() or line.get_alpha() == 0 or line.get_linewidth() <= 0
+                or line.get_linestyle() != "-" or line.get_transform() != ax.transData
+                or line.get_marker() not in (None, "", " ", "None")):
+            continue
+        for obj, shape, level, filled in covers:
+            if not filled or level < line.get_zorder() or not ax.bbox.overlaps(shape.get_extents()):
+                continue
+            path = line.get_transform().transform_path(line.get_path())
+            if path.intersects_path(shape):
+                yield _issue("line_overlap", "warning", f"{name}.lines[{i}] / {obj}",
+                             "A solid line intersects label bounds. Check the visible segment.")
+
+
+
 def _visible_axes(container, prefix="axes"):
     for i, ax in enumerate(container):
         if ax.get_visible():
@@ -210,17 +287,26 @@ def _visible_axes(container, prefix="axes"):
             yield from _visible_axes(ax.child_axes, name + ".child_axes")
 
 
+def _figure_legends(fig, prefix="figure"):
+    yield from _legends(fig, prefix)
+    for i, child in enumerate(fig.subfigs):
+        if child.get_visible():
+            yield from _figure_legends(child, f"{prefix}.subfigure[{i}]")
+
+
 def audit_figure(fig):
     """Draw *fig* with Agg and return localized findings at its current size."""
     renderer = RendererAgg(*fig.bbox.size, fig.dpi)
     fig.draw(renderer)
     buffer = np.asarray(renderer.buffer_rgba())
     labels = list(_labels(fig, "figure"))
+    legends = list(_figure_legends(fig))
     axes = list(_visible_axes(fig.axes))
     bars = [ax._colorbar for _, ax in axes if getattr(ax, "_colorbar", None) is not None]
     issues = []
     for name, ax in axes:
         labels.extend(_axes_labels(ax, name))
+        issues.extend(_mark_issues(ax, name, renderer, legends))
         issues.extend(_scale_issues(ax, name, buffer, bars))
     issues.extend(_text_issues(labels, renderer, buffer, fig.bbox))
     return issues
@@ -237,33 +323,76 @@ def _dimensions(report, width, height):
 
 
 def _image(report, obj, pixels=None, inches=None):
-    ppi = None
+    ppi = axes_ppi = None
     if pixels and inches and all(isfinite(d) and d > 0 for d in (*pixels, *inches)):
-        ppi = min(px / length for px, length in zip(pixels, inches))
+        axes_ppi = tuple(px / length for px, length in zip(pixels, inches))
+        ppi = min(axes_ppi)
     if ppi is None:
         report["issues"].append(_issue("ppi_unknown", "manual", obj,
                                       "Check pixel dimensions and placed print size."))
     elif ppi < 299.5:  # leave room for integer pixel and PNG resolution rounding
         report["issues"].append(_issue("low_ppi", "warning", obj,
                                       f"Effective resolution is {ppi:.1f} ppi. Check fine detail."))
-    report["images"].append(dict(object=obj, pixels=pixels, effective_ppi=ppi))
+    report["images"].append(dict(object=obj, pixels=pixels, effective_ppi=ppi, axes_ppi=axes_ppi))
 
 
 def _png(path, report):
+    # Pillow verifies data chunks but may accept a missing final IEND checksum.
+    with path.open("rb") as data:
+        if data.seek(0, 2) < 12:
+            raise ValueError("Truncated PNG. Re-export a complete file.")
+        data.seek(-12, 2)
+        if data.read() != b"\x00\x00\x00\x00IEND\xaeB\x60\x82":
+            raise ValueError("Invalid PNG ending. Re-export a complete file.")
     with Image.open(path, formats=["PNG"]) as image:
         pixels = image.size
         dpi = image.info.get("dpi")
         image.verify()
+    _bitmap(report, pixels, dpi)
+
+
+def _tiff(path, report):
+    with Image.open(path, formats=["TIFF"]) as image:
+        # Do not assume Pillow's default 1 or 72 dpi is a physical measurement.
+        tags = image.tag_v2
+        unit = tags.get(296, 2)  # TIFF 6.0 defaults ResolutionUnit to inches.
+        pixels = (tags[256], tags[257])
+        dpi = None
+        if 282 in tags and 283 in tags:
+            dpi = tuple(float(tags[t]) * (2.54 if unit == 3 else 1) for t in (282, 283))
+            if not all(isfinite(v) and v > 0 for v in dpi):
+                dpi = None
+        orientation = tags.get(274, 1)
+        if orientation in (5, 6, 7, 8):
+            pixels = pixels[::-1]
+            dpi = dpi[::-1] if dpi else None
+        report["tiff"] = dict(frames=image.n_frames, mode=image.mode,
+                              bits=tags.get(258), compression=tags.get(259, 1),
+                              alpha="A" in image.getbands() or "a" in image.getbands(),
+                              bytes=path.stat().st_size)
+        if image.n_frames != 1:
+            report["issues"].append(_issue("multiple_frames", "warning", "tiff",
+                                          "Only the first TIFF frame was measured. Check every page."))
+        image.load()
+        # The size reported after decoding a rotated strip varies by decoder.
+        # Unitless resolutions still specify the shape of a pixel.
+        _bitmap(report, pixels, dpi, physical=unit in (2, 3))
+
+
+def _bitmap(report, pixels, dpi, physical=True):
     width, height = (None, None)
+    aspect = pixels[1] / pixels[0]
     if dpi and min(dpi) > 0:
-        width, height = (25.4 * n / d for n, d in zip(pixels, dpi))
+        aspect *= dpi[0] / dpi[1]
+        if physical:
+            width, height = (25.4 * n / d for n, d in zip(pixels, dpi))
     _dimensions(report, width, height)
     inches = None
     if report["target_width_mm"]:
         w = report["target_width_mm"] / 25.4
-        inches = (w, w * (height / width if width else pixels[1] / pixels[0]))
+        inches = (w, w * aspect)
         report["target_height_mm"] = inches[1] * 25.4
-    _image(report, "png", pixels, inches)
+    _image(report, report["format"], pixels, inches)
 
 
 def _resolve(value):
@@ -314,7 +443,7 @@ def _lengths(matrix):
     return tuple(hypot(*v) for v in matrix.T)
 
 
-def _pdf_content(reader, report, stream, resources, prefix, matrix, seen, font=None, size=0):
+def _pdf_content(reader, report, stream, resources, prefix, matrix, seen, font=None, size=0, stroke=1.):
     """Follow painted PDF objects, including scaled and reused Form XObjects."""
     resources = _resolve(resources) or {}
     objects = _resolve(resources.get("/XObject")) or {}
@@ -323,11 +452,23 @@ def _pdf_content(reader, report, stream, resources, prefix, matrix, seen, font=N
     text_matrix = np.eye(2)
     for index, (args, op) in enumerate(ContentStream(stream, reader).operations):
         if op == b"q":
-            stack.append((matrix, font, size))
+            stack.append((matrix, font, size, stroke))
         elif op == b"Q" and stack:
-            matrix, font, size = stack.pop()
+            matrix, font, size, stroke = stack.pop()
         elif op == b"cm":
             matrix = matrix @ _linear(args)
+        elif op == b"w":
+            stroke = float(args[0])
+        elif op == b"gs":
+            states = _resolve(resources.get("/ExtGState")) or {}
+            state = _resolve(states.get(args[0])) or {}
+            stroke = float(state.get("/LW", stroke))
+        elif op in (b"S", b"s", b"B", b"B*", b"b", b"b*"):
+            # Lower bound over stroke directions under nonuniform transforms.
+            points = stroke * np.linalg.svd(matrix, compute_uv=False)[-1]
+            for item in (report, report["pages"][-1]):
+                if item.get("min_stroke_pt") is None or points < item["min_stroke_pt"]:
+                    item.update(min_stroke_pt=float(points), min_stroke_object=f"{prefix}/stroke@{index}")
         elif op == b"Tf":
             font = (prefix + str(args[0]), _resolve(fonts.get(args[0])))
             size = abs(float(args[1]))
@@ -346,7 +487,9 @@ def _pdf_content(reader, report, stream, resources, prefix, matrix, seen, font=N
                 _font(report, name, resource)
             points = size * _lengths(matrix @ text_matrix)[1]
             if points > 0:
-                report["min_text_pt"] = min(report["min_text_pt"] or points, points)
+                for item in (report, report["pages"][-1]):
+                    if item.get("min_text_pt") is None or points < item["min_text_pt"]:
+                        item.update(min_text_pt=points, min_text_object=f"{name}@{index}")
         elif op in (b"Do", b"INLINE IMAGE"):
             inline = op == b"INLINE IMAGE"
             obj = args["settings"] if inline else _resolve(objects.get(args[0]))
@@ -358,7 +501,7 @@ def _pdf_content(reader, report, stream, resources, prefix, matrix, seen, font=N
             elif obj and obj.get("/Subtype") == "/Form" and prefix.count("@") < 20:
                 local = _linear(obj.get("/Matrix", [1, 0, 0, 1, 0, 0]))
                 _pdf_content(reader, report, obj, obj.get("/Resources", resources), name,
-                             matrix @ local, seen, font, size)
+                             matrix @ local, seen, font, size, stroke)
             else:
                 report["issues"].append(_issue("object_unknown", "manual", name,
                                                "Inspect this unresolved PDF object manually."))
@@ -366,7 +509,7 @@ def _pdf_content(reader, report, stream, resources, prefix, matrix, seen, font=N
 
 def _pdf(path, report):
     reader = PdfReader(path)
-    report["pages"] = []
+    report.update(pages=[], min_stroke_pt=None, min_stroke_object=None, min_text_object=None)
     requested = report["target_width_mm"]
     if not len(reader.pages):
         raise ValueError("PDF has no pages")
@@ -383,7 +526,8 @@ def _pdf(path, report):
             _dimensions(report, width, height)
         target = requested or width
         report["pages"].append(dict(width_mm=width, height_mm=height, target_width_mm=target,
-                                    target_height_mm=target * (height / width)))
+                                    target_height_mm=target * (height / width), min_text_pt=None,
+                                    min_text_object=None, min_stroke_pt=None, min_stroke_object=None))
         _pdf_content(reader, report, page.get_contents(), page.get("/Resources"),
                      f"page[{i + 1}]", np.eye(2) * (unit * target / width), set())
 
@@ -481,6 +625,11 @@ def _svg(path, report):
         scale = scale * factor if factor and scale else None
         if node is not root and tag in ("svg", "symbol"):
             scale = None
+        if "font-size" in style:
+            font_size = _px(style["font-size"])
+        elif "font" in style:
+            match = re.search(r"(\d*\.?\d+(?:px|pt|mm|cm|in|pc))\b", style["font"])
+            font_size = _px(match[1]) if match else None
         if tag == "use":
             href = node.get("href") or node.get("{http://www.w3.org/1999/xlink}href")
             ref = references.get(href)
@@ -492,11 +641,6 @@ def _svg(path, report):
                 walk(ref, scale, font_size)
                 active.remove(href)
             return
-        if "font-size" in style:
-            font_size = _px(style["font-size"])
-        elif "font" in style:
-            match = re.search(r"(\d*\.?\d+(?:px|pt|mm|cm|in|pc))\b", style["font"])
-            font_size = _px(match[1]) if match else None
         if tag in ("text", "tspan", "textPath") and (
                 (node.text or "").strip() or any((child.tail or "").strip() for child in node)):
             report["editable_text"] = True
@@ -521,12 +665,14 @@ def _svg(path, report):
 
 
 def inspect_file(path, width_mm=None):
-    """Inspect a local PDF, SVG or PNG at the specified print width, if supplied."""
+    """Inspect a local PDF, SVG, PNG or TIFF at the specified print width, if supplied."""
     path = Path(path)
     kind = path.suffix[1:].lower()
-    handlers = {"pdf": _pdf, "svg": _svg, "png": _png}
+    if kind == "tif":
+        kind = "tiff"
+    handlers = {"pdf": _pdf, "svg": _svg, "png": _png, "tiff": _tiff}
     if kind not in handlers:
-        raise ValueError("Expected a PDF, SVG or PNG file")
+        raise ValueError("Expected a PDF, SVG, PNG or TIFF file")
     if width_mm is not None:
         width_mm = float(width_mm)
         if not isfinite(width_mm) or width_mm <= 0:
@@ -536,15 +682,20 @@ def inspect_file(path, width_mm=None):
                   images=[], fonts=[], issues=issues)
     try:
         handlers[kind](path, report)
-    except (PyPdfError, ElementTree.ParseError, Image.UnidentifiedImageError) as exc:
+    except (PyPdfError, SyntaxError, Image.UnidentifiedImageError) as exc:
         raise ValueError(f"Cannot read {kind.upper()}. Re-export a complete, unencrypted file.") from exc
     ppis = [item["effective_ppi"] for item in report["images"]]
     report["effective_ppi"] = min((p for p in ppis if p is not None), default=None)
     if not report["editable_text"]:
         issues.append(_issue("no_live_text", "manual", kind,
                              "No live text detected. Check outlines or raster labels at print size."))
+    for number, page in enumerate(report.get("pages", []), 1):
+        width = page["min_stroke_pt"]
+        if width is not None and width < .249:
+            issues.append(_issue("thin_stroke", "warning", page["min_stroke_object"],
+                                 f"Page {number}: {width:.2f} pt minimum stroke. Check hairlines at final size."))
     if report["min_text_pt"] is not None and report["min_text_pt"] < 5.99:
-        issues.append(_issue("small_text", "warning", kind,
+        issues.append(_issue("small_text", "warning", report.get("min_text_object") or kind,
                              f"Smallest measured text is {report['min_text_pt']:.1f} pt at print size."))
     issues.append(_issue("visual_review", "manual", kind,
                          "Review the export at print size for clipping, overlap and legibility."))

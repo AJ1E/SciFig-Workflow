@@ -18,7 +18,7 @@ Show when a regularly sampled sensor stopped reporting and when readings resumed
 
 ## What the figure shows
 
-Observed river temperature in degrees Celsius at each available hour. Connect consecutive hourly observations. Leave a gap across missing hours and do not interpolate temperatures.
+Observed temperature in degrees Celsius at each available hour. Connect consecutive hourly observations. Leave a gap across missing hours and do not interpolate temperatures.
 
 ## Reproduce the example
 

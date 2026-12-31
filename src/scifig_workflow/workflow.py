@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import csv
-import hashlib
 import io
 import json
 import math
@@ -11,7 +10,6 @@ import platform
 import tempfile
 import warnings
 from contextlib import contextmanager
-from importlib.metadata import version
 from importlib.resources import files
 from pathlib import Path
 
@@ -19,10 +17,13 @@ import matplotlib as mpl
 import numpy as np
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
+from matplotlib.ticker import FuncFormatter, NullFormatter, MaxNLocator
+from matplotlib.transforms import ScaledTranslation
 from matplotlib.font_manager import FontProperties, findfont
 from PIL import Image
 
 from .audit import audit_figure
+from .provenance import digest, source_hashes, versions
 from .cases import CASES, draw, make_data
 from .info import CASE_INFO
 
@@ -31,10 +32,6 @@ THEMES = json.loads(RESOURCES.joinpath("themes.json").read_text("utf-8"))
 COMPARISONS = {"intervals", "paired", "band", "heatmaps"}
 COLORS = ["#155b91", "#b24914", "#007666", "#714386", "#845700", "#474c53"]
 MARKERS = ["o", "s", "^", "D", "v", "P"]
-
-
-def digest(blob):
-    return hashlib.sha256(blob).hexdigest()
 
 
 def read_table(raw):
@@ -148,7 +145,7 @@ def save(fig, dest, raw, metadata, dpi, source, script, base=None):
             "input_sha256": digest(raw), "input": "data.csv" if source is None else "user-supplied CSV",
             "script": script, "script_sha256": digest(RESOURCES.joinpath(script).read_bytes()),
             "python": platform.python_version(),
-            "versions": {key: version(key) for key in ("scifig-workflow", "matplotlib", "numpy", "Pillow", "pypdf")},
+            "schema": 2, "sources": source_hashes(), "versions": versions(),
             "size_mm": [round(x * 25.4, 4) for x in fig.get_size_inches()],
             "dpi": dpi, "issues": issues,
             "files": {p.name: digest(p.read_bytes()) for p in sorted(temp.iterdir())},
@@ -192,6 +189,51 @@ def gallery(case=None, *, out="figures", input=None, seed=42, dpi=300):
             results[key] = save(fig, Path(out) / key, raw, meta, dpi, input, "cases.py",
                                 baseline if key in COMPARISONS else None)
     return results
+
+
+def _series_legend(ax, handles, labels):
+    """Choose a column count from rendered text widths in the active font."""
+    fig = ax.figure
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    # Center the legend on the axes. Leave room for the y labels on narrow plots.
+    width = ax.bbox.width * .98
+    title = ax.title.get_window_extent(renderer)
+    offset = max(0, title.y1 - ax.bbox.y1) if ax.title.get_text() else 0
+    transform = ax.transAxes + ScaledTranslation(0, (offset + 2) / fig.dpi, fig.dpi_scale_trans)
+    for n in range(min(3, len(labels)), 0, -1):
+        legend = ax.legend(handles, list(map(str, range(len(labels)))), loc="lower center", bbox_to_anchor=(.5, 1),
+                           bbox_transform=transform, borderaxespad=.2, borderpad=.25,
+                           columnspacing=1.1, handlelength=1.6, handletextpad=.5,
+                           numpoints=1, ncols=n)
+        for text, label in zip(legend.get_texts(), labels, strict=True):
+            text.set_text(label)
+        box = legend.get_window_extent(renderer)
+        if box.width <= width or n == 1:
+            break
+    if box.width > width:
+        # Wrap at whitespace only. A single long identifier should stay searchable.
+        # Leave it intact and let the bounds audit flag any remaining overflow.
+        available = width - (box.width - max(
+            t.get_window_extent(renderer).width for t in legend.get_texts()))
+        for text in legend.get_texts():
+            label = text.get_text()
+            if " " not in label or "\n" in label or "  " in label:
+                continue
+            prop = text.get_fontproperties()
+            lines = []
+            for word in label.split(" "):
+                candidate = lines[-1] + " " + word if lines else word
+                if lines and renderer.get_text_width_height_descent(candidate, prop, False)[0] <= available:
+                    lines[-1] = candidate
+                else:
+                    lines.append(word)
+            text.set_text("\n".join(lines))
+        box = legend.get_window_extent(renderer)
+    # Preserve space for data and labels when stacking many groups.
+    needed = (box.height + offset + 6) / fig.dpi + 1.9
+    if needed > fig.get_figheight():
+        fig.set_figheight(needed)
 
 
 def plot(path, *, x, y, group=None, low=None, high=None, kind="line", log_y=False,
@@ -250,11 +292,26 @@ def plot(path, *, x, y, group=None, low=None, high=None, kind="line", log_y=Fals
         ax.set(xlabel=xlabel or x, ylabel=ylabel or y, title=title or "")
         if log_y:
             ax.set_yscale("log")
+            # Default log tick labels contain TeX, while user text is literal.
+            ymin, ymax = ax.get_ylim()
+            span = math.log10(ymax) - math.log10(ymin)
+            if span < 1e-7:
+                raise ValueError("Log tick labels would be indistinguishable. Use a linear axis.")
+            if span < .55:
+                ticks = MaxNLocator(nbins=4).tick_values(ymin, ymax)
+                ax.set_yticks(ticks[(ticks >= ymin) & (ticks <= ymax)])
+            elif span < 3:
+                # A decade-only locator can give a single label, e.g. for 2..40.
+                decades = np.arange(math.floor(math.log10(ymin)), math.ceil(math.log10(ymax)) + 1)
+                factors = [1, 2, 5] if span < 2.1 else [1, 3]
+                ticks = (np.power(10., decades[:, None]) * factors).ravel()
+                ax.set_yticks(ticks[(ticks >= ymin) & (ticks <= ymax)])
+            ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.10g}"))
+            ax.yaxis.set_minor_formatter(NullFormatter())
         ax.grid(axis="y", color="#dce5ea", linewidth=.6)
         ax.set_axisbelow(True)
         if group:
-            ax.legend(handles, list(groups), loc="lower center", bbox_to_anchor=(.5, 1.13 if title else 1.01),
-                      ncols=min(3, len(groups)), numpoints=1)
+            _series_legend(ax, handles, list(groups))
         options = dict(x=x, y=y, group=group, low=low, high=high, kind=kind, log_y=log_y,
                        xlabel=xlabel, ylabel=ylabel, title=title, theme=theme, font=font,
                        width_mm=width_mm, dpi=dpi)

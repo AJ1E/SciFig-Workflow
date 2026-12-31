@@ -9,10 +9,19 @@
   "input_sha256": "c5f51e5594e9a2ad46eb529d769ee3ca03bfd99295d2f6ce8d1f41ad008f45d4",
   "input": "data.csv",
   "script": "cases.py",
-  "script_sha256": "a3a2821a3598a0f1a4290f02c74095603e4783b0edbe1df7af658986d5c8e335",
+  "script_sha256": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
   "python": "3.12.10",
+  "schema": 2,
+  "sources": {
+    "workflow.py": "938f64ada640cbbe871f1668ff1c1b6cf564105d5782048173223eaf2aea18d2",
+    "cases.py": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
+    "themes.json": "4bc750cea9929d44bc39db1e476157044f1704fc19a98ef1390e5d3e06839681",
+    "info.py": "0db621ba973923f730a7bb275578f487af4b41befd3b6691389a48a613395e9a",
+    "audit.py": "e5c97c506f4ecfb207937cb30f9cb5db4049e588feb6aac67b1f333caa9cabe4",
+    "provenance.py": "c6aa86e3f7f4ddd3468547a57a5e0386fc9bd3e573212d5ac287a000d511a61f"
+  },
   "versions": {
-    "scifig-workflow": "0.1.0",
+    "scifig-workflow": "0.2.0",
     "matplotlib": "3.11.2",
     "numpy": "2.6.0",
     "Pillow": "13.0.0",
@@ -26,10 +35,10 @@
   "issues": [],
   "files": {
     "data.csv": "c5f51e5594e9a2ad46eb529d769ee3ca03bfd99295d2f6ce8d1f41ad008f45d4",
-    "figure.pdf": "844a4cfd7ca70f8c6be22f63414bdf628a46d9ea338e682b982f7ced4b921c9b",
-    "figure.png": "24e6ccc3728b85cdcbb42e9c2dfbf22e881d9a9049c11dab5f3a988b7abdadaf",
-    "figure.svg": "29082472d5609f6a0e1009901807f68daa1b021c30a3a4055536f9498388d7df",
-    "outlined.svg": "eac3dca08e42551a11dc07503c7731e34cc823954297278b200db3ae873ba6b4",
-    "thumb.png": "6211edfecf3b417c1f138f6c1b661300114043159853fb2a6be4fd3f0a3dcf47"
+    "figure.pdf": "b7e774679045c777e2673dfa4f27c0ff71dacf785508b126aeb213210cec5e06",
+    "figure.png": "cccea32b97157874d76e1f2f0294df2ac961efcf2aa2cd1133db14a86a45d5fd",
+    "figure.svg": "36363d7b7a52f9f86684495e7302552a7da8cb04b943c58dcd204a5cf5faad37",
+    "outlined.svg": "aa9c56f05c5740c4e0892247fea7ffee67d0acaad4a1d3fbcff29f75d77e3a4a",
+    "thumb.png": "9a05fb41a1f925c024b9bce993349c44d17fa974a84cd97adf183dc8d3c2207f"
   }
 }

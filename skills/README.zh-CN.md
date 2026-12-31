@@ -38,7 +38,7 @@ python -c "from pathlib import Path; from shutil import copytree; name='scifig-s
 | [scifig-robotics-control-viz](scifig-robotics-control-viz/SKILL.md) | 展示机器人运动和控制响应，核对坐标系、同步关系与容差。 |
 | [scifig-figure-data-audit](scifig-figure-data-audit/SKILL.md) | 追踪原始数据、转换和图中数值，检查缺测与图注。 |
 | [scifig-paper-export](scifig-paper-export/SKILL.md) | 导出可编辑、转曲与位图版本，核验插入文稿后的显示。 |
-| [scifig-pdf-preflight](scifig-pdf-preflight/SKILL.md) | 检查 PDF、SVG 或 PNG 的放置尺寸、字体证据与有效分辨率。 |
+| [scifig-pdf-preflight](scifig-pdf-preflight/SKILL.md) | 检查 PDF、SVG、PNG 或 TIFF 的放置尺寸、字体证据与有效分辨率。 |
 | [scifig-paper-figure-review](scifig-paper-figure-review/SKILL.md) | 结合论文主张和图注复核图件的可读性、准确性与无障碍表达。 |
 | [scifig-figure-blind-review](scifig-figure-blind-review/SKILL.md) | 匿名比较两版图件，交换展示顺序，披露 AI 参与和评审限制。 |
 | [scifig-visualization-maintenance](scifig-visualization-maintenance/SKILL.md) | 复现图件并定位绘图代码、样式或依赖变更引发的回归。 |

@@ -1,6 +1,6 @@
 # 两地温度距平在哪些月份和深度存在差异？
 
-[图廊](../gallery.zh-CN.md) · [样式对照](../comparison.zh-CN.md#heatmaps) · [安装](../install.zh-CN.md) · [English](heatmaps.md)
+[图廊](../gallery.zh-CN.md) · [样式对照](../comparison.zh-CN.md#heatmaps) · [灰度打印版](../accessibility.zh-CN.md) · [安装](../install.zh-CN.md) · [English](heatmaps.md)
 
 **共用色标的热图** · 水环境科学 · `heatmaps`
 

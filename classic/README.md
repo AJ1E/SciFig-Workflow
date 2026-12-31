@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-An optional standalone Python package for local scientific figures. The distribution is **scifig-workflow-classic 3.1.0.post1**, the import is **scifig** (module version 3.1.0), and the command is **scifig-classic**. Install it in a dedicated environment to avoid conflicts with other packages using the same import.
+An optional standalone Python package for local scientific figures. The distribution is **scifig-workflow-classic 3.1.0.post2**, the import is **scifig** (module version 3.1.0), and the command is **scifig-classic**. Install it in a dedicated environment to avoid conflicts with other packages using the same import.
 
 ## First plot
 

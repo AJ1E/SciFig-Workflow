@@ -1,0 +1,44 @@
+{
+  "case": "lorenz",
+  "rows": 300,
+  "seed": 42,
+  "synthetic": true,
+  "statistic": "Empirical Lorenz curves and unadjusted sample Gini coefficients by district.",
+  "processing": "Sort households by increasing income within each district. Starting at the origin, plot cumulative income share against cumulative household share. Subtract twice the trapezoidal area under each curve from one to get its Gini coefficient.",
+  "command": "scifig-workflow gallery --case lorenz --seed 42 --dpi 300 --out figures",
+  "input_sha256": "2541e0beaeb01f8fde7984c5fee9a4a20fb234c3f9cdf3f3b1f4668b3b0de68b",
+  "input": "data.csv",
+  "script": "cases.py",
+  "script_sha256": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
+  "python": "3.12.10",
+  "schema": 2,
+  "sources": {
+    "workflow.py": "938f64ada640cbbe871f1668ff1c1b6cf564105d5782048173223eaf2aea18d2",
+    "cases.py": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
+    "themes.json": "4bc750cea9929d44bc39db1e476157044f1704fc19a98ef1390e5d3e06839681",
+    "info.py": "0db621ba973923f730a7bb275578f487af4b41befd3b6691389a48a613395e9a",
+    "audit.py": "e5c97c506f4ecfb207937cb30f9cb5db4049e588feb6aac67b1f333caa9cabe4",
+    "provenance.py": "c6aa86e3f7f4ddd3468547a57a5e0386fc9bd3e573212d5ac287a000d511a61f"
+  },
+  "versions": {
+    "scifig-workflow": "0.2.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.6.0",
+    "Pillow": "13.0.0",
+    "pypdf": "7.4.2"
+  },
+  "size_mm": [
+    182.88,
+    111.76
+  ],
+  "dpi": 300,
+  "issues": [],
+  "files": {
+    "data.csv": "2541e0beaeb01f8fde7984c5fee9a4a20fb234c3f9cdf3f3b1f4668b3b0de68b",
+    "figure.pdf": "623533bb1162d897e222601839bc7bb9ea5464dcb3f08601cdeb5ff6b1f15ec5",
+    "figure.png": "d4fcbdee65a4875058cfd425ff9de6e2924f08458c26e1a7b24b90e49f5c669d",
+    "figure.svg": "81650767867485f418ef62b2a581fa34db9b38b5ed162b425842cb167a6fe894",
+    "outlined.svg": "c60506c4dbe7a4a6cfdac01af1931d60078d3d639526bb3f9d6ddf28562c479c",
+    "thumb.png": "d13a1ddfdd8876c9d54ec240f0e8781ce345c87584d7858e0592f7652f05227a"
+  }
+}

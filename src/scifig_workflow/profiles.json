@@ -1,0 +1,92 @@
+{
+  "ieee": {
+    "scope": "IEEE Author Center, journal graphics. Check the specific publication template.",
+    "checked_on": "2026-12-31",
+    "sources": {
+      "Resolution and Size": "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/resolution-and-size/"
+    },
+    "suggested_widths_mm": [[88.9, 88.9], [182, 182]],
+    "ppi": {
+      "operator": ">",
+      "minimum": {"photo": 300, "line": 600, "combination": 300},
+      "severity": "error"
+    },
+    "manual": [
+      "Prefer PS, EPS or PDF vector graphics. Confirm local template and format requirements. The stricter line threshold applies to black-and-white raster line art."
+    ]
+  },
+  "nature": {
+    "scope": "Nature, final print artwork requested by the editor. Extended Data and other Nature journals have separate instructions.",
+    "checked_on": "2026-12-31",
+    "sources": {
+      "Final submission, Final print-only artwork": "https://www.nature.com/nature/for-authors/final-submission",
+      "Illustrated guide": "https://www.nature.com/documents/Final_guide_to_authors.pdf"
+    },
+    "suggested_widths_mm": [[89, 89], [120, 136], [183, 183]],
+    "max_height_mm": 247,
+    "text_pt": {"min": 5, "max": 7, "severity": "warning"},
+    "stroke_pt": {"min": 0.25, "max": 1, "severity": "warning"},
+    "ppi": {
+      "operator": ">=",
+      "minimum": {"photo": 300, "combination": 300},
+      "severity": "error"
+    },
+    "manual": [
+      "Keep text and line art editable, including overlays. Check 5-7 pt sans-serif labels, bold upright lowercase 8 pt panel letters, 0.25-1 pt strokes and room for the legend.",
+      "Use the largest intended placement. Prefer AI, PS, EPS or PDF for graphs and layered PSD or TIFF for photos. Confirm RGB to CMYK reproduction."
+    ]
+  },
+  "signal-processing": {
+    "scope": "Signal Processing, provisional Elsevier publisher guidance only. Journal-specific requirements unverified.",
+    "checked_on": "2026-12-31",
+    "sources": {
+      "Elsevier artwork sizing": "https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-sizing",
+      "Elsevier artwork types": "https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-types",
+      "Elsevier formats": "https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-formats-checklist"
+    },
+    "unverified_source": "https://www.sciencedirect.com/journal/signal-processing/publish/guide-for-authors",
+    "suggested_widths_mm": [[90, 90], [140, 140], [190, 190]],
+    "text_pt": {"min": 6, "severity": "warning"},
+    "ppi": {
+      "operator": ">=",
+      "minimum": {"photo": 300, "line": 1000, "combination": 500},
+      "severity": "warning"
+    },
+    "manual": [
+      "Check Signal Processing's current Guide for Authors. Only Elsevier publisher guidance was verified. Verify local file formats, sizing, image and AI policies.",
+      "Check 7 pt regular text and at least 6 pt scripts. Prefer EPS/PDF for vectors, TIFF/JPEG for photos and TIFF for bitmap lines. Very fine bitmap lines may need 1200 ppi."
+    ]
+  },
+  "plos-one": {
+    "scope": "PLOS ONE main figures after provisional Editorial Accept. Excludes Supporting Information.",
+    "checked_on": "2026-12-31",
+    "sources": {
+      "Figures, Figure File Requirements": "https://journals.plos.org/plosone/s/figures"
+    },
+    "required_formats": ["tiff", "eps"],
+    "width_range_mm": [66.8, 190.5],
+    "max_height_mm": 222.3,
+    "text_pt": {"min": 8, "max": 12, "severity": "error"},
+    "ppi": {
+      "operator": ">=",
+      "minimum": {"photo": 300, "line": 300, "combination": 300},
+      "maximum": 600,
+      "severity": "error"
+    },
+    "manual": [
+      "Measure content excluding white margins. Check all labels in 8-12 pt Arial, Times or Symbol, RGB (8 bits/channel) or grayscale, one page per figure and the 10 MB limit.",
+      "Check final TIFF (flattened, no alpha, LZW) or EPS (embedded fonts or outlines) separately. Match figure numbering and place captions in the manuscript."
+    ]
+  },
+  "chi-2026": {
+    "scope": "ACM CHI 2026, publication-ready source and final upload.",
+    "checked_on": "2026-12-31",
+    "sources": {
+      "Publication Ready Author Instructions": "https://chi2026.acm.org/publication-ready-author-instructions/"
+    },
+    "manual": [
+      "Provide meaningful alt text in both the TAPS source and PCS. Check captions, panel grouping and HTML5 rendering.",
+      "Check file names for spaces or special characters. Use letters, digits, hyphens or underscores before the extension."
+    ]
+  }
+}

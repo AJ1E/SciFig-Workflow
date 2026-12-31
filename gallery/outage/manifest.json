@@ -3,16 +3,25 @@
   "rows": 64,
   "seed": 42,
   "synthetic": true,
-  "statistic": "Observed river temperature in degrees Celsius at each available hour.",
+  "statistic": "Observed temperature in degrees Celsius at each available hour.",
   "processing": "Connect consecutive hourly observations. Leave a gap across missing hours and do not interpolate temperatures.",
   "command": "scifig-workflow gallery --case outage --seed 42 --dpi 300 --out figures",
   "input_sha256": "39be3e6331edce6255950d3f33ca0fb2baf33fef4613061bea34bbc1fc303e83",
   "input": "data.csv",
   "script": "cases.py",
-  "script_sha256": "a3a2821a3598a0f1a4290f02c74095603e4783b0edbe1df7af658986d5c8e335",
+  "script_sha256": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
   "python": "3.12.10",
+  "schema": 2,
+  "sources": {
+    "workflow.py": "938f64ada640cbbe871f1668ff1c1b6cf564105d5782048173223eaf2aea18d2",
+    "cases.py": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
+    "themes.json": "4bc750cea9929d44bc39db1e476157044f1704fc19a98ef1390e5d3e06839681",
+    "info.py": "0db621ba973923f730a7bb275578f487af4b41befd3b6691389a48a613395e9a",
+    "audit.py": "e5c97c506f4ecfb207937cb30f9cb5db4049e588feb6aac67b1f333caa9cabe4",
+    "provenance.py": "c6aa86e3f7f4ddd3468547a57a5e0386fc9bd3e573212d5ac287a000d511a61f"
+  },
   "versions": {
-    "scifig-workflow": "0.1.0",
+    "scifig-workflow": "0.2.0",
     "matplotlib": "3.11.2",
     "numpy": "2.6.0",
     "Pillow": "13.0.0",
@@ -26,10 +35,10 @@
   "issues": [],
   "files": {
     "data.csv": "39be3e6331edce6255950d3f33ca0fb2baf33fef4613061bea34bbc1fc303e83",
-    "figure.pdf": "0d189c65fed1ea63182d846fdc613dde85ee1bc078f8971822d907a5c14bd722",
-    "figure.png": "e31c7cad1963879f1173349f29907ec59efac1fe7cee02133565f839467115db",
-    "figure.svg": "97d1294162458ce83254d3ca168af167c7bbb8223f39ad430554a8919740dfca",
-    "outlined.svg": "ad579a9109f5a35a948c12c414a0ffe0da460ead7ad4a45d7982ffde4f2cf662",
-    "thumb.png": "29bff021e9c833d2146ae845e77c87d8169388ddb88f7bc663da2e19f409cbf1"
+    "figure.pdf": "e970a6d19e45104bd13fe2fd51855ac057d6bbdb9f927a1f6c87b9cf657603d8",
+    "figure.png": "e4abfd6c7bcb0bb934d73fb18d9219c1d89ee9c954d5c4d0feee8787c43e8963",
+    "figure.svg": "d92004c484f7fbd2846866f45a02ddf0bae55494ad33fbb99f11fa688cf7ffa9",
+    "outlined.svg": "46a858d429f2275e46c9786db7a725f486077fdb4fc03e241b12765db89dbef0",
+    "thumb.png": "b2aea62f5ec122d7626c818c031dc89e02ab6a1655933ab8dfbbb1fd73aa5ed7"
   }
 }

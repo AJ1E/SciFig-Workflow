@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scifig-workflow-classic"
-version = "3.1.0.post1"
+version = "3.1.0.post2"
 description = "SciFig scientific plotting templates, themes, and figure checks"
 readme = "README.md"
 requires-python = ">=3.11"

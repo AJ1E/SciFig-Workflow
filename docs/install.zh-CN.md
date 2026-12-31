@@ -7,11 +7,11 @@
 ## 获取源码
 
 ```sh
-git clone https://github.com/AJ1E/SciFig-Workflow.git
+git clone --branch v0.2.0 https://github.com/AJ1E/SciFig-Workflow.git
 cd SciFig-Workflow
 ```
 
-如需复现首个发布版本，在 `git clone` 后加上 `--branch v0.1.0`。如果已经下载源码，直接进入含有顶层 `pyproject.toml` 的项目目录，跳过克隆步骤。
+如需复现首版，将版本标签换成 `v0.1.0`。如果已经下载源码，直接进入含有顶层 `pyproject.toml` 的项目目录，跳过克隆步骤。
 
 ## 按终端选择安装方式
 
@@ -42,7 +42,7 @@ python -I -m scifig_workflow --version
 scifig-workflow list
 ```
 
-标签 `v0.1.0` 对应的版本号为 `0.1.0`。列表应显示 12 个案例和 `paper`、`mono`、`talk` 三个主题。命令找不到或版本不符时，请参考[环境诊断](faq.zh-CN.md)。新开终端后，只需重新激活环境，即可继续[用 CSV 绘图](tutorial.zh-CN.md)。
+标签 `v0.2.0` 对应的版本号为 `0.2.0`。列表应显示 21 个案例和 `paper`、`mono`、`talk` 三个主题。命令找不到或版本不符时，请参考[环境诊断](faq.zh-CN.md)。新开终端后，只需重新激活环境，即可继续[用 CSV 绘图](tutorial.zh-CN.md)。
 
 可选的 [Classic 发行包](../classic/README.zh-CN.md) 有独立的安装说明。工作流和图廊均可单独使用。
 

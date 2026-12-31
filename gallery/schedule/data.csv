@@ -1,0 +1,8 @@
+task,station,start_min,end_min
+Cut frame,Bench,0,20
+Flash board,Electronics,5,19
+Check sensors,Test rig,10,35
+Assemble frame,Bench,24,45
+Wire harness,Electronics,25,40
+Fit board,Bench,48,62
+Run diagnostics,Test rig,64,82
