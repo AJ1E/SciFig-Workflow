@@ -59,3 +59,4 @@ jobs:
           scifig-classic doctor --json
           scifig-classic template list --json
           python -m pytest -q classic/tests/test_classic.py classic/tests/test_core.py classic/tests/test_doc_pipeline.py -m "not render"
+          python -m pytest -q tests/test_placement_and_review.py -k placement_verify

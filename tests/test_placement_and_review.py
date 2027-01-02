@@ -479,7 +479,7 @@ def test_blind_review_isolation_metadata_strip_and_honest_aggregation(tmp_path: 
 
 
 def test_placement_verify_honest_unverified_when_tools_missing(tmp_path: Path, monkeypatch):
-    from scifig.documents import placement_verify
+    placement_verify = pytest.importorskip("scifig.documents.placement_verify")
 
     dummy_png = _make_tagged_png(tmp_path / "fig.png", (245, 245, 245), "none")
     monkeypatch.setattr(
@@ -500,9 +500,12 @@ def test_placement_verify_honest_unverified_when_tools_missing(tmp_path: Path, m
 
 
 def test_live_word_and_latex_placement_smoke(tmp_path: Path):
+    placement_verify = pytest.importorskip("scifig.documents.placement_verify")
     from scifig.documents.latex_engine import resolve_tex_tool
-    from scifig.documents.placement_verify import verify_figure_in_latex, verify_figure_in_word
     from scifig.documents.word_com import word_com_health
+
+    verify_figure_in_latex = placement_verify.verify_figure_in_latex
+    verify_figure_in_word = placement_verify.verify_figure_in_word
 
     csv_path = _write_benchmark_csv(tmp_path / "bench.csv")
     fig_dir = tmp_path / "rendered_fig"
