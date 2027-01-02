@@ -2,6 +2,36 @@
 
 All notable changes to `AJ1E/SciFig-Workflow` are documented here.
 
+## [v4.0.0] — 2027-01-02
+
+### OpenSciFig 4.0 — System-Wide Scientific Communication & Manuscript Verification Upgrade
+Unified version bump to `4.0.0` across `scifig-workflow` and `scifig-workflow-classic` while preserving backward compatibility with all `v0.3.0` commands, APIs, and manifest schema v2.
+
+- **Core Upgrade 1 — Research-First Figure Planning (`planning.py`, `scifig-workflow plan`)**:
+  - Added 12-field `FigurePlan` schema, draft/submission validator (`validate_plan`), deterministic content router (`route_content`) separating figure / caption / prose / three-line table / supplement, and paper-wide `PaperStyleContract` with drift detection (`check_paper_contract_drift`).
+- **Core Upgrade 2 — Information Overload Inspector & Safe Reflow (`density.py`)**:
+  - Added live-canvas `inspect_density` measuring 40+ metrics across 8 calibrated heuristic profiles (`default`, `single_column`, `double_column`, `systems_dense`, `chinese_a4_146_5`, `nature`, `ieee`, `ml_conference`), including repeated legends, internal experiment IDs, undefined abbreviations, CJK-aware text coverage, decimal precision noise, and width-scaled effective font sizes.
+  - Added a 13-point coherence exemption gate protecting legitimate high-density small-multiples matrices (zero false positives on 3×3 / 3×4 system evaluation grids).
+  - Added `propose_refactors` (12 action types separating safe layout reflow from user-confirmed semantic changes) and `apply_safe_reflow` with bit-for-bit plotted data invariance verification.
+- **Core Upgrade 3 — 26-Type Task Selector, Vector Schematics & Three-Line Tables (`selector.py`, `schematics.py`, `plots.py`)**:
+  - Expanded generic CSV plotting (`PLOT_KINDS`) from 13 to 18 kinds (`cleveland_dot`, `forest`, `ecdf`, `histogram`, `time_series`, plus Pareto direction badges).
+  - Added 26-entry `CHART_CATALOG` and deterministic `select_chart` + `check_prohibited_design` (flagging decorative 3D bars, drop shadows, glossy gradients, and executive-dashboard clutter).
+  - Added deterministic pure-Matplotlib renderers for publication booktabs `three_line_table` (PDF/SVG/PNG + LaTeX + Markdown + CSV) and 6 schematic kinds (`algorithm_flow`, `network_diagram`, `neural_arch`, `control_block`, `system_arch`, `math_geometry`).
+- **Core Upgrade 4 — Evidence-Backed Academic Visual System (`visual_system.py`, `themes.json`)**:
+  - Added 7 academic style profiles (`ml_conference`, `ieee_tech`, `math_theory`, `systems_eval`, `nature_stats`, `zh_course_paper`, `zh_thesis`) with coordinated typography, stroke weights, and multi-channel encodings.
+  - Added pure-Python Machado 2009 CVD (protanomaly, deuteranomaly, tritanomaly) and BT.709 grayscale image simulation (`simulate_cvd_and_grayscale`) plus live-artist WCAG 2 / APCA / Oklab accessibility audit (`audit_accessibility`).
+- **Core Upgrade 5 — Real Word & LaTeX Placement Verification (`placement.py`, `scifig.documents.placement_verify`)**:
+  - Added 14 `PLACEMENT_PROFILES` (including Chinese A4 `146.5 mm`, IEEE, ACM, Nature, NeurIPS/ICLR, ICML, CVPR, SIAM), stdlib OOXML `.docx` width reader (`read_docx_layout`), LaTeX width resolver (`resolve_latex_width`), and scaling/font/rasterization auditor (`audit_placement`).
+  - Added copy-only real manuscript verification in Classic (`verify_figure_in_word` via isolated `WordCOMSession` and `verify_figure_in_latex` via TeX Live with `shell_escape=False`) exposed via `scifig-classic placement-verify`, honestly returning `status="unverified"` when Word COM or TeX Live is unavailable.
+- **Core Upgrade 6 — Scientific Correctness Audit & 100-Point Rubric (`science_audit.py`)**:
+  - Added `S01`–`S12` verifiable checks with honest `unverified`/`manual` boundaries, exact 100-point rubric (`20+15+15+10+10+10+5+5+5+5`), and 7 hard-fail scientific veto gates (`V01`–`V07`).
+- **Core Upgrade 7 — Multi-Design Structural Candidates & Blind Review (`candidates.py`, `blind_review.py`)**:
+  - Added structural candidate generation (`generate_candidates`) enforcing distinct `structural_fingerprint` digests (rejecting recolored clones) and coordinator/reviewer-split blind review packets (`prepare_blind_review`, `summarize_blind_review`) with `orig`/`swap` order-bias detection and honest `pending_visual_review` / `inconclusive_tie` states.
+- **Unified Production Pipeline & Benchmarks (`pipeline.py`, `tools/benchmark_v4.py`)**:
+  - Added `scifig-workflow run` supporting `fast`, `standard`, `strict`, and `submission` modes plus JSON config overrides, alongside new CLI subcommands (`plan`, `select`, `science-audit`, `placement`, `candidates`, `blind-review`, `schematic`) and expanded `scifig-sync doctor` font/v4 diagnostics.
+  - Added reproducible 12-class benchmark, 9 failure traps, P01 3×4 high-density positive control, and 146.5 mm Before/After + real Word/LaTeX showcase (`assets/v4/`).
+  - Removed unused `pytest-mpl` dependency from Classic `test` extra; updated bilingual docs (`docs/workflow_v4*.md`, `docs/research*.md`, `docs/upstream*.md`, `README*.md`) and skills.
+
 ## [v0.3.0] — 2026-12-31
 
 ### Unified Workflow & Architecture

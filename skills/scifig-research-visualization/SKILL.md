@@ -18,7 +18,7 @@ description: "Plan a scientific figure from a claim, a data table and the intend
    | Compare signed deviations across grids | `heatmaps` | Same reference, units and color limits |
    | Inspect missing observations | `plot` with explicit gaps | Expected acquisition times |
 
-3. Use `scifig-workflow list` to see the available cases. Each gallery case has a fixed subject, schema and labels. For new variables, map columns using `plot` or build a custom figure. Retain a read-only copy of the input and record transformations separately.
+3. Run OpenSciFig 4.0 planning and selection before plotting: `scifig-workflow plan init --question "<research question>" --out figure.plan.json`, validate/route with `scifig-workflow plan route figure.plan.json`, and rank from the 26-type catalog via `scifig-workflow select <data.csv> --purpose <task>`. For end-to-end execution (planning, rendering, density check, scientific audit, CVD simulation, and placement scaling), invoke `scifig-workflow run <data.csv> --x <x> --y <y> --mode standard|strict|submission --width-mm <width> --theme <style> --out <dir>`. Use `scifig-workflow list` to inspect all 26 catalog types, 21 gallery cases, and academic themes. Retain a read-only copy of the input and record transformations separately.
 4. Write a provisional caption stating the unit and comparison. Verify it against the plotted points and the source. Deliver the command, figure, caption, manifest and any unresolved question.
 
 ## Example

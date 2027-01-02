@@ -5,12 +5,13 @@ Use a fresh Python 3.11+ environment. Run from the repository root.
 请在全新的 Python 3.11 或更高版本环境中，从仓库根目录运行。
 
 ```sh
-python -m pip install ".[test]" build ruff
+python -m pip install ".[test]" build ruff twine
 python -m ruff check src tests
 python -m pytest
 python tools/catalog.py --check
 python skills/verify.py
 python -m build
+python -m twine check --strict dist/*
 ```
 
 On Windows, if `%TEMP%` permissions block pytest temporary directories, pass a local short path such as `python -m pytest --basetemp=.pytest_tmp` and remove it after the run.

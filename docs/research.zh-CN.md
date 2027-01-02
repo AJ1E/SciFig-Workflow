@@ -51,3 +51,13 @@
 | [matplotgym](https://arxiv.org/abs/2612.08586) · **预印本**，2026-12-05 | [第 1 版](https://arxiv.org/html/2612.08586v1)报告 265 篇论文的 668 项任务，选错数据占**总失分**的 43%。参考图只是多种合理方案之一。 | 先查选行、排除规则与聚合，再评布局。尚未核实同行评议版本。 |
 
 **试做一次盲评。** 隐去版本名，以相同宽度展示[两张配对图](comparison.zh-CN.md)。先问有多少人变慢，记录答案与用时，再询问偏好。下一位读者反向观看。用 CSV 和[数值测试](../tests/test_recompute.py)核对答案。[盲评流程](../skills/scifig-figure-blind-review/SKILL.md)是建议的验证方法，尚无证据表明某一版本能让读者回答得更好。
+
+## OpenSciFig 4.0 顶会案例与规则分层说明
+
+OpenSciFig 4.0 的版面、密度与科学性审计规则源自对 2025–2026 年公开可访问顶会/顶刊 PDF 页面的直接视觉检查——包括 CVPR 2025 [VGGT](https://arxiv.org/pdf/2503.11651) Fig. 2（清晰的空间分组架构图）、JMLR 2025 [Sucker 等](https://www.jmlr.org/papers/volume26/24-0486/24-0486.pdf) 第 20 页 Fig. 3（共享纵轴与双通道编码，以及重复图例反例）和 USENIX NSDI 2026 [Fang 等](https://www.usenix.org/system/files/nsdi26-fang.pdf) Fig. 22、[Luo 等](https://www.usenix.org/system/files/nsdi26-luo.pdf) Figs. 12/14/16（跨栏 3×4 合理高密度矩阵、单栏拥挤上限与显式 `×` 失败标注）——并结合官方出版指南制定。公开仓库不复制任何未经授权的论文原图。
+
+OpenSciFig 4.0 明确区分三类规则来源，避免将工程建议误作官方硬性标准：
+
+1. **已公开的出版商/会议规范**：版宽与技术要求核验自 [IEEE Author Center](https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/)（`3.5 / 7.16 in`、300/600 DPI、8–10 pt）、[ACM TAPS](https://authors.acm.org/proceedings/production-information/taps-production-workflow)（`3.33 / 7.0 in`、推荐矢量与替代文本）及 [Nature Portfolio](https://www.nature.com/nature/for-authors/final-submission)（`89 / 120–136 / 183 mm`、5–7 pt 无衬线字体、8 pt 粗体小写子图编号、0.25–1.0 pt 线宽）。而 `chinese_a4_146_5`（A4 `210 mm − 2 × 31.75 mm = 146.5 mm`）属于常见 A4 模板版心约定，可通过 `read_docx_layout` 按实际 `.docx` 模板自动覆盖，并非通用强制国标。
+2. **实测论文中的常见范式与缺陷**：共享顶部无边框图例与外缘坐标标签的跨栏多面板矩阵可保持清晰，而在单栏内硬塞 3 列以上数值图常使有效刻度字号跌至 `4–5 pt`；高频缺陷包括多子图重复图例、缺失误差带、灰度下不可分的纯色曲线、隐去 OOM/不收敛失败样本，以及图内文字与图注数值不一致。
+3. **可配置工程建议**：[density.py](../src/scifig_workflow/density.py) 中的复杂度阈值、[science_audit.py](../src/scifig_workflow/science_audit.py) 中的 100 分内部评分标准及限轮视觉精修建议均明确标注为工程启发式配置，而非官方会议硬规则。详见 [workflow_v4.zh-CN.md](workflow_v4.zh-CN.md)。

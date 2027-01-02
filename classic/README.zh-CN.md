@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-可选的 Python 科研绘图与学术文档排版扩展包。发行包名为 **scifig-workflow-classic 3.2.0**，导入名为 **scifig**（模块版本 3.2.0），命令为 **scifig-classic**。既可与 `scifig-workflow` 安装在同一本地统一虚拟环境中，也可安装在独立虚拟环境中（请避免安装 PyPI 上无关的同名包 `scifig`）。
+可选的 Python 科研绘图与学术文档排版扩展包。发行包名为 **scifig-workflow-classic 4.0.0**，导入名为 **scifig**（模块版本 4.0.0），命令为 **scifig-classic**。既可与 `scifig-workflow` 安装在同一本地统一虚拟环境中，也可安装在独立虚拟环境中（请避免安装 PyPI 上无关的同名包 `scifig`）。
 
 ## 生成第一张图
 

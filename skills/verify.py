@@ -91,15 +91,15 @@ def validate():
                 require(len(command) > 1 and command[0] == "scifig-classic",
                         f"{skill}: expected one scifig-classic CLI invocation per line")
                 actions.add(command[1])
-            require(actions <= {"document", "template", "latex", "equation", "table", "citation", "pdf", "preflight", "--version"},
+            require(actions <= {"document", "template", "latex", "equation", "table", "citation", "pdf", "preflight", "placement-verify", "--version"},
                     f"{skill}: unexpected academic-document CLI actions {sorted(actions)}")
         else:
             for command in commands:
                 require(len(command) > 1 and command[0] == "scifig-workflow",
                         f"{skill}: expected one CLI invocation per line")
                 actions.add(command[1])
-            require(actions <= {"gallery", "sample", "plot", "check", "recommend", "diagnose", "--version"}
-                    and "check" in actions and actions.intersection({"plot", "gallery"}),
+            require(actions <= {"gallery", "sample", "plot", "check", "recommend", "diagnose", "plan", "select", "science-audit", "placement", "candidates", "blind-review", "schematic", "run", "--version"}
+                    and "check" in actions and actions.intersection({"plot", "gallery", "run"}),
                     f"{skill}: include a render and file check")
         examples[skill] = tables, commands
     return examples

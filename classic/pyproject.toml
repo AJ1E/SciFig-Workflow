@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scifig-workflow-classic"
-version = "3.2.0"
+version = "4.0.0"
 description = "SciFig scientific plotting templates, themes, academic document engine, and figure checks"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -27,7 +27,7 @@ documents = [
 ]
 palettes = ["colorcet>=3.1", "SciencePlots>=2.1", "tol-colors>=2.2"]
 diagrams = ["graphviz>=0.20", "networkx>=3.3", "brokenaxes>=0.6"]
-test = ["pytest>=8", "pytest-mpl>=0.17"]
+test = ["pytest>=8"]
 
 [project.scripts]
 scifig-classic = "scifig.cli:main"

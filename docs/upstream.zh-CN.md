@@ -65,7 +65,7 @@ Classic 的[图示入口](../classic/src/scifig/backends/diagram.py)按扩展名
 | --- | --- | --- | --- |
 | [Graphviz 16.1.3](https://gitlab.com/graphviz/graphviz/-/releases/16.1.3) · 2026-12-06 | [EPL-2.0](https://graphviz.org/license/) | **外部调用** [diagram.py](../classic/src/scifig/backends/diagram.py) · [36](../classic/src/scifig/resources/templates/architecture/36_algorithm_flowchart/template.py) · [39](../classic/src/scifig/resources/templates/architecture/39_kalman_predict_update/template.py) | 调用 `dot` 对有向图自动布局。两例均有可编辑的 DOT 源文件。更换引擎或字体后请检查走线。 |
 | [Draw.io Desktop 33.0.9](https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.9) · 2026-12-24 | [GPLv3](https://github.com/jgraph/drawio-desktop/blob/v33.0.9/LICENSE) | **外部调用** [diagram.py](../classic/src/scifig/backends/diagram.py) · `_compile_drawio` | 模板 36–40 各附一份 XML 文件，可用桌面程序的命令行导出修改结果。所列许可对应桌面项目，导入图形另查。 |
-| [D2 0.12.1](https://github.com/d2lang/d2/releases/tag/v0.12.1) · 2026-12-26 | MPL-2.0 | **外部调用** [d2_backend.py](../classic/src/scifig/backends/d2_backend.py) → [svg_backend.py](../classic/src/scifig/backends/svg_backend.py) | 可用 ELK 或 Dagre 编排自备系统图。SVG 规范化可能改变文字所占空间，需按最终尺寸检查连线。 |
+| [D2 0.12.2](https://github.com/d2lang/d2/releases/tag/v0.12.2) · 2026-12-30 | MPL-2.0 | **外部调用** [d2_backend.py](../classic/src/scifig/backends/d2_backend.py) → [svg_backend.py](../classic/src/scifig/backends/svg_backend.py) | 可用 ELK 或 Dagre 编排自备系统图。SVG 规范化可能改变文字所占空间，需按最终尺寸检查连线。 |
 | [Inkscape 1.4.4](https://inkscape.org/release/inkscape-1.4.4/) · 2026-05-06 | [GPLv2](https://inkscape.org/about/license/) | **外部调用** [svg_backend.py](../classic/src/scifig/backends/svg_backend.py) · [export.py](../classic/src/scifig/export.py) | 可把 SVG 转为 PDF 或将文字转曲。转曲前保留含可编辑文字的版本。普通绘图的可选导出在元数据中以 `inkscape_pdf` 记录实际使用情况。 |
 | [Typst 0.15.1](https://github.com/typst/typst/releases/tag/v0.15.1) · 2026-07-17 | Apache-2.0 | **外部调用** [typst_backend.py](../classic/src/scifig/backends/typst_backend.py) · `compile_typst` | 可编译自备的数学图示 `.typ` 文件，用 PyMuPDF 读取 PDF。离线运行前先备好字体与导入包。 |
 | [CeTZ 0.5.3](https://typst.app/universe/package/cetz/0.5.3/) · 2026-10-21 | LGPL-3.0-or-later | **缓存探测** [typst_backend.py](../classic/src/scifig/backends/typst_backend.py) · `probe_typst_packages` | 适合在 Typst 中按坐标绘图。探测函数查找 0.5.3，使用时须在源文件中导入并确保包可用。此处未附带 CeTZ 库。 |
@@ -110,6 +110,14 @@ Classic 的[图示入口](../classic/src/scifig/backends/diagram.py)按扩展名
 | [Bokeh 3.10.2](https://pypi.org/project/bokeh/3.10.2/) · 2026-11-05 | BSD-3-Clause | **仅列为选项** [workflow.py](../src/scifig_workflow/workflow.py) | 联动选择适合浏览器仪表板。Python 回调可能需要服务器。CSV 命令输出静态文件。 |
 | [Altair 6.4.0](https://pypi.org/project/altair/6.4.0/) · 2026-12-07 | BSD-3-Clause | **仅列为选项** [cases.py](../src/scifig_workflow/cases.py) | Vega-Lite 规范适合声明式视觉编码。SciFig 示例直接绘制 Matplotlib 图元，无法直接读取这类规范。 |
 | [plotnine 0.15.9](https://pypi.org/project/plotnine/0.15.9/) · 2026-11-03 | MIT | **仅列为选项** [cases.py](../src/scifig_workflow/cases.py) | 基于 Matplotlib 的分层静态绘图语法。迁移现有示例需要重新映射图层和主题。 |
+
+## OpenSciFig 4.0 依赖与许可证核查记录（2027-01-02 核对）
+
+在 OpenSciFig 4.0 升级过程中，候选绘图、配色与图表质检库均核验了上游 `LICENSE` 文件，同时严控核心包 `scifig-workflow` 仍仅依赖 4 个轻量运行库（`matplotlib`、`numpy`、`pillow`、`pypdf`）：
+
+- **零新增核心依赖**：Machado 2009 色觉/灰度模拟、Oklab 色差与 APCA 对比度计算、OOXML `.docx` 版心读取及 LaTeX 宽度解析均在 `scifig_workflow` 内部以纯 Python + NumPy/Pillow 实现。
+- **清理冗余测试依赖**：移除 `classic/pyproject.toml` `test` 扩展中未实际调用的 `pytest-mpl`。SciFig 通过画布几何测量、数据一致性与文件哈希校验质量，而非依赖易受字体版本影响的像素哈希。
+- **许可证风险隔离**：严格排除强传染性协议或缺少 `LICENSE` 文件的外部项目（例如 `pypalettes` 在 PyPI 标称 MIT 但源码 `LICENSE.note` 为 GPL-3、`patchworklib` GPL-3.0、`Tavotto` AGPL-3.0 等），不引入存在许可隐患的依赖；MIT 许可的 `coloraide` 作为 Classic 色彩空间工具的后续可选参考保留。
 
 <a id="verification"></a>
 

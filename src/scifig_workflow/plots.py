@@ -30,6 +30,11 @@ PLOT_KINDS = (
     "ablation",
     "tradeoff",
     "multi_panel",
+    "cleveland_dot",
+    "forest",
+    "ecdf",
+    "histogram",
+    "time_series",
 )
 STATS = ("sd", "sem", "iqr", "minmax")
 
@@ -285,7 +290,53 @@ def _figure_legend(fig, handles, labels):
 
 
 def _series_color(idx, theme):
-    return "#252525" if theme == "mono" else COLORS[idx % len(COLORS)]
+    if theme == "mono":
+        return "#252525"
+    from .visual_system import ACADEMIC_STYLES
+    if theme in ACADEMIC_STYLES:
+        pal = ACADEMIC_STYLES[theme]["palette"]
+        return pal[idx % len(pal)]
+    return COLORS[idx % len(COLORS)]
+
+
+def direct_label_lines(ax, lines, labels, *, fontsize=8.0, min_gap_frac=0.075):
+    """Place collision-aware direct labels at the right endpoint of each line.
+
+    Pure-Python greedy vertical spacing so legends can be omitted cleanly for
+    2–5 distinct series without hiding curves.
+    """
+    entries = []
+    for line, label in zip(lines, labels):
+        if not label:
+            continue
+        xd = np.asarray(line.get_xdata(), dtype=float)
+        yd = np.asarray(line.get_ydata(), dtype=float)
+        valid = np.isfinite(xd) & np.isfinite(yd)
+        if not valid.any():
+            continue
+        idx = int(np.argmax(xd[valid]))
+        entries.append([float(xd[valid][idx]), float(yd[valid][idx]), str(label), line.get_color()])
+    if not entries:
+        return []
+    entries.sort(key=lambda item: item[1])
+    y0, y1 = ax.get_ylim()
+    span_y = max(abs(y1 - y0), 1e-9)
+    min_gap = span_y * min_gap_frac
+    placed_y = [e[1] for e in entries]
+    for i in range(1, len(placed_y)):
+        if placed_y[i] - placed_y[i - 1] < min_gap:
+            placed_y[i] = placed_y[i - 1] + min_gap
+    x0, x1 = ax.get_xlim()
+    x_pad = (x1 - x0) * 0.02
+    ax.set_xlim(x0, x1 + (x1 - x0) * 0.22)
+    texts = []
+    for (ex, _ey, lbl, col), py in zip(entries, placed_y):
+        txt = ax.text(
+            ex + x_pad, py, lbl, color=col, fontsize=fontsize,
+            va="center", ha="left", fontweight="semibold", clip_on=False,
+        )
+        texts.append(txt)
+    return texts
 
 
 def _parse_higher_is_better(value):
@@ -1215,6 +1266,15 @@ def _draw_tradeoff(ax, rows, *, x, y, group, higher_is_better, log_y, theme):
                 bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.82),
             )
     ax.margins(x=0.12, y=0.16)
+    arrow = ("Better \u2197" if x_higher else "Better \u2196") if y_higher else ("Better \u2198" if x_higher else "Better \u2199")
+    corner_x = 0.97 if x_higher else 0.03
+    corner_y = 0.95 if y_higher else 0.05
+    ax.text(
+        corner_x, corner_y, arrow, transform=ax.transAxes,
+        ha="right" if x_higher else "left", va="top" if y_higher else "bottom",
+        fontsize=8.0, fontweight="bold", color=f_color,
+        bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor=f_color, lw=0.7, alpha=0.92),
+    )
     ax.grid(axis="both", color="#dce5ea", linewidth=0.6)
     ax.set_axisbelow(True)
     if log_y:
@@ -1229,6 +1289,268 @@ def _draw_tradeoff(ax, rows, *, x, y, group, higher_is_better, log_y, theme):
     )
     return dict(handles=handles, labels=labels, missing_y=missing,
                 statistic=stat_text, processing=proc_text, show_local_legend=True)
+
+
+def _draw_cleveland_dot(ax, rows, *, x, y, group, low, high, stat, sort_by, log_y, theme, group_order):
+    """Horizontal Cleveland dot plot for ranked category comparison without zero-bar bloat."""
+    if low and stat:
+        raise ValueError("Supply either --low/--high or --stat for cleveland_dot, not both.")
+    categories = list(dict.fromkeys(_clean_label(r[x], x, i) for i, r in enumerate(rows, 1)))
+    groups = group_order if group else [""]
+    cells = {(c, g): [] for c in categories for g in groups}
+    bounds = {}
+    missing = 0
+    for idx, row in enumerate(rows, 1):
+        c = _clean_label(row[x], x, idx)
+        g = row[group] if group else ""
+        if not row[y].strip():
+            missing += 1
+            continue
+        val = _finite_number(row[y], y, idx)
+        if log_y and val <= 0:
+            raise ValueError(f"Record {idx}: a log axis requires positive values.")
+        cells[(c, g)].append(val)
+        if low:
+            u = _finite_number(row[low], low, idx)
+            v = _finite_number(row[high], high, idx)
+            if not u <= val <= v:
+                raise ValueError(f"Record {idx}: check that low <= y <= high.")
+            bounds[(c, g)] = (u, v)
+
+    if sort_by in ("asc", "desc"):
+        def _cat_key(cat):
+            vals = [v for g in groups for v in cells[(cat, g)]]
+            return float(np.mean(vals)) if vals else math.nan
+        categories = sorted(categories, key=_cat_key, reverse=(sort_by == "desc"))
+
+    y_pos = np.arange(len(categories), dtype=float)
+    for y_i in y_pos:
+        ax.axhline(y_i, color="#e6edf2", lw=0.75, zorder=0)
+
+    n_groups = len(groups)
+    step = 0.45 / max(n_groups, 1)
+    handles, labels = [], []
+    for j, g in enumerate(groups):
+        dodge = (j - (n_groups - 1) / 2.0) * step
+        xs_p, ys_p, lo_e, hi_e = [], [], [], []
+        for i, c in enumerate(categories):
+            vals = cells[(c, g)]
+            if not vals:
+                continue
+            if low:
+                center = vals[0]
+                lo_v, hi_v = bounds[(c, g)]
+            elif stat:
+                center, lo_v, hi_v = _compute_stat(vals, stat)
+            else:
+                center = float(np.mean(vals)) if len(vals) > 1 else vals[0]
+                lo_v = hi_v = center
+            xs_p.append(center)
+            ys_p.append(i + dodge)
+            lo_e.append(max(0.0, center - lo_v))
+            hi_e.append(max(0.0, hi_v - center))
+        if not xs_p:
+            continue
+        color = _series_color(j, theme)
+        if low or stat:
+            h = ax.errorbar(
+                xs_p, ys_p, xerr=[lo_e, hi_e], fmt=MARKERS[j % len(MARKERS)],
+                color=color, ecolor=color, markeredgecolor="white", ms=6.5, lw=1.4,
+                capsize=2.5, label=g, zorder=3,
+            )
+        else:
+            h = ax.scatter(
+                xs_p, ys_p, color=color, marker=MARKERS[j % len(MARKERS)],
+                s=44, edgecolors="white", linewidths=0.6, label=g, zorder=3,
+            )
+        handles.append(h)
+        labels.append(g)
+
+    _apply_categorical_ticks(ax, categories, "y")
+    ax.invert_yaxis()
+    ax.grid(axis="x", color="#dce5ea", linewidth=0.6)
+    ax.set_axisbelow(True)
+    if log_y:
+        _apply_log_axis(ax, "x")
+    stat_text = _stat_description(stat) if stat else ("Supplied point + interval" if low else "Exact category dot values")
+    proc_text = f"Horizontal Cleveland dot plot; category order={sort_by or 'input'}."
+    return dict(handles=handles, labels=labels, missing_y=missing, statistic=stat_text, processing=proc_text)
+
+
+def _draw_forest(ax, rows, *, x, y, low, high, stat, baseline, sort_by, log_y, theme):
+    """Effect-size forest plot with reference line and interval endpoints."""
+    if low and stat:
+        raise ValueError("Supply either --low/--high or --stat for forest plot, not both.")
+    categories = list(dict.fromkeys(_clean_label(r[x], x, i) for i, r in enumerate(rows, 1)))
+    cells = {c: [] for c in categories}
+    bounds = {}
+    missing = 0
+    for idx, row in enumerate(rows, 1):
+        c = _clean_label(row[x], x, idx)
+        if not row[y].strip():
+            missing += 1
+            continue
+        val = _finite_number(row[y], y, idx)
+        cells[c].append(val)
+        if low:
+            u = _finite_number(row[low], low, idx)
+            v = _finite_number(row[high], high, idx)
+            if not u <= val <= v:
+                raise ValueError(f"Record {idx}: check that low <= y <= high.")
+            bounds[c] = (u, v)
+
+    items = []
+    for c in categories:
+        vals = cells[c]
+        if not vals:
+            continue
+        if low:
+            center, (lo_v, hi_v) = vals[0], bounds[c]
+        elif stat:
+            center, lo_v, hi_v = _compute_stat(vals, stat)
+        elif len(vals) >= 2:
+            center, lo_v, hi_v = _compute_stat(vals, "sd")
+        else:
+            center = lo_v = hi_v = vals[0]
+        items.append((c, center, lo_v, hi_v))
+    if sort_by == "asc":
+        items.sort(key=lambda t: t[1])
+    elif sort_by == "desc":
+        items.sort(key=lambda t: t[1], reverse=True)
+
+    ref = _try_finite(str(baseline)) if baseline is not None else (1.0 if log_y else 0.0)
+    if ref is None:
+        ref = 0.0
+    ax.axvline(ref, color="#536577", ls="--", lw=1.1, zorder=1)
+    color = _series_color(0, theme)
+    y_pos = np.arange(len(items), dtype=float)
+    centers = np.array([t[1] for t in items], dtype=float)
+    lo_e = np.maximum(0.0, centers - np.array([t[2] for t in items], dtype=float))
+    hi_e = np.maximum(0.0, np.array([t[3] for t in items], dtype=float) - centers)
+    ax.errorbar(
+        centers, y_pos, xerr=[lo_e, hi_e], fmt="o", color=color, ecolor=color,
+        markeredgecolor="white", ms=6.2, lw=1.6, capsize=3.0, zorder=3,
+    )
+    _apply_categorical_ticks(ax, [t[0] for t in items], "y")
+    ax.invert_yaxis()
+    ax.grid(axis="x", color="#dce5ea", linewidth=0.6)
+    ax.set_axisbelow(True)
+    if log_y:
+        _apply_log_axis(ax, "x")
+    stat_text = f"Effect estimate with interval (reference={ref:g})"
+    proc_text = "Horizontal forest plot with explicit null/reference line; endpoints preserved."
+    return dict(handles=[], labels=[], missing_y=missing, statistic=stat_text, processing=proc_text)
+
+
+def _draw_ecdf(ax, rows, *, x, y, group, log_x, theme, group_order):
+    """Right-continuous empirical cumulative distribution function (ECDF) step plot."""
+    groups = {g: [] for g in group_order} if group else {"": []}
+    missing = 0
+    for idx, row in enumerate(rows, 1):
+        g = row[group] if group else ""
+        if not row[y].strip():
+            missing += 1
+            continue
+        val = _finite_number(row[y], y, idx)
+        if log_x and val <= 0:
+            raise ValueError(f"Record {idx}: a log x-axis requires positive values.")
+        groups.setdefault(g, []).append(val)
+
+    handles, labels = [], []
+    counts = {}
+    for j, (name, vals) in enumerate(groups.items()):
+        if not vals:
+            continue
+        arr = np.sort(np.asarray(vals, dtype=float))
+        uniq, idx_last = np.unique(arr, return_counts=True)
+        cdf = np.cumsum(idx_last) / len(arr)
+        color = _series_color(j, theme)
+        line, = ax.step(
+            uniq, cdf, where="post", color=color, lw=1.8,
+            ls=LINESTYLES[j % len(LINESTYLES)], label=f"{name} (n={len(arr)})" if name else f"n={len(arr)}",
+        )
+        handles.append(line)
+        labels.append(line.get_label())
+        counts[name or "all"] = len(arr)
+    if not handles:
+        raise ValueError("No finite observations for ECDF.")
+    ax.set_ylim(-0.02, 1.04)
+    ax.grid(axis="both", color="#dce5ea", linewidth=0.6)
+    ax.set_axisbelow(True)
+    if log_x:
+        _apply_log_axis(ax, "x")
+    stat_text = f"Right-continuous empirical CDF ({', '.join(f'{k}: n={v}' for k, v in counts.items())})"
+    proc_text = "Exact sorted values; tied observations collapsed into single vertical jumps."
+    return dict(handles=handles, labels=labels, missing_y=missing, statistic=stat_text, processing=proc_text)
+
+
+def _draw_histogram(ax, rows, *, y, group, log_x, theme, group_order):
+    """Shared-bin deterministic histogram across raw observations."""
+    groups = {g: [] for g in group_order} if group else {"": []}
+    missing = 0
+    all_vals = []
+    for idx, row in enumerate(rows, 1):
+        g = row[group] if group else ""
+        if not row[y].strip():
+            missing += 1
+            continue
+        val = _finite_number(row[y], y, idx)
+        if log_x and val <= 0:
+            raise ValueError(f"Record {idx}: a log x-axis requires positive values.")
+        groups.setdefault(g, []).append(val)
+        all_vals.append(val)
+    if not all_vals:
+        raise ValueError("No finite observations for histogram.")
+    arr_all = np.asarray(all_vals, dtype=float)
+    n_bins = max(5, min(25, int(math.ceil(math.sqrt(len(arr_all))))))
+    if log_x:
+        edges = np.geomspace(float(np.min(arr_all)), float(np.max(arr_all)), n_bins + 1)
+    else:
+        edges = np.linspace(float(np.min(arr_all)), float(np.max(arr_all)), n_bins + 1)
+    if edges[0] == edges[-1]:
+        edges = np.linspace(edges[0] - 0.5, edges[0] + 0.5, 6)
+
+    handles, labels = [], []
+    multi = sum(1 for v in groups.values() if v) > 1
+    for j, (name, vals) in enumerate(groups.items()):
+        if not vals:
+            continue
+        color = _series_color(j, theme)
+        _, _, patches = ax.hist(
+            vals, bins=edges, color=color, edgecolor="white", linewidth=0.6,
+            alpha=0.55 if multi else 0.88, histtype="bar",
+            label=f"{name} (n={len(vals)})" if name else f"n={len(vals)}",
+        )
+        if patches:
+            handles.append(patches[0])
+            labels.append(f"{name} (n={len(vals)})" if name else f"n={len(vals)}")
+    ax.set_ylim(bottom=0)
+    ax.grid(axis="y", color="#dce5ea", linewidth=0.6)
+    ax.set_axisbelow(True)
+    if log_x:
+        _apply_log_axis(ax, "x")
+    stat_text = f"Shared-bin count histogram ({len(edges) - 1} bins, total n={len(all_vals)})"
+    proc_text = "Exact raw observations binned on shared edges; zero y-baseline enforced."
+    return dict(handles=handles, labels=labels, missing_y=missing, statistic=stat_text, processing=proc_text)
+
+
+def _draw_time_series(ax, rows, *, x, y, group, low, high, stat, log_y, theme,
+                      x_mode, x_nums, x_meta, group_order):
+    """Gap-preserving time-series trajectory (auto-band when bounds/stat supplied)."""
+    if low or stat:
+        res = _draw_error_band(
+            ax, rows, x=x, y=y, group=group, low=low, high=high, stat=stat,
+            log_y=log_y, theme=theme, x_mode=x_mode, x_nums=x_nums, x_meta=x_meta,
+            group_order=group_order,
+        )
+    else:
+        res = _draw_line_or_scatter(
+            ax, rows, x=x, y=y, group=group, low=None, high=None, kind="line",
+            log_y=log_y, theme=theme, x_mode=x_mode, x_nums=x_nums, x_meta=x_meta,
+            group_order=group_order,
+        )
+    res["processing"] += " Time steps are temporally ordered (not independent iid replicates)."
+    return res
 
 
 def render_generic_plot(fig, rows, *, x, y, z=None, group=None, facet=None,
@@ -1437,6 +1759,32 @@ def render_generic_plot(fig, rows, *, x, y, z=None, group=None, facet=None,
                 ax, prows, x=x, y=y, group=effective_group,
                 higher_is_better=higher_is_better, log_y=log_y, theme=theme,
             )
+        elif effective_kind == "cleveland_dot":
+            res = _draw_cleveland_dot(
+                ax, prows, x=x, y=y, group=effective_group, low=low, high=high,
+                stat=stat, sort_by=sort_by, log_y=log_y, theme=theme, group_order=group_order,
+            )
+        elif effective_kind == "forest":
+            res = _draw_forest(
+                ax, prows, x=x, y=y, low=low, high=high, stat=stat,
+                baseline=baseline, sort_by=sort_by, log_y=log_y, theme=theme,
+            )
+        elif effective_kind == "ecdf":
+            res = _draw_ecdf(
+                ax, prows, x=x, y=y, group=effective_group, log_x=log_x,
+                theme=theme, group_order=group_order,
+            )
+        elif effective_kind == "histogram":
+            res = _draw_histogram(
+                ax, prows, y=y, group=effective_group, log_x=log_x,
+                theme=theme, group_order=group_order,
+            )
+        elif effective_kind == "time_series":
+            res = _draw_time_series(
+                ax, prows, x=x, y=y, group=effective_group, low=low, high=high,
+                stat=stat, log_y=log_y, theme=theme, x_mode=px_mode,
+                x_nums=px_nums, x_meta=px_meta, group_order=group_order,
+            )
         else:
             raise ValueError(f"Unsupported plot kind {effective_kind!r}.")
 
@@ -1447,9 +1795,9 @@ def render_generic_plot(fig, rows, *, x, y, z=None, group=None, facet=None,
             if lbl and lbl not in legend_handles:
                 legend_handles[lbl] = h
 
-        if log_x:
-            if effective_kind not in ("line", "scatter", "error_band", "sensitivity", "tradeoff") or px_mode != "numeric":
-                raise ValueError("--log-x requires a numeric x axis on line, scatter, error_band, sensitivity, or tradeoff.")
+        if log_x and effective_kind not in ("ecdf", "histogram"):
+            if effective_kind not in ("line", "scatter", "error_band", "sensitivity", "tradeoff", "time_series") or px_mode != "numeric":
+                raise ValueError("--log-x requires a numeric x axis on line, scatter, error_band, sensitivity, tradeoff, or time_series.")
             if any(v <= 0 for v in px_nums if v is not None):
                 raise ValueError("A log x-axis requires strictly positive x values.")
             _apply_log_axis(ax, "x")
@@ -1462,7 +1810,15 @@ def render_generic_plot(fig, rows, *, x, y, z=None, group=None, facet=None,
             if (effective_kind == "ablation" and baseline is not None and not ylabel)
             else (ylabel or y)
         )
-        if eff_orient == "horizontal" and effective_kind in ("grouped_bar", "point_interval", "box", "violin", "ablation"):
+        if effective_kind == "ecdf":
+            x_text = xlabel or y
+            y_text = ylabel or "Empirical CDF"
+        elif effective_kind == "histogram":
+            x_text = xlabel or y
+            y_text = ylabel or "Count"
+        elif effective_kind in ("cleveland_dot", "forest") or (
+            eff_orient == "horizontal" and effective_kind in ("grouped_bar", "point_interval", "box", "violin", "ablation")
+        ):
             x_text = default_y_lbl
             y_text = xlabel or x
         else:

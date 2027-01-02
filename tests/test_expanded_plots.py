@@ -304,7 +304,68 @@ def test_multi_panel_and_facet_labels(tmp_path):
     assert "a   CIFAR" in svg_text and "b   MNIST" in svg_text
     meta = json.loads((out / "manifest.json").read_text("utf-8"))
     _check_outputs(out, src, meta)
-    assert len(PLOT_KINDS) == 13
+    assert len(PLOT_KINDS) == 18
+
+
+def test_v4_plot_kinds_cleveland_forest_ecdf_histogram_timeseries(tmp_path):
+    # 1. cleveland_dot
+    cdot_src = _write_csv(
+        tmp_path / "cdot.csv",
+        """
+        solver,runtime_ms,low,high
+        SQP-QR,1.2,1.0,1.4
+        IPM,2.8,2.4,3.1
+        OSQP,1.9,1.7,2.2
+        """,
+    )
+    meta = plot(cdot_src, x="solver", y="runtime_ms", low="low", high="high",
+                kind="cleveland_dot", sort_by="asc", theme="ml_conference",
+                width_mm=146.5, dpi=90, out=tmp_path / "out_cdot")
+    _check_outputs(tmp_path / "out_cdot", cdot_src, meta)
+
+    # 2. forest
+    forest_meta = plot(cdot_src, x="solver", y="runtime_ms", low="low", high="high",
+                       kind="forest", baseline="1.5", theme="ieee_tech",
+                       width_mm=88.9, dpi=90, out=tmp_path / "out_forest")
+    _check_outputs(tmp_path / "out_forest", cdot_src, forest_meta)
+
+    # 3. ecdf & histogram
+    dist_src = _write_csv(
+        tmp_path / "dist.csv",
+        """
+        id,latency_ms,method
+        1,10.2,Fast
+        2,12.1,Fast
+        3,11.5,Fast
+        4,14.0,Fast
+        5,18.2,Base
+        6,22.4,Base
+        7,25.0,Base
+        8,19.8,Base
+        """,
+    )
+    ecdf_meta = plot(dist_src, x="id", y="latency_ms", group="method", kind="ecdf",
+                     theme="systems_eval", width_mm=146.5, dpi=90, out=tmp_path / "out_ecdf")
+    _check_outputs(tmp_path / "out_ecdf", dist_src, ecdf_meta)
+    hist_meta = plot(dist_src, x="id", y="latency_ms", group="method", kind="histogram",
+                     theme="math_theory", width_mm=146.5, dpi=90, out=tmp_path / "out_hist")
+    _check_outputs(tmp_path / "out_hist", dist_src, hist_meta)
+
+    # 4. time_series with gap
+    ts_src = _write_csv(
+        tmp_path / "ts.csv",
+        """
+        step,error,filter
+        1,0.8,KF
+        2,,KF
+        3,0.4,KF
+        4,0.2,KF
+        """,
+    )
+    ts_meta = plot(ts_src, x="step", y="error", group="filter", kind="time_series",
+                   theme="zh_course_paper", width_mm=146.5, dpi=90, out=tmp_path / "out_ts")
+    assert ts_meta["missing_y"] == 1
+    _check_outputs(tmp_path / "out_ts", ts_src, ts_meta)
 
 
 def test_review_fixes_log_x_ablation_delta_tradeoff_default_and_gutter_labels(tmp_path):

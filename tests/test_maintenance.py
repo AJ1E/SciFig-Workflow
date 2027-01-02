@@ -55,3 +55,20 @@ def test_cli_status_json(capsys):
     assert rc == 0
     payload = json.loads(capsys.readouterr().out)
     assert "scifig_workflow" in payload and "git" in payload
+
+
+def test_privacy_scan_extended_patterns_and_fail_closed(tmp_path: Path, monkeypatch):
+    # Fail closed if git ls-files errors
+    monkeypatch.setattr(maintenance, "_git", lambda *args, cwd=None: (128, "fatal: not a git repo"))
+    err_findings = maintenance.scan_private_leaks(tmp_path)
+    assert err_findings and err_findings[0]["file"] == "<git>"
+
+    # Catch macOS /Users/, ghp_, sk-proj-, and D:\Projects\ paths via NUL-delimited ls-files
+    mac_path = "/Users/" + "alice/private"
+    gh_pat = "ghp_" + "a1b2c3d4e5f6g7h8i9j0k1l2"
+    sk_pat = "sk-proj-" + "a1b2c3d4e5f6g7h8i9j0k1l2"
+    win_proj = "D:\\Projects\\" + "SecretPaper\\notes.txt"
+    (tmp_path / "leak.txt").write_text(f"{mac_path}\n{gh_pat}\n{sk_pat}\n{win_proj}\n", encoding="utf-8")
+    monkeypatch.setattr(maintenance, "_git", lambda *args, cwd=None: (0, "leak.txt\x00"))
+    found = maintenance.scan_private_leaks(tmp_path)
+    assert len(found) >= 4

@@ -32,9 +32,11 @@ from . import __file__ as WF_FILE, __version__ as WF_VERSION
 
 GENERIC_LEAK_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"(?i)[A-Za-z]:[/\\]Users[/\\][^/\\\s\"'<>|]+"),
+    re.compile(r"(?i)[D-Z]:[/\\](?:Projects|Work|Research)[/\\][^/\\\s\"'<>|]+"),
+    re.compile(r"/Users/[A-Za-z0-9._-]+/"),
     re.compile(r"/home/[A-Za-z0-9._-]+/"),
-    re.compile(r"gho_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"),
-    re.compile(r"sk-[A-Za-z0-9]{24,}|AIza[0-9A-Za-z\-_]{30,}"),
+    re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"),
+    re.compile(r"sk-(?:proj-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z\-_]{30,}"),
     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
 )
 
@@ -329,10 +331,39 @@ def run_doctor(
         github_ok = _run(["gh", "auth", "status"], cwd=root, timeout=15).returncode == 0
 
     skills = _skills_status(root, in_repo)
+    # Font diagnostics (check installed Latin & CJK families via matplotlib)
+    font_diag: dict[str, Any] = {"checked": False, "latin_available": [], "cjk_available": []}
+    try:
+        from matplotlib import font_manager
+
+        installed = {f.name for f in font_manager.fontManager.ttflist}
+        latin_candidates = ["DejaVu Sans", "Arial", "Helvetica", "Times New Roman", "Liberation Sans", "STIXGeneral"]
+        cjk_candidates = ["SimSun", "SimHei", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Serif CJK SC", "Source Han Sans SC", "FangSong", "KaiTi"]
+        font_diag = {
+            "checked": True,
+            "latin_available": [f for f in latin_candidates if f in installed],
+            "cjk_available": [f for f in cjk_candidates if f in installed],
+        }
+    except Exception as exc:  # pragma: no cover
+        font_diag["error"] = str(exc)
+
+    v4_modules = {}
+    for mod_name in (
+        "planning", "density", "selector", "schematics",
+        "visual_system", "science_audit", "placement",
+        "candidates", "blind_review", "pipeline",
+    ):
+        try:
+            __import__(f"scifig_workflow.{mod_name}")
+            v4_modules[mod_name] = True
+        except Exception:
+            v4_modules[mod_name] = False
+
     ok = (
         all(v is not None for v in core_status.values())
         and namespace_ok
         and not skills["stale_references"]
+        and all(v4_modules.values())
     )
     return {
         "ok": ok,
@@ -340,6 +371,8 @@ def run_doctor(
         "core_packages": core_status,
         "optional_packages": opt_status,
         "toolchains": tools,
+        "fonts": font_diag,
+        "v4_modules": v4_modules,
         "classic": classic,
         "namespace": {"ok": namespace_ok, "note": namespace_note},
         "word_com": word_health,
@@ -352,11 +385,51 @@ def run_doctor(
     }
 
 
+def _scan_text(rel: str, text: str, patterns: list[re.Pattern[str]], findings: list[dict[str, Any]]) -> None:
+    for pat in patterns:
+        m = pat.search(text)
+        if m:
+            findings.append({"file": rel, "pattern": pat.pattern, "match": m.group(0)[:60]})
+
+
+def _scan_archive_entries(archive_path: Path, patterns: list[re.Pattern[str]]) -> list[dict[str, Any]]:
+    import tarfile
+    import zipfile
+
+    issues: list[dict[str, Any]] = []
+    forbidden_parts = {".local", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache"}
+    try:
+        if archive_path.suffix == ".whl" or archive_path.suffix == ".zip":
+            with zipfile.ZipFile(archive_path) as zf:
+                names = zf.namelist()
+        elif archive_path.name.endswith(".tar.gz"):
+            with tarfile.open(archive_path, "r:gz") as tf:
+                names = tf.getnames()
+        else:
+            return issues
+    except Exception as exc:
+        return [{"file": archive_path.name, "reason": f"failed to inspect archive: {exc}"}]
+    for name in names:
+        parts = set(name.replace("\\", "/").split("/"))
+        bad = parts & forbidden_parts
+        if bad:
+            issues.append({"file": f"{archive_path.name}:{name}", "reason": f"forbidden archive path segment {sorted(bad)}"})
+        for pat in patterns:
+            if pat.search(name):
+                issues.append({"file": f"{archive_path.name}:{name}", "reason": "archive entry name matched privacy pattern"})
+    return issues
+
+
 def scan_private_leaks(repo_root: Path | None = None) -> list[dict[str, Any]]:
-    """Scan tracked AND untracked non-ignored files for private paths or secrets."""
+    """Scan tracked AND untracked non-ignored files (plus PNG/PDF metadata) for private paths or secrets."""
     root, _ = resolve_repo_root(repo_root)
-    rc, files_out = _git("ls-files", "--cached", "--others", "--exclude-standard", cwd=root)
-    candidates = [line.strip() for line in files_out.splitlines() if line.strip()] if rc == 0 else []
+    rc, files_out = _git("ls-files", "-z", "--cached", "--others", "--exclude-standard", cwd=root)
+    if rc != 0:
+        return [{"file": "<git>", "reason": f"git ls-files failed (rc={rc}); failing closed."}]
+    if "\x00" in files_out:
+        candidates = [entry for entry in files_out.split("\x00") if entry]
+    else:
+        candidates = [line.strip() for line in files_out.splitlines() if line.strip()]
     patterns = [*GENERIC_LEAK_PATTERNS, *_load_extra_privacy_patterns()]
     findings: list[dict[str, Any]] = []
     for rel in candidates:
@@ -366,16 +439,39 @@ def scan_private_leaks(repo_root: Path | None = None) -> list[dict[str, Any]]:
         p = root / rel
         if not p.is_file():
             continue
-        if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".zip", ".whl", ".gz"}:
+        suf = p.suffix.lower()
+        if suf in {".png", ".jpg", ".jpeg", ".gif", ".webp"}:
+            try:
+                from PIL import Image
+
+                with Image.open(p) as im:
+                    meta_blob = " ".join(f"{k}={v}" for k, v in (im.info or {}).items() if isinstance(v, (str, bytes)))
+                if meta_blob:
+                    _scan_text(rel, meta_blob, patterns, findings)
+            except Exception as exc:
+                findings.append({"file": rel, "reason": f"failed to inspect image metadata: {exc}"})
+            continue
+        if suf == ".pdf":
+            try:
+                from pypdf import PdfReader
+
+                reader = PdfReader(str(p))
+                meta = reader.metadata or {}
+                meta_blob = " ".join(f"{k}={v}" for k, v in meta.items() if v is not None)
+                if meta_blob:
+                    _scan_text(rel, meta_blob, patterns, findings)
+            except Exception as exc:
+                findings.append({"file": rel, "reason": f"failed to inspect PDF metadata: {exc}"})
+            continue
+        if suf in {".zip", ".whl", ".gz"}:
+            findings.extend(_scan_archive_entries(p, patterns))
             continue
         try:
             text = p.read_bytes().decode("utf-8", errors="ignore")
-        except OSError:
+        except OSError as exc:
+            findings.append({"file": rel, "reason": f"failed to read file: {exc}"})
             continue
-        for pat in patterns:
-            m = pat.search(text)
-            if m:
-                findings.append({"file": rel, "pattern": pat.pattern, "match": m.group(0)[:60]})
+        _scan_text(rel, text, patterns, findings)
     return findings
 
 
@@ -418,6 +514,7 @@ def run_publish_check(
     *,
     build_packages: bool = True,
     include_classic: bool = False,
+    allow_dirty: bool = False,
 ) -> dict[str, Any]:
     root, in_repo = resolve_repo_root(repo_root)
     if not in_repo:
@@ -425,6 +522,13 @@ def run_publish_check(
     leaks = scan_private_leaks(root)
     verify_res = run_verify(root, include_classic=include_classic)
     status = collect_status(root)
+    git_info = status["git"]
+    git_ready = (
+        bool(git_info.get("ok"))
+        and int(git_info.get("dirty_count", 1)) == 0
+        and int(git_info.get("behind", 0)) == 0
+    )
+    patterns = [*GENERIC_LEAK_PATTERNS, *_load_extra_privacy_patterns()]
     build_steps: list[dict[str, Any]] = []
     build_ok = True
     if build_packages:
@@ -434,25 +538,31 @@ def run_publish_check(
                 proc = _run([sys.executable, "-m", "build", "--outdir", str(out_dir), str(pkg_dir)], cwd=root)
                 twine_ok = False
                 twine_tail: list[str] = []
+                archive_leaks: list[dict[str, Any]] = []
                 if proc.returncode == 0:
-                    artifacts = [str(p) for p in sorted(out_dir.iterdir())]
-                    tw = _run([sys.executable, "-m", "twine", "check", "--strict", *artifacts], cwd=root)
+                    artifacts = sorted(out_dir.iterdir())
+                    for art in artifacts:
+                        archive_leaks.extend(_scan_archive_entries(art, patterns))
+                    tw = _run([sys.executable, "-m", "twine", "check", "--strict", *[str(p) for p in artifacts]], cwd=root)
                     twine_ok = tw.returncode == 0
                     twine_tail = (tw.stdout + "\n" + tw.stderr).strip().splitlines()[-5:]
-                passed = proc.returncode == 0 and twine_ok
+                passed = proc.returncode == 0 and twine_ok and not archive_leaks
                 build_ok = build_ok and passed
                 build_steps.append({
                     "package": pkg_name,
                     "passed": passed,
                     "twine_strict_ok": twine_ok,
+                    "archive_leaks": archive_leaks,
                     "tail": twine_tail or (proc.stdout + "\n" + proc.stderr).strip().splitlines()[-5:],
                 })
-    passed = (not leaks) and verify_res["passed"] and build_ok
+    passed = (not leaks) and verify_res["passed"] and build_ok and (git_ready or allow_dirty)
     return {
         "passed": passed,
+        "git_ready": git_ready,
+        "allow_dirty": allow_dirty,
         "privacy_leaks": leaks,
         "verify": verify_res,
-        "git": status["git"],
+        "git": git_info,
         "build_checks": build_steps,
     }
 
@@ -504,6 +614,7 @@ def main(argv: list[str] | None = None) -> int:
     pub_chk = sub.add_parser("publish-check", parents=[common], help="Run privacy leak scan, tests, and package build checks")
     pub_chk.add_argument("--no-build", action="store_true", help="Skip building wheel/sdist and twine check")
     pub_chk.add_argument("--classic", action="store_true", help="Also run Classic non-render test suite")
+    pub_chk.add_argument("--allow-dirty", action="store_true", help="Allow uncommitted working-tree edits during diagnostic dry runs")
     pub = sub.add_parser("publish", parents=[common], help="Safe publish gate (dry-run unless --execute is supplied)")
     pub.add_argument("--execute", action="store_true", help="Actually push current branch after passing publish-check")
     pub.add_argument("--remote", default="origin")
@@ -526,7 +637,12 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0 if res["passed"] else 1
     if opts.command == "publish-check":
-        res = run_publish_check(repo, build_packages=not opts.no_build, include_classic=opts.classic)
+        res = run_publish_check(
+            repo,
+            build_packages=not opts.no_build,
+            include_classic=opts.classic,
+            allow_dirty=opts.allow_dirty,
+        )
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0 if res["passed"] else 1
     if opts.command == "publish":

@@ -9,7 +9,7 @@ description: "Check the claim, caption, legibility and accessibility of a figure
 
 1. Obtain the actual placed figure, caption, key claim, audience and final width. Read the figure alone first. Write down the comparison it appears to support and identify the marks that convey it.
 2. Compare that reading to the caption and data. Check axis direction, units, baseline, sample counts, sign conventions, uncertainty labels and exclusions. Look for a plausible alternative reading.
-3. Inspect the rendered figure at final size. Trace each legend symbol to a mark, verify panel order and look for clipping or data hidden under labels. Repeat in grayscale and inspect any color-dependent distinctions. Draft alt text stating the chart type, comparison, units and main pattern.
+3. Inspect the rendered figure at final size. Run `scifig-workflow placement <figure.pdf> --profile <venue_profile>` and `scifig-workflow science-audit --data <data.csv>` (or inspect `figure.assessment.json` produced by `scifig-workflow run`) to review information density, S01–S12 scientific checks, the 100-point rubric, and hard-fail scientific veto gates (`V01`–`V07`). Trace each legend symbol to a mark, verify panel order and look for clipping or data hidden under labels. Repeat in grayscale and CVD previews and inspect any color-dependent distinctions. Draft alt text stating the chart type, comparison, units and main pattern.
 4. Record each issue by panel and location, evidence, reader impact, smallest useful fix and recheck result. Separate factual errors from preferences. If you lack image access, state which visual checks remain open.
 
 ## Example

@@ -26,9 +26,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install build pytest markdown-it-py ruff
+      - run: python -m pip install build pytest markdown-it-py ruff twine
       - run: ruff check src tests
       - run: python -m build
+      - run: python -m twine check --strict dist/*
       - run: python -c "from pathlib import Path; import subprocess,sys; subprocess.check_call([sys.executable,'-m','pip','install',str(next(Path('dist').glob('*.whl')))])"
       - run: python -m pip check
       - run: python -I -m pytest -q
@@ -39,6 +40,11 @@ jobs:
       - run: scifig-workflow recommend figures/heatmaps/data.csv
       - run: scifig-workflow diagnose figures/heatmaps/data.csv
       - run: scifig-workflow check figures/heatmaps/figure.pdf --width-mm 182 --profile ieee
+      - run: scifig-workflow plan init --question "Compare temperature anomalies across sites" --out figures/plan.json
+      - run: scifig-workflow plan validate figures/plan.json --readiness draft
+      - run: scifig-workflow select figures/heatmaps/data.csv --purpose comparison
+      - run: scifig-workflow sample figures/sample_v4.csv
+      - run: scifig-workflow run figures/sample_v4.csv --x minute --y temperature_C --group site --mode standard --width-mm 146.5 --dpi 100 --out figures/v4_run
       - run: python -c "import json, subprocess; d = json.loads(subprocess.check_output(['scifig-sync', 'status', '--repo', '.'], text=True)); assert d['in_repo_checkout'] and d['skills']['canonical_count'] == 23"
 
       - name: Build and test optional Classic wheel

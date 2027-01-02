@@ -10,7 +10,7 @@ description: "Prepare editable, outlined and raster figure files and verify them
 1. Record the intended placement width, accepted formats, color mode and any specified font or resolution requirements. Identify whether the recipient needs to edit labels. Keep a source copy with data and code.
 2. Render in a fresh output directory at the intended width. Choose a PDF for a print proof, `figure.svg` for live SVG text, `outlined.svg` for glyph shapes, or `figure.png` for a raster-only destination. Preserve both SVG variants when sharing editable work.
 3. Inspect the chosen file at placement size. Test a label containing units and symbols for copy/paste, substitution and alignment. Check thin lines, transparency and clipping in the actual receiving application.
-4. Export a manuscript proof and compare the placed figure against the standalone original. Deliver the requested formats, dimensions, caption, concise alt text and manifest. Check labels and metadata before sharing.
+4. Export a real manuscript proof and compare the placed figure against the standalone original: run `scifig-workflow placement <figure.pdf> --profile <chinese_a4_146_5|ieee_single|ieee_double|acm_single|nature_single|...>` (or `--docx <template.docx>` / `--latex-expr "0.95\linewidth"`), and when Classic + Word COM or TeX Live are installed run `scifig-classic placement-verify --figure <outlined.svg|figure.pdf> --backend both --width-mm <width> --out <proof_dir>` to inspect rendered Word/LaTeX page PNGs for font substitution, CJK glyphs, rasterization, clipping and figure–caption splits. Deliver the requested formats, dimensions, caption, concise alt text and manifest. Check labels and metadata before sharing.
 
 ## Example
 

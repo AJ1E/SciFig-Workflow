@@ -936,6 +936,39 @@ def reference_search(
     click.echo(json.dumps(out, ensure_ascii=False, indent=2, default=str))
 
 
+@main.command("placement-verify")
+@click.argument("figure_path", type=click.Path(exists=True))
+@click.option("--backend", type=click.Choice(["word", "latex", "both"]), default="both", show_default=True)
+@click.option("--width-mm", type=float, default=146.5, show_default=True, help="Target placed width in mm")
+@click.option("--caption", default="", help="Caption text for realistic placement verification")
+@click.option("--docx-template", type=click.Path(exists=True), default=None, help="Optional Word DOCX template copy source")
+@click.option("--out-dir", type=click.Path(), default="placement_verify_out", show_default=True)
+def placement_verify_cmd(
+    figure_path: str,
+    backend: str,
+    width_mm: float,
+    caption: str,
+    docx_template: str | None,
+    out_dir: str,
+) -> None:
+    """Verify real Word COM and/or TeX Live manuscript placement with rendered page previews."""
+    from .documents.placement_verify import verify_figure_in_latex, verify_figure_in_word
+
+    out = Path(out_dir)
+    result: dict[str, Any] = {"figure_path": str(Path(figure_path).resolve()), "width_mm": width_mm}
+    if backend in ("word", "both"):
+        result["word"] = verify_figure_in_word(
+            figure_path, out_dir=out / "word", width_mm=width_mm,
+            caption=caption, docx_template=docx_template,
+        )
+    if backend in ("latex", "both"):
+        result["latex"] = verify_figure_in_latex(
+            figure_path, out_dir=out / "latex", textwidth_mm=width_mm,
+            caption=caption,
+        )
+    click.echo(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+
+
 # Academic document engine commands are lazy-loaded and enabled by default.
 # Set SCIFIG_CLASSIC_DOCUMENTS=0 to opt out.
 if os.environ.get("SCIFIG_CLASSIC_DOCUMENTS", "1") != "0":

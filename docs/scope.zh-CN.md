@@ -4,9 +4,9 @@
 
 | 组成 | 来源及许可 | 入口与证据 | 限制 |
 | --- | --- | --- | --- |
-| 通用工作流 | 原创 Python 代码，MIT | [命令行](../src/scifig_workflow/cli.py) · [测试](../tests) | 13 种通用图型（含数值/分类/ISO 日期横轴）、`recommend` 智能选图、`scifig-sync`、本地文件 |
+| 通用工作流 | 原创 Python 代码，MIT | [命令行](../src/scifig_workflow/cli.py) · [测试](../tests) | 18 种通用实证图型、6 类矢量示意图、三线表、`plan`/`select`/`science-audit`/`placement`/`candidates`/`blind-review`/`run`、`scifig-sync`、本地文件 |
 | 完整案例 | 原创确定性模拟和示意图，MIT | [图库](gallery.zh-CN.md) · [独立复算](../tests/test_recompute.py) | 仅用于演示。4 组直接受控重绘，外部 MIT 对照边界见[验证说明](validation.zh-CN.md) |
-| Classic | 统一维护的 MIT 许可 SciFig Classic 3.2.0 及学术文档引擎 | [安装与检查](../classic/README.zh-CN.md) | 48 套模板、11 个主题、9 份通用文档 Profile、32 个 SVG 图元、CeTZ 与 LaTeX 冒烟源；私人档案存放在 Git 之外 |
+| Classic | 统一维护的 MIT 许可 SciFig Classic 4.0.0 及学术文档引擎 | [安装与检查](../classic/README.zh-CN.md) | 48 套模板、11 个主题、9 份通用文档 Profile、32 个 SVG 图元、CeTZ 与 LaTeX 冒烟源及 Word/LaTeX `placement-verify`；私人档案存放在 Git 之外 |
 | 技能 | 23 个统一技能（15 绘图 + 8 学术文档），MIT | [索引](../skills/README.zh-CN.md) · [示例核查](../skills/verify.py) | 客户端发现方式各异，正文英文，摘要双语 |
 | 字体和依赖 | [第三方说明](../THIRD_PARTY_NOTICES.md) | 图库文件嵌入 DejaVu 子集 | 未捆绑专有字体安装包或外部绘图库 |
 

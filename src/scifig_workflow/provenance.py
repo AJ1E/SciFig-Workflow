@@ -9,6 +9,7 @@ from pathlib import Path
 SOURCES = (
     "workflow.py",
     "plots.py",
+    "visual_system.py",
     "recommend.py",
     "maintenance.py",
     "cases.py",

@@ -34,7 +34,7 @@ from scifig.fonts import list_installed_scientific_fonts, check_font_glyphs
 
 
 def test_version_and_root():
-    assert scifig.__version__ == "3.2.0"
+    assert scifig.__version__ == "4.0.0"
     assert (PROJECT_ROOT / "config" / "ai_policies.yaml").is_file()
     assert (PROJECT_ROOT / "profiles" / "en_ieee_paper.yaml").is_file()
     assert (PROJECT_ROOT / "assets" / "svg_primitives" / "index.yaml").is_file()

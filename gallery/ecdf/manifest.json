@@ -14,17 +14,18 @@
   "schema": 2,
   "sources": {
     "workflow.py": "0401c4669ffbf835b5b5f0db91508ce63a7eafb126d70ae1606a7cfbc0c3ef12",
-    "plots.py": "8b650f87b6c533a5a461247f19b0a5779323b0a42b09eb2cda7d256c5f00c16d",
+    "plots.py": "9cae2f5fa4f6404fa8ee29fca1161b845f8bdd276eee0c917dc30c42b5d93f9c",
+    "visual_system.py": "7f6d27f3511c4bac9553060a7f8711950222aee9b42b312dd6b86ca6e418e0aa",
     "recommend.py": "6ee9374071ee21bfe7d6d16ea62dd7b3026a9de2496a845383977bae7b51090b",
-    "maintenance.py": "f947668cb53e1037f60dc9c8ee99a4fd6b524f2226ab078fe005957bfc1ac74f",
+    "maintenance.py": "3df73f9222c2330857bbd286695e90ddc4019346db9c836ca5c1719c961dbf15",
     "cases.py": "8c6450aaecd7dcabacccb58c8d7dbb7a4f8fa49aa0dafeed2844afbc3f906d1a",
-    "themes.json": "4bc750cea9929d44bc39db1e476157044f1704fc19a98ef1390e5d3e06839681",
+    "themes.json": "54aa7a47a3250ba2ebcc65f68d69a7ade384c8a835bb2fe642e9653a42b39d26",
     "info.py": "0db621ba973923f730a7bb275578f487af4b41befd3b6691389a48a613395e9a",
     "audit.py": "075d4e9f94c1639f543c18ede56ed393f828dcedad4b20b02d57e71dd8e0701c",
-    "provenance.py": "db6fa5dbb3955554d2e9ca01e4b02ab5b8958e2ba12cf147b4e519e49e869a81"
+    "provenance.py": "9ddec9ae071c985d09853e3f0497693a72abae3ca5722c5b46a61ae4274bb94b"
   },
   "versions": {
-    "scifig-workflow": "0.3.0",
+    "scifig-workflow": "4.0.0",
     "matplotlib": "3.11.2",
     "numpy": "2.6.0",
     "Pillow": "13.0.0",

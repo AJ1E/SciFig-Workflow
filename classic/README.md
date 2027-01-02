@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-An optional Python package for local scientific figures and academic document typesetting. The distribution is **scifig-workflow-classic 3.2.0**, the import is **scifig** (module version 3.2.0), and the command is **scifig-classic**. It can be installed in the same unified local environment as `scifig-workflow` or in a dedicated virtual environment (avoid installing the unrelated PyPI package named `scifig`).
+An optional Python package for local scientific figures and academic document typesetting. The distribution is **scifig-workflow-classic 4.0.0**, the import is **scifig** (module version 4.0.0), and the command is **scifig-classic**. It can be installed in the same unified local environment as `scifig-workflow` or in a dedicated virtual environment (avoid installing the unrelated PyPI package named `scifig`).
 
 ## First plot
 

@@ -4,9 +4,9 @@
 
 | Component | Source and license | Public entry and evidence | Limits |
 | --- | --- | --- | --- |
-| Portable workflow | Original Python code, MIT | [CLI](../src/scifig_workflow/cli.py) · [tests](../tests) | 13 chart kinds (`line` to `multi_panel`), numeric/categorical/ISO-datetime x, `recommend`, `scifig-sync`, local files |
+| Portable workflow | Original Python code, MIT | [CLI](../src/scifig_workflow/cli.py) · [tests](../tests) | 18 empirical chart kinds (`line` to `time_series`), 6 deterministic schematics, three-line tables, `plan`/`select`/`science-audit`/`placement`/`candidates`/`blind-review`/`run`, `scifig-sync`, local files |
 | Worked examples | Original deterministic simulations and diagrams, MIT | [Gallery](gallery.md) · [independent calculations](../tests/test_recompute.py) | Illustrations only. Four direct controlled redraws; see [validation](validation.md) for external MIT comparison boundaries |
-| Classic | Unified MIT SciFig Classic 3.2.0 + academic document engine | [Installation and checks](../classic/README.md) | 48 templates, 11 themes, 9 generic public profiles, 32 SVG primitives, CeTZ & LaTeX smoke sources; private profiles stay outside Git |
+| Classic | Unified MIT SciFig Classic 4.0.0 + academic document engine | [Installation and checks](../classic/README.md) | 48 templates, 11 themes, 9 generic public profiles, 32 SVG primitives, CeTZ & LaTeX smoke sources, live Word/LaTeX `placement-verify`; private profiles stay outside Git |
 | Skills | 23 unified skills (15 visualization + 8 academic document), MIT | [Index](../skills/README.md) · [example checker](../skills/verify.py) | Client discovery varies. English instructions and bilingual summaries |
 | Fonts and dependencies | [Notices](../THIRD_PARTY_NOTICES.md) | DejaVu subsets in gallery files | No proprietary font installer or vendored plotting library |
 
